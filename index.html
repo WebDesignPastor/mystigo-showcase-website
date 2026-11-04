@@ -4,1442 +4,786 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mystigo — Your City Is a Treasure Map</title>
-  <meta name="description" content="Mystigo turns real streets into a giant treasure hunt. Over 16 000 heritage sites are already on the map — listed monuments, chapels, manors and megaliths you can play right away. Walk, solve enigmas on the spot, climb the world leaderboard." />
+  <meta name="description" content="Mystigo hides real heritage places under search zones on the map. Walk in, get warmer, find the place and its story opens in your Journal. Over 13,000 places to discover in Brittany and Loire-Atlantique. Free on Android." />
   <meta property="og:title" content="Mystigo — Your City Is a Treasure Map" />
-  <meta property="og:description" content="Over 16 000 heritage sites already on the map. Walk from point to point, solve enigmas at real monuments, and compete on a global leaderboard. Escape room meets Pokémon GO." />
+  <meta property="og:description" content="Real heritage places hidden under search zones. Walk in, get warmer, find them, answer on site and keep every find in your Journal. Brittany and Loire-Atlantique, free on Android." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mystigo.world" />
+  <meta name="theme-color" content="#3B2A1A" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/mystigo-tokens.v1.css" />
+  <link rel="stylesheet" href="assets/mystigo-components.v1.css" />
 
   <style>
+    /* Every colour, radius and font below comes from the Parchemin tokens
+       (assets/mystigo-tokens.v1.css), the same ones the app uses. */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --primary:      #681417;
-      --primary-dark: #4a0d0f;
-      --secondary:    #141768;
-      --beige:        #E9E6DF;
-      --green:        #1EDD88;
-      --yellow:       #FFC65A;
-      --ink:          #3b2a1a;
-      --ink-soft:     #6b5439;
-      --ink-faint:    #8a6f4d;
-      --parchment:    #e8d9b4;
-      --parchment-2:  #dcc99c;
-      --ink-dark:     #2a1c0f;
-    }
+    :root { --nav-h: 60px; --gutter: var(--space-6); }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: var(--parchment); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
     body {
-      font-family: 'IM Fell English', serif;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
       color: var(--ink);
       background-color: var(--parchment);
       background-image:
-        radial-gradient(ellipse 60% 40% at 15% 8%,  rgba(122, 86, 40, 0.14), transparent 70%),
-        radial-gradient(ellipse 50% 35% at 85% 30%, rgba(122, 86, 40, 0.10), transparent 70%),
-        radial-gradient(ellipse 45% 30% at 20% 62%, rgba(110, 76, 34, 0.12), transparent 70%),
-        radial-gradient(ellipse 55% 38% at 80% 85%, rgba(122, 86, 40, 0.12), transparent 70%),
-        radial-gradient(circle 180px at 70% 12%,    rgba(96, 64, 26, 0.10), transparent 100%),
-        radial-gradient(circle 220px at 25% 40%,    rgba(96, 64, 26, 0.08), transparent 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.31 0 0 0 0 0.16 0 0 0 0.10 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+        radial-gradient(ellipse 60% 40% at 15% 8%,  rgba(122, 86, 40, 0.12), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 85% 30%, rgba(122, 86, 40, 0.08), transparent 70%),
+        radial-gradient(ellipse 45% 30% at 20% 62%, rgba(110, 76, 34, 0.10), transparent 70%),
+        radial-gradient(ellipse 55% 38% at 80% 85%, rgba(122, 86, 40, 0.10), transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.31 0 0 0 0 0.16 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
       overflow-x: hidden;
     }
+    img, svg { display: block; }
+    a { color: var(--bordeaux); }
+    :where(a, button):focus-visible { outline: var(--border-focus) solid var(--focus); outline-offset: 2px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    /* Burnt-edge vignette over everything (below nav) */
+    /* burnt-edge vignette, under the nav */
     .vignette {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 60;
-      box-shadow:
-        inset 0 0 110px 28px rgba(74, 50, 20, 0.34),
-        inset 0 0 36px 6px  rgba(58, 38, 14, 0.22);
+      position: fixed; inset: 0; pointer-events: none; z-index: 60;
+      box-shadow: inset 0 0 110px 28px rgba(74, 50, 20, 0.30), inset 0 0 36px 6px rgba(58, 38, 14, 0.18);
     }
 
-    #page { position: relative; z-index: 1; }
-
-    /* ── TRAIL SVG (behind content) ── */
-    #trail-svg {
-      position: absolute;
-      top: 0; left: 0;
-      z-index: 0;
-      pointer-events: none;
+    /* ── NAV (NightInk, like the app's top bar) ── */
+    nav.site-nav {
+      position: sticky; top: 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+      padding: 0 var(--gutter);
+      background: var(--night-ink);
+      border-bottom: 3px double var(--rule-strong);
     }
-
-    .trail-base {
-      fill: none;
-      stroke: var(--ink-faint);
-      stroke-width: 3;
-      stroke-linecap: round;
-      stroke-dasharray: 0.1 14;
-      opacity: 0.45;
-    }
-
-    .trail-ink {
-      fill: none;
-      stroke: #7a1518;
-      stroke-width: 3.2;
-      stroke-linecap: round;
-      stroke-dasharray: 0.1 14;
-      opacity: 0.9;
-    }
-
-    #traveler .walker-bob { animation: walker-bob 0.55s ease-in-out infinite alternate; }
-    @keyframes walker-bob { from { transform: translateY(0); } to { transform: translateY(-1.6px); } }
-
-    @media (prefers-reduced-motion: reduce) {
-      #traveler .walker-bob,
-      .compass-rose,
-      .disc-ring { animation: none !important; }
-    }
-
-    section { position: relative; z-index: 1; }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.9rem 2rem;
-      background: rgba(42, 28, 15, 0.88);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(232, 217, 180, 0.14);
-    }
-
-    .nav-logo {
-      font-family: 'MedievalSharp', serif;
-      font-size: 1.5rem;
-      color: var(--beige);
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-    }
-    .nav-logo span { color: var(--yellow); }
-
-    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
-
+    .nav-logo { font-family: var(--font-display); font-size: 26px; line-height: 30px; color: var(--paper); text-decoration: none; }
+    .nav-logo span { color: var(--gold-light); }
+    .nav-links { display: flex; gap: var(--space-6); list-style: none; }
     .nav-links a {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(232, 217, 180, 0.72);
-      text-decoration: none;
-      transition: color 0.2s;
+      font: 700 12px/16px var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--parchment); text-decoration: none; padding: var(--space-2) 0;
     }
-    .nav-links a:hover { color: var(--beige); }
-
-    .lang-switcher { display: flex; gap: 0.3rem; align-items: center; flex-shrink: 0; }
-
+    .nav-links a:hover { color: var(--gold-light); }
+    .lang-switcher { display: flex; gap: var(--space-1); }
     .lang-btn {
-      background: transparent;
-      border: 1px solid rgba(232, 217, 180, 0.28);
-      color: rgba(232, 217, 180, 0.6);
-      border-radius: 5px;
-      padding: 0.28rem 0.5rem;
-      font-size: 0.68rem;
-      font-weight: 600;
-      font-family: 'Inter', sans-serif;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: all 0.15s;
+      min-width: 40px; height: 36px; padding: 0 var(--space-2);
+      border-radius: var(--radius-sm); border: var(--border-hairline) solid rgba(237, 227, 201, 0.35);
+      background: transparent; color: var(--parchment);
+      font: 700 12px/16px var(--font-sans); letter-spacing: 0.06em; cursor: pointer;
     }
-    .lang-btn:hover { background: rgba(232, 217, 180, 0.1); color: var(--beige); }
-    .lang-btn.active { background: var(--primary); border-color: var(--primary); color: var(--beige); }
+    .lang-btn:hover { border-color: var(--parchment); }
+    .lang-btn.active { background: var(--bordeaux); border-color: var(--bordeaux); color: var(--on-bordeaux); }
 
-    /* ── HERO (the map's cartouche) ── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 7.5rem 1.5rem 4rem;
-      position: relative;
+    /* ── Shared type ── */
+    .eyebrow-b { font: 700 11px/14px var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bordeaux); }
+    .h-display { font-family: var(--font-display); font-weight: 400; color: var(--ink); }
+    .voice { font-family: var(--font-flavor); font-style: italic; color: var(--ink-soft); }
+    .lead { font-size: 17px; line-height: 1.7; color: var(--ink-soft); }
+    .accent { color: var(--bordeaux); }
+
+    /* Roman-numeral wax seal used as the stop marker */
+    .stop-seal {
+      width: 44px; height: 44px; border-radius: 50%; flex: none;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 18px;
+      background: var(--bordeaux); color: var(--on-bordeaux);
+      box-shadow: inset 0 0 0 3px var(--bordeaux), inset 0 0 0 4px rgba(248, 242, 225, 0.55), 0 2px 6px rgba(51, 36, 26, 0.25);
     }
+    .stop-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
 
-    .compass-rose {
-      position: absolute;
-      top: 16%;
-      right: 7%;
-      width: clamp(90px, 14vw, 170px);
-      opacity: 0.5;
-      animation: compass-sway 9s ease-in-out infinite;
-    }
-    @keyframes compass-sway {
-      0%, 100% { transform: rotate(-3deg); }
-      50%      { transform: rotate(3deg); }
-    }
-
-    .hero-doodle-left {
-      position: absolute;
-      bottom: 14%;
-      left: 6%;
-      width: clamp(80px, 11vw, 150px);
-      opacity: 0.35;
-    }
-
-    .cartouche {
-      max-width: 760px;
-      padding: 3rem 2.5rem 2.6rem;
-      border: 2.5px solid rgba(59, 42, 26, 0.65);
-      outline: 1px solid rgba(59, 42, 26, 0.4);
-      outline-offset: 7px;
-      position: relative;
-      background: rgba(232, 217, 180, 0.35);
-      transform: rotate(-0.4deg);
-    }
-
-    .cartouche::before, .cartouche::after {
-      content: '❖';
-      position: absolute;
-      font-size: 1rem;
-      color: rgba(59, 42, 26, 0.6);
-    }
-    .cartouche::before { top: -0.7rem; left: 50%; transform: translateX(-50%); background: var(--parchment); padding: 0 0.6rem; }
-    .cartouche::after  { bottom: -0.75rem; left: 50%; transform: translateX(-50%); background: var(--parchment); padding: 0 0.6rem; }
-
-    .hero-kicker {
-      font-family: 'Inter', sans-serif;
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 1.4rem;
-    }
-
-    .hero-title {
-      font-family: 'MedievalSharp', serif;
-      font-size: clamp(2.6rem, 6.5vw, 4.6rem);
-      line-height: 1.12;
-      color: var(--ink);
-      margin-bottom: 1.4rem;
-    }
-    .hero-title .accent { color: var(--primary); }
-
-    .hero-subtitle {
-      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
-      font-style: italic;
-      color: var(--ink-soft);
-      max-width: 560px;
-      margin: 0 auto 2.4rem;
-      line-height: 1.65;
-    }
-
-    .hero-store-icons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-
+    /* Store badges — NightInk plates, Google Play live, App Store coming */
+    .stores { display: flex; flex-wrap: wrap; gap: var(--space-3); }
     .store-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.65rem 1.4rem;
-      background: var(--ink-dark);
-      border: 1px solid rgba(232, 217, 180, 0.25);
-      border-radius: 8px;
-      color: var(--beige);
-      text-decoration: none;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
-      box-shadow: 0 4px 14px rgba(42, 28, 15, 0.3);
-      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: var(--space-3);
+      min-height: 52px; padding: var(--space-2) var(--space-5) var(--space-2) var(--space-4);
+      background: var(--night-ink); color: var(--paper); text-decoration: none;
+      border-radius: var(--radius-sm); border: var(--border-hairline) solid var(--night-ink);
+      box-shadow: var(--shadow-raised);
     }
-    .store-badge:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(42, 28, 15, 0.38); }
-    .store-badge svg { flex-shrink: 0; }
-    .store-badge .badge-label { display: flex; flex-direction: column; line-height: 1.3; text-align: left; }
-    .store-badge .badge-sub  { font-size: 0.66rem; opacity: 0.7; font-weight: 400; }
-    .store-badge .badge-name { font-weight: 600; font-size: 0.9rem; }
-
-    .hero-scroll {
-      margin-top: 3.2rem;
-      font-style: italic;
-      font-size: 1rem;
-      color: var(--ink-soft);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.2rem;
+    .store-badge:hover { background: var(--ink); }
+    .store-badge svg { flex: none; }
+    .badge-label { display: flex; flex-direction: column; line-height: 1.15; }
+    .badge-sub { font: 400 11px/14px var(--font-sans); letter-spacing: 0.04em; color: var(--parchment); }
+    .badge-name { font: 700 17px/22px var(--font-sans); }
+    .store-badge.is-soon {
+      background: transparent; color: var(--ink-soft); border: var(--border-control) dashed var(--rule-strong);
+      box-shadow: none; cursor: default;
     }
-    .hero-scroll .arrow { font-size: 1.3rem; animation: arrow-drop 1.6s ease-in-out infinite; }
-    @keyframes arrow-drop {
-      0%, 100% { transform: translateY(0); opacity: 0.6; }
-      50%      { transform: translateY(6px); opacity: 1; }
-    }
+    .store-badge.is-soon .badge-sub { color: var(--ink-faint); }
+    .store-badge.is-soon svg { fill: var(--ink-faint); }
 
-    /* invisible anchor the trail starts from */
-    .trail-stop-point { width: 2px; height: 2px; margin: 0 auto; }
-
-    /* ── STEPS ── */
-    .step {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 6.5rem 1.5rem;
+    /* ════════════════════════════════════════════
+       THE WALK — a sticky parchment map, stops scroll beside it
+       ════════════════════════════════════════════ */
+    #walk {
+      position: relative;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(2rem, 5vw, 4.5rem);
-      align-items: center;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      column-gap: var(--space-8);
+      padding: 0 var(--gutter);
+      max-width: 1440px; margin: 0 auto;
     }
-
-    .step.rev .step-text   { order: 2; }
-    .step.rev .step-visual { order: 1; }
-
-    .step-text, .step-visual {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+    .walk-map {
+      grid-column: 2; grid-row: 1;
+      position: sticky; top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      height: calc(100svh - var(--nav-h));
+      padding: var(--space-6) 0;
+      align-self: start;
+      z-index: 5;
     }
-    .step-text.reveal, .step-visual.reveal { opacity: 1; transform: translateY(0); }
+    .walk-stops { grid-column: 1; grid-row: 1; }
 
-    .step-head { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.3rem; }
-
-    .trail-stop { flex-shrink: 0; }
-
-    .seal {
-      width: 58px;
-      height: 58px;
-      border-radius: 47% 53% 51% 49% / 52% 48% 52% 48%;
-      background: radial-gradient(circle at 35% 30%, #8d2024, #681417 58%, #4a0d0f);
-      box-shadow:
-        0 3px 10px rgba(59, 42, 26, 0.4),
-        inset 0 2px 6px rgba(255, 255, 255, 0.2),
-        inset 0 -3px 8px rgba(0, 0, 0, 0.32);
-      color: var(--beige);
-      font-family: 'MedievalSharp', serif;
-      font-size: 1.35rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: rotate(-5deg);
-      filter: grayscale(0.75) opacity(0.65);
-      transition: filter 0.5s ease, transform 0.35s ease;
+    .map-panel {
+      position: relative; height: 100%; width: 100%;
+      background: #F3EAD3;
+      border: var(--border-hairline) solid var(--rule-strong);
+      box-shadow: var(--shadow-frame), 0 14px 34px rgba(51, 36, 26, 0.18);
+      margin: 5px;
+      width: calc(100% - 10px); height: calc(100% - 10px);
+      overflow: hidden;
+      border-radius: 2px;
     }
-    .trail-stop.reached .seal { filter: none; transform: rotate(-5deg) scale(1.08); }
+    .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-    .step-kicker {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--primary);
+    /* map title cartouche (HTML overlay, so it does not zoom with the map) */
+    .map-title {
+      position: absolute; top: var(--space-4); left: var(--space-4);
+      background: var(--paper); border: var(--border-hairline) solid var(--rule-strong);
+      box-shadow: var(--shadow-frame); margin: 5px; padding: var(--space-2) var(--space-4);
+      text-align: center; border-radius: 2px; max-width: 60%;
     }
+    .map-title .eyebrow-b { font-size: 10px; }
+    .map-title-name { font-family: var(--font-display); font-size: 20px; line-height: 24px; }
 
-    .step-title {
-      font-family: 'MedievalSharp', serif;
-      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
-      line-height: 1.18;
-      color: var(--ink);
-      margin-bottom: 1rem;
-    }
+    .map-compass { position: absolute; right: var(--space-4); bottom: var(--space-4); width: 76px; height: 76px; opacity: 0.8; }
 
-    .step-body {
-      font-size: 1.08rem;
-      line-height: 1.75;
-      color: var(--ink-soft);
-      max-width: 460px;
-    }
-
-    .step-visual { display: flex; justify-content: center; }
-
-    /* doodles inside steps */
-    .doodle {
-      position: absolute;
-      opacity: 0.3;
+    /* HUD: the app's toast + a warmth meter */
+    .map-hud {
+      position: absolute; left: 50%; bottom: var(--space-5); transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: var(--space-2);
+      width: min(330px, calc(100% - 2 * var(--space-4)));
       pointer-events: none;
-      z-index: 0;
     }
+    .map-hud .my-toast { width: 100%; opacity: 0; transform: translateY(6px); transition: opacity 180ms ease-out, transform 180ms ease-out; }
+    .map-hud.on .my-toast { opacity: 1; transform: none; }
+    .warmth {
+      width: 100%; background: var(--paper); border: var(--border-hairline) solid var(--rule);
+      border-radius: var(--radius-md); padding: var(--space-2) var(--space-3);
+      display: flex; align-items: center; gap: var(--space-3);
+      box-shadow: var(--shadow-raised); opacity: 0; transition: opacity 180ms ease-out;
+    }
+    .warmth.on { opacity: 1; }
+    .warmth .my-cap { flex: none; }
+    .warmth .my-steps { flex: 1; }
+    .warmth .my-steps span { height: 6px; transition: background 180ms ease-out; }
+    .warmth .my-steps span[data-done="true"] { background: var(--amber); }
+    .warmth .my-steps span[data-hot="true"] { background: var(--bordeaux); }
 
-    /* ── STEP 1 — itinerary notes ── */
-    .quest-notes { display: flex; flex-direction: column; gap: 1rem; width: min(360px, 100%); }
-
-    .quest-note {
-      background: rgba(250, 244, 226, 0.9);
-      border: 1.5px solid rgba(59, 42, 26, 0.35);
-      border-left: 5px solid var(--primary);
-      padding: 1rem 1.2rem;
-      box-shadow: 2px 4px 12px rgba(59, 42, 26, 0.18);
-      position: relative;
-    }
-    .quest-note:nth-child(1) { transform: rotate(-1.4deg); }
-    .quest-note:nth-child(2) { transform: rotate(0.9deg); }
-    .quest-note:nth-child(3) { transform: rotate(-0.7deg); }
-
-    .quest-note::before {
-      content: '';
-      position: absolute;
-      top: -7px; right: 14px;
-      width: 13px; height: 13px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #8d2024, #4a0d0f);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    }
-
-    .quest-note h4 {
-      font-family: 'MedievalSharp', serif;
-      font-size: 1.06rem;
-      color: var(--ink);
-      margin-bottom: 0.25rem;
-    }
-    .quest-note .meta {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.74rem;
-      color: var(--ink-soft);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .quest-note .stars { color: var(--yellow); text-shadow: 0 0 1px rgba(59,42,26,0.6); letter-spacing: 0.1em; }
-
-    /* ── PHONE MOCKUPS ── */
-    .phone {
-      width: 272px;
-      border-radius: 36px;
-      background: #15100c;
-      padding: 10px;
-      box-shadow:
-        0 18px 44px rgba(42, 28, 15, 0.42),
-        0 4px 12px rgba(42, 28, 15, 0.3);
-      position: relative;
-      flex-shrink: 0;
-    }
-    .phone.tilt-r { transform: rotate(2deg); }
-    .phone.tilt-l { transform: rotate(-2deg); }
-
-    .phone::after {
-      content: '';
-      position: absolute;
-      top: 18px; left: 50%;
-      transform: translateX(-50%);
-      width: 76px; height: 7px;
-      border-radius: 4px;
-      background: #2c241d;
-    }
-
-    .phone-screen {
-      border-radius: 27px;
-      overflow: hidden;
-      background: var(--beige);
-      height: 552px;
-      display: flex;
-      flex-direction: column;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .app-topbar {
-      background: var(--primary);
-      color: var(--beige);
-      padding: 1.5rem 0.9rem 0.7rem;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      flex-shrink: 0;
-    }
-    .app-topbar .back { font-size: 0.95rem; opacity: 0.85; }
-
-    .app-bottomnav {
-      display: flex;
-      background: #fff;
-      border-top: 1px solid rgba(0,0,0,0.08);
-      flex-shrink: 0;
-    }
-    .app-bottomnav .tab {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      padding: 0.5rem 0 0.65rem;
-      font-size: 0.52rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #9C9C9C;
-    }
-    .app-bottomnav .tab svg { width: 19px; height: 19px; stroke: #9C9C9C; }
-    .app-bottomnav .tab.active { color: var(--primary); }
-    .app-bottomnav .tab.active svg { stroke: var(--primary); }
-
-    /* map screen */
-    .app-map {
-      flex: 1;
-      position: relative;
-      overflow: hidden;
-      background-color: #e3e7d8;
-      background-image:
-        radial-gradient(circle 65px at 18% 22%, #cfdec0 0%, #cfdec0 99%, transparent 100%),
-        radial-gradient(circle 50px at 85% 70%, #cfdec0 0%, #cfdec0 99%, transparent 100%),
-        linear-gradient(rgba(255,255,255,0.85) 3px, transparent 3px),
-        linear-gradient(90deg, rgba(255,255,255,0.85) 3px, transparent 3px),
-        linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px, 24px 24px, 24px 24px;
-    }
-
-    .fuzzy-zone {
-      position: absolute;
-      top: 14%; right: 8%;
-      width: 130px; height: 130px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(30, 221, 136, 0.4), rgba(30, 221, 136, 0.1) 65%, transparent 75%);
-      border: 2px dashed rgba(30, 160, 110, 0.7);
-    }
-
-    .map-route {
-      position: absolute;
-      inset: 0;
-      width: 100%; height: 100%;
-    }
-
-    .user-dot {
-      position: absolute;
-      bottom: 26%; left: 18%;
-      width: 15px; height: 15px;
-      border-radius: 50%;
-      background: var(--secondary);
-      border: 3px solid #fff;
-      box-shadow: 0 0 0 5px rgba(20, 23, 104, 0.2), 0 1px 4px rgba(0,0,0,0.4);
-    }
-
-    .map-hint-card {
-      position: absolute;
-      left: 10px; right: 10px; bottom: 10px;
-      background: #fff;
-      border-radius: 12px;
-      padding: 0.7rem 0.85rem;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.16);
-    }
-    .map-hint-card .hint-label {
-      font-size: 0.56rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #9C9C9C;
-      margin-bottom: 2px;
-    }
-    .map-hint-card .hint-text {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #2E2E2E;
-      margin-bottom: 6px;
-    }
-    .map-hint-card .hint-dist {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--primary);
-      background: rgba(104, 20, 23, 0.08);
-      border-radius: 999px;
-      padding: 3px 10px;
-    }
-
-    /* enigma screen */
-    .enigma-img {
-      height: 168px;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(255, 224, 160, 0.5), transparent 55%),
-        linear-gradient(160deg, #8d8175, #5b5046 70%, #463d34);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4.2rem;
-      filter: saturate(0.75);
-      flex-shrink: 0;
-    }
-
-    .enigma-body { flex: 1; padding: 0.95rem 0.95rem 0.6rem; display: flex; flex-direction: column; }
-    .enigma-title { font-size: 0.95rem; font-weight: 700; color: #2E2E2E; margin-bottom: 0.45rem; }
-    .enigma-q { font-size: 0.8rem; line-height: 1.5; color: #5a5a5a; margin-bottom: 0.9rem; }
-
-    .enigma-input {
-      border: 1.5px solid #D8D8D8;
-      border-radius: 10px;
-      padding: 0.6rem 0.8rem;
-      font-size: 0.78rem;
-      color: #9C9C9C;
-      margin-bottom: 0.7rem;
-      background: #fff;
-    }
-
-    .enigma-validate {
-      background: var(--primary);
-      color: var(--beige);
-      border-radius: 10px;
-      padding: 0.65rem;
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-bottom: 0.7rem;
-    }
-
-    .enigma-hint {
-      text-align: center;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--secondary);
-    }
-
-    /* enigma type chips */
-    .enigma-chips { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.4rem; max-width: 460px; }
-    .chip {
-      font-family: 'Inter', sans-serif;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.36rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 500;
-      background: rgba(250, 244, 226, 0.85);
-      border: 1.2px solid rgba(59, 42, 26, 0.35);
-      color: var(--ink);
-    }
-    .chip-dot { width: 7px; height: 7px; border-radius: 50%; }
-    .dot-red    { background: var(--primary); }
-    .dot-navy   { background: var(--secondary); }
-    .dot-green  { background: #16a06e; }
-    .dot-yellow { background: #d99a2b; }
-
-    /* ── STEP 4 — quiz card ── */
-    .quiz-card {
-      width: min(330px, 100%);
-      background: rgba(250, 244, 226, 0.92);
-      border: 2px solid rgba(59, 42, 26, 0.5);
-      outline: 1px solid rgba(59, 42, 26, 0.3);
-      outline-offset: 5px;
-      padding: 1.5rem 1.5rem 1.3rem;
-      transform: rotate(0.8deg);
-      box-shadow: 3px 6px 16px rgba(59, 42, 26, 0.2);
-    }
-    .quiz-card .quiz-label {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.66rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 0.6rem;
-    }
-    .quiz-card .quiz-q {
-      font-family: 'MedievalSharp', serif;
-      font-size: 1.12rem;
-      color: var(--ink);
-      margin-bottom: 1rem;
-    }
-    .quiz-opt {
-      font-family: 'Inter', sans-serif;
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-size: 0.85rem;
-      color: var(--ink-soft);
-      padding: 0.55rem 0.75rem;
-      border: 1.2px solid rgba(59, 42, 26, 0.3);
-      border-radius: 9px;
-      margin-bottom: 0.55rem;
-      background: rgba(255, 255, 255, 0.5);
-    }
-    .quiz-opt .ring {
-      width: 15px; height: 15px;
-      border-radius: 50%;
-      border: 2px solid rgba(59, 42, 26, 0.4);
-      flex-shrink: 0;
-    }
-    .quiz-opt.good {
-      border-color: #16a06e;
-      color: #11744f;
-      font-weight: 600;
-      background: rgba(30, 221, 136, 0.12);
-    }
-    .quiz-opt.good .ring { border-color: #16a06e; background: radial-gradient(circle, #16a06e 45%, transparent 50%); }
-
-    /* ── STEP 5 — discovery radar + toast ── */
-    .disc-visual { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
-
-    .disc-radar {
-      width: 210px; height: 210px;
-      border-radius: 50%;
-      border: 2px solid rgba(59, 42, 26, 0.45);
-      background: radial-gradient(circle at 45% 40%, rgba(30, 221, 136, 0.22), rgba(232, 217, 180, 0.2) 70%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.6rem;
-      position: relative;
-    }
-
-    .disc-ring {
-      position: absolute;
-      top: 50%; left: 50%;
-      border-radius: 50%;
-      border: 1.5px solid rgba(22, 160, 110, 0.55);
-      animation: disc-ring 3s ease-out infinite;
-    }
-    .disc-ring:nth-child(1) { width: 220px; height: 220px; margin: -110px 0 0 -110px; }
-    .disc-ring:nth-child(2) { width: 220px; height: 220px; margin: -110px 0 0 -110px; animation-delay: 1s; }
-    .disc-ring:nth-child(3) { width: 220px; height: 220px; margin: -110px 0 0 -110px; animation-delay: 2s; }
-    @keyframes disc-ring {
-      0%   { transform: scale(1); opacity: 0.65; }
-      100% { transform: scale(1.55); opacity: 0; }
-    }
-
-    .disc-toast {
-      font-family: 'Inter', sans-serif;
-      background: #fff;
-      border-radius: 13px;
-      box-shadow: 0 6px 18px rgba(42, 28, 15, 0.25);
-      padding: 0.75rem 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      max-width: 280px;
-      transform: rotate(-1deg);
-    }
-    .disc-toast .toast-icon {
-      width: 38px; height: 38px;
-      border-radius: 10px;
-      background: rgba(30, 221, 136, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-    .disc-toast .toast-title { font-size: 0.78rem; font-weight: 700; color: #2E2E2E; }
-    .disc-toast .toast-body  { font-size: 0.72rem; color: #5a5a5a; }
-
-    /* ── STEP 6 — rank shields ── */
-    .ranks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; width: min(380px, 100%); }
-
-    .rank {
-      text-align: center;
-      padding: 1.2rem 0.8rem 1rem;
-      background: rgba(250, 244, 226, 0.85);
-      border: 1.5px solid rgba(59, 42, 26, 0.35);
-      box-shadow: 2px 4px 10px rgba(59, 42, 26, 0.15);
-    }
-    .rank:nth-child(odd)  { transform: rotate(-1deg); }
-    .rank:nth-child(even) { transform: rotate(1deg); }
-
-    .rank-medal {
-      width: 52px; height: 52px;
-      margin: 0 auto 0.6rem;
-      border-radius: 47% 53% 51% 49% / 52% 48% 52% 48%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'MedievalSharp', serif;
-      font-size: 1.35rem;
-      color: rgba(42, 28, 15, 0.85);
-      box-shadow: inset 0 2px 5px rgba(255,255,255,0.45), inset 0 -3px 6px rgba(0,0,0,0.25), 0 2px 6px rgba(59,42,26,0.3);
-    }
-    .rank.bronze   .rank-medal { background: radial-gradient(circle at 35% 30%, #e0a36b, #cd7f32 60%, #8c5320); }
-    .rank.silver   .rank-medal { background: radial-gradient(circle at 35% 30%, #d8d9dd, #a8a9ad 60%, #6f7074); }
-    .rank.gold     .rank-medal { background: radial-gradient(circle at 35% 30%, #f3d878, #d4af37 60%, #94781f); }
-    .rank.platinum .rank-medal { background: radial-gradient(circle at 35% 30%, #d8e8ff, #a0c4ff 60%, #6286c4); }
-
-    .rank h4 { font-family: 'MedievalSharp', serif; font-size: 1.02rem; color: var(--ink); margin-bottom: 0.15rem; }
-    .rank p  { font-family: 'Inter', sans-serif; font-size: 0.72rem; color: var(--ink-soft); }
-
-    /* ── STEP 7 — the X / download ── */
-    #download {
-      padding: 7rem 1.5rem 6rem;
-      text-align: center;
-      position: relative;
-    }
-
-    .x-spot {
-      position: relative;
-      width: 130px;
-      height: 130px;
-      margin: 0 auto 1.8rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .x-spot .x-mark {
-      font-family: 'MedievalSharp', serif;
-      font-size: 5.2rem;
-      line-height: 1;
-      color: var(--primary);
-      text-shadow: 1px 2px 3px rgba(59, 42, 26, 0.3);
-      transform: rotate(-6deg);
-    }
-    .x-spot svg { position: absolute; inset: 0; }
-
-    .dl-kicker {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 0.8rem;
-    }
-
-    .dl-title {
-      font-family: 'MedievalSharp', serif;
-      font-size: clamp(2rem, 4.5vw, 3.1rem);
-      color: var(--ink);
-      margin-bottom: 1rem;
-    }
-
-    .dl-body {
-      font-size: 1.1rem;
-      font-style: italic;
-      color: var(--ink-soft);
-      max-width: 480px;
-      margin: 0 auto 2.4rem;
-      line-height: 1.7;
-    }
-
-    .download-cta { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
-
-    /* ── LANGUAGES ── */
-    #languages {
-      padding: 3.5rem 1.5rem 5rem;
-      text-align: center;
-    }
-    #languages h2 {
-      font-family: 'MedievalSharp', serif;
-      font-size: 1.5rem;
-      color: var(--ink);
-      margin-bottom: 1.8rem;
-    }
-    .lang-grid { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; }
-    .lang-item { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
-    .lang-flag { font-size: 2.2rem; line-height: 1; }
-    .lang-name {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--ink-dark);
-      padding: 2.6rem 1.5rem;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-    .footer-logo {
-      font-family: 'MedievalSharp', serif;
-      font-size: 1.4rem;
-      color: var(--beige);
-      margin-bottom: 1.2rem;
-    }
-    .footer-logo span { color: var(--yellow); }
-    .footer-links {
-      display: flex;
-      gap: 2rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 1.4rem;
-      list-style: none;
-    }
-    .footer-links a {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.76rem;
-      color: rgba(232, 217, 180, 0.5);
-      text-decoration: none;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: rgba(232, 217, 180, 0.9); }
-    .footer-copy { font-family: 'Inter', sans-serif; font-size: 0.72rem; color: rgba(232, 217, 180, 0.3); }
-
-
-    /* ── THE SURVEY — which lands are open for play ── */
-    #territory {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 5.5rem 1.5rem 4rem;
-      position: relative;
-    }
-
-    .terr-head { max-width: 730px; margin: 0 auto 2.4rem; text-align: center; }
-    .terr-seal { display: flex; justify-content: center; margin-bottom: 1.1rem; }
-    .terr-head .step-kicker { display: block; margin-bottom: 0.7rem; }
-
-    .terr-title {
-      font-family: 'MedievalSharp', serif;
-      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
-      line-height: 1.18;
-      color: var(--ink);
-      margin-bottom: 1rem;
-    }
-    .terr-lead { font-size: 1.05rem; line-height: 1.75; color: var(--ink-soft); }
-
-    /* the map plate — a surveyor's sheet pinned on the parchment */
-    .terr-plate {
-      border: 2.5px solid rgba(59, 42, 26, 0.6);
-      outline: 1px solid rgba(59, 42, 26, 0.32);
-      outline-offset: 6px;
-      background: rgba(232, 217, 180, 0.36);
-      padding: 1.4rem 1.4rem 1rem;
-      transform: rotate(-0.25deg);
-    }
-
-    /* Wide content scrolls inside its own box rather than squeezing the labels
-       into illegibility on a phone. */
-    .terr-map-wrap { overflow-x: auto; }
-    .terr-map {
-      width: 100%;
-      min-width: 540px;
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 4px 9px rgba(74, 50, 20, 0.22));
-    }
-
-    /* Hatched, not tinted: the hatch says "a surveyor has been over this
-       ground", which is the claim the map now makes — the whole region is swept
-       rather than five pockets of it. */
-    .terr-land {
-      fill: url(#terrSurveyed);
-      stroke: var(--ink);
-      stroke-width: 2.4;
-      stroke-linejoin: round;
-    }
-    .terr-dept {
-      font-family: 'IM Fell English', serif;
-      font-style: italic;
-      font-size: 20px;
-      fill: var(--ink-faint);
-      letter-spacing: 0.05em;
-    }
-    .terr-disc { fill: var(--primary); fill-opacity: 0.84; stroke: var(--primary-dark); stroke-width: 2; }
-    .terr-halo { fill: none; stroke: var(--primary); stroke-width: 1.5; stroke-dasharray: 4 6; opacity: 0.45; }
-    .terr-zone-name { font-family: 'MedievalSharp', serif; font-size: 22px; fill: var(--ink-dark); }
-    .terr-zone-num  { font-family: 'Inter', sans-serif; font-size: 14.5px; font-weight: 700; fill: var(--primary); }
-
-    .terr-inset-frame { fill: rgba(224, 205, 162, 0.85); stroke: rgba(59, 42, 26, 0.55); stroke-width: 1.4; }
-    .terr-inset-land  { fill: rgba(180, 150, 100, 0.45); stroke: var(--ink-soft); stroke-width: 1; }
-    .terr-inset-name  { font-family: 'MedievalSharp', serif; font-size: 16px; fill: var(--ink-dark); }
-    .terr-inset-num   { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; fill: var(--primary); }
-    .terr-inset-cap   {
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      fill: var(--ink-faint);
-    }
+    /* SVG map strokes */
+    .m-sea { fill: #DCE2DA; }
+    .m-ripple { fill: none; stroke: #8FA6A3; stroke-width: 1.6; stroke-linecap: round; opacity: 0.7; }
+    .m-coast { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+    .m-coast2 { fill: none; stroke: var(--ink-faint); stroke-width: 1.2; stroke-dasharray: 2 6; stroke-linecap: round; }
+    .m-river { fill: none; stroke: #9FB3B0; stroke-width: 18; stroke-linecap: round; opacity: 0.75; }
+    .m-river-edge { fill: none; stroke: #6F8A86; stroke-width: 1.2; stroke-dasharray: 6 5; opacity: 0.8; }
+    .m-road-o { fill: none; stroke: var(--rule-strong); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+    .m-road-i { fill: none; stroke: #F8F2E1; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+    .m-lane { fill: none; stroke: var(--rule-strong); stroke-width: 3; stroke-linecap: round; opacity: 0.5; }
+    .m-block { fill: url(#hatch); stroke: var(--ink-soft); stroke-width: 1.4; }
+    .m-ink { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .m-ink-soft { fill: none; stroke: var(--ink-faint); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .m-label { font-family: var(--font-flavor); font-style: italic; font-size: 22px; fill: var(--ink-faint); }
+    .m-zone-other { fill: var(--night); fill-opacity: 0.07; stroke: var(--night); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; opacity: 0.75; }
+    .m-zone { fill: var(--night); fill-opacity: 0.09; stroke: var(--night); stroke-width: 2.6; stroke-dasharray: 3 8; stroke-linecap: round; }
+    .m-found { fill: var(--moss); stroke: #F8F2E1; stroke-width: 3; }
+    .m-trail { fill: none; stroke: var(--ink-faint); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 0.1 13; opacity: 0.7; }
+    .m-trail-ink { fill: none; stroke: var(--bordeaux); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0.1 13; }
+    .m-ring { fill: none; stroke: var(--bordeaux); stroke-width: 2; }
+    .m-ring2 { fill: var(--bordeaux); fill-opacity: 0.06; stroke: none; }
+    .m-zone-label { font-family: var(--font-flavor); font-style: italic; font-size: 19px; fill: var(--night); }
 
     @media (prefers-reduced-motion: no-preference) {
-      .terr-halo {
-        animation: terr-pulse 3.8s ease-in-out infinite;
-        transform-box: fill-box;
-        transform-origin: center;
-      }
+      .walker-bob { transform-box: fill-box; }
+      .is-walking .walker-bob { animation: bob 0.42s ease-in-out infinite; }
+      @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+      .m-ring { transition: opacity 180ms ease-out; }
+    }
+
+    /* stops */
+    .stop {
+      min-height: calc(100vh - var(--nav-h));
+      min-height: calc(100svh - var(--nav-h));
+      display: flex; flex-direction: column; justify-content: center;
+      padding: var(--space-12) 0;
+      max-width: 560px;
+    }
+    .stop + .stop { min-height: 80vh; min-height: 80svh; }
+    .stop h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; margin-bottom: var(--space-4); }
+    .stop p.lead + * { margin-top: var(--space-5); }
+
+    /* hero (stop 0) */
+    .hero-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.05; margin: var(--space-3) 0 var(--space-5); }
+    .hero .lead { margin-bottom: var(--space-6); }
+    .hero .voice { font-size: 19px; margin-top: var(--space-6); }
+    .scroll-cue { margin-top: var(--space-6); display: inline-flex; align-items: center; gap: var(--space-2); font: 700 12px/16px var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); text-decoration: none; }
+    .scroll-cue svg { width: 18px; height: 18px; }
+
+    /* cards inside stops */
+    .stop .my-banner, .stop .clue, .stop .quiz { max-width: 440px; }
+    .stop .my-banner { box-shadow: var(--shadow-raised); }
+    .clue {
+      background: var(--paper); border: var(--border-hairline) solid var(--rule); border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-2);
+    }
+    .clue .voice { font-size: 21px; line-height: 1.4; color: var(--ink); }
+    .my-badge .my-ico { flex: none; }
+    .my-banner__eyebrow, .my-cartouche__eyebrow { text-transform: uppercase; }
+
+    /* the reveal — a Journal page opening */
+    .find-card { max-width: 460px; }
+    .find-card .my-cartouche { align-items: stretch; text-align: left; padding: var(--space-5) var(--space-6); }
+    .find-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-2); }
+    .find-top .my-cartouche__title { font-size: 26px; line-height: 30px; }
+    .find-art { width: 100%; height: 120px; margin: var(--space-2) 0; }
+    .find-body { display: flex; flex-direction: column; gap: var(--space-3); border-top: var(--border-hairline) solid var(--rule); padding-top: var(--space-4); margin-top: var(--space-2); }
+    .find-body p { font-size: 15px; line-height: 23px; color: var(--ink-soft); }
+    .find-body .find-note { font-size: 12px; line-height: 16px; color: var(--ink-faint); margin-top: var(--space-2); }
+    .js-motion .find-body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 600ms cubic-bezier(.2,.7,.2,1), opacity 400ms ease-out 150ms, padding 600ms; padding-top: 0; border-top-color: transparent; }
+    .js-motion .find-body > div { overflow: hidden; min-height: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+    .js-motion .find-art .chapel-draw { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1200ms ease-out; }
+    .find-mist { opacity: 0; }
+    .js-motion .find-mist { opacity: 0.92; transition: opacity 900ms ease-out; }
+    .js-motion .revealed .find-body { grid-template-rows: 1fr; opacity: 1; padding-top: var(--space-4); border-top-color: var(--rule); }
+    .js-motion .revealed .find-art .chapel-draw { stroke-dashoffset: 0; }
+    .js-motion .revealed .find-mist { opacity: 0; }
+    .find-body > div { display: flex; flex-direction: column; gap: var(--space-3); }
+
+    /* on-site question, like the app */
+    .quiz {
+      background: var(--paper); border: var(--border-hairline) solid var(--rule); border-radius: var(--radius-lg);
+      padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3);
+      box-shadow: var(--shadow-raised);
+    }
+    .quiz-q { font-family: var(--font-display); font-size: 21px; line-height: 26px; }
+    .quiz-opt {
+      display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-touch);
+      padding: 0 var(--space-4); border: var(--border-control) solid var(--rule-strong); border-radius: var(--radius-sm);
+      font-size: 15px; color: var(--ink); background: var(--paper);
+    }
+    .quiz-opt .ring { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--rule-strong); flex: none; }
+    .quiz-opt.good { border-color: var(--moss); background: var(--moss-tint); font-weight: 700; }
+    .quiz-opt.good .ring { border-color: var(--moss); background: radial-gradient(circle, var(--moss) 0 4px, transparent 5px); }
+    .quiz-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+    .quiz-foot .caption-s { font-size: 13px; line-height: 18px; color: var(--ink-faint); }
+
+    /* ════════ Sections after the walk ════════ */
+    .band { position: relative; max-width: 1180px; margin: 0 auto; padding: 80px var(--gutter); }
+    .band-head { max-width: 720px; margin: 0 auto var(--space-12); text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+    .band-head h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; }
+    .rule-orn { width: 180px; height: 14px; color: var(--rule-strong); margin: var(--space-1) 0; }
+
+    /* territory (stop V) — kept figures, Parchemin dress */
+    #territory { max-width: 1180px; }
+    .terr-plate {
+      background: var(--paper); border: var(--border-hairline) solid var(--rule-strong); box-shadow: var(--shadow-frame);
+      margin: 5px; padding: var(--space-6) var(--space-6) var(--space-4); border-radius: 2px;
+    }
+    .terr-map-wrap { overflow-x: auto; }
+    .terr-map { width: 100%; min-width: 540px; height: auto; display: block; }
+    .terr-land { fill: url(#terrSurveyed); stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+    .terr-dept { font-family: var(--font-flavor); font-style: italic; font-size: 20px; fill: var(--ink-faint); letter-spacing: 0.05em; }
+    .terr-disc { fill: var(--bordeaux); fill-opacity: 0.84; stroke: var(--bordeaux-deep); stroke-width: 2; }
+    .terr-halo { fill: none; stroke: var(--bordeaux); stroke-width: 1.5; stroke-dasharray: 4 6; opacity: 0.45; }
+    .terr-zone-name { font-family: var(--font-display); font-size: 22px; fill: var(--ink); }
+    .terr-zone-num  { font-family: var(--font-sans); font-size: 14.5px; font-weight: 700; fill: var(--bordeaux); }
+    .terr-zone-name, .terr-zone-num, .terr-inset-name, .terr-inset-num { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+    .terr-inset-frame { fill: var(--parchment); stroke: var(--rule-strong); stroke-width: 1.4; }
+    .terr-inset-land  { fill: var(--parchment-deep); stroke: var(--ink-soft); stroke-width: 1; }
+    .terr-inset-name  { font-family: var(--font-display); font-size: 16px; fill: var(--ink); }
+    .terr-inset-num   { font-family: var(--font-sans); font-size: 12px; font-weight: 700; fill: var(--bordeaux); }
+    .terr-inset-cap   { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--ink-faint); }
+    @media (prefers-reduced-motion: no-preference) {
+      .terr-halo { animation: terr-pulse 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
       .terr-zone:nth-child(2n) .terr-halo { animation-delay: 1.1s; }
       .terr-zone:nth-child(3n) .terr-halo { animation-delay: 2.2s; }
-      @keyframes terr-pulse {
-        0%, 100% { opacity: 0.22; }
-        50%      { opacity: 0.7; }
-      }
+      @keyframes terr-pulse { 0%, 100% { opacity: 0.22; } 50% { opacity: 0.7; } }
     }
-
-    .terr-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem 2rem;
-      justify-content: center;
-      margin-top: 1.1rem;
-      padding-top: 0.95rem;
-      border-top: 1px solid rgba(59, 42, 26, 0.22);
-    }
-    .terr-leg {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.73rem;
-      letter-spacing: 0.03em;
-      color: var(--ink-soft);
-    }
+    .terr-legend { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); justify-content: center; margin-top: var(--space-4); padding-top: var(--space-4); border-top: var(--border-hairline) solid var(--rule); }
+    .terr-leg { display: flex; align-items: center; gap: var(--space-2); font-size: 13px; line-height: 18px; color: var(--ink-soft); }
     .terr-leg-mark { flex-shrink: 0; display: block; }
-    .terr-leg-open { width: 14px; height: 14px; border-radius: 50%; background: var(--primary); opacity: 0.85; }
-    /* Mirrors the SVG's #terrSurveyed pattern: same angle, same two colours. */
-    .terr-leg-land {
-      width: 16px; height: 16px;
-      background:
-        repeating-linear-gradient(125deg, rgba(104, 20, 23, 0.35) 0 1px, transparent 1px 6px),
-        rgba(196, 165, 108, 0.55);
-      border: 1px solid rgba(59, 42, 26, 0.4);
-    }
+    .terr-leg-open { width: 14px; height: 14px; border-radius: 50%; background: var(--bordeaux); opacity: 0.85; }
+    .terr-leg-land { width: 16px; height: 16px; background: repeating-linear-gradient(125deg, rgba(104, 20, 23, 0.35) 0 1px, transparent 1px 6px), rgba(196, 165, 108, 0.55); border: 1px solid var(--rule-strong); }
     .terr-leg-scale { display: flex; align-items: center; gap: 3px; }
-    .terr-leg-s, .terr-leg-l {
-      display: block;
-      border-radius: 50%;
-      background: var(--primary);
-      opacity: 0.8;
-    }
-    .terr-leg-s { width: 7px;  height: 7px; }
+    .terr-leg-s, .terr-leg-l { display: block; border-radius: 50%; background: var(--bordeaux); opacity: 0.8; }
+    .terr-leg-s { width: 7px; height: 7px; }
     .terr-leg-l { width: 15px; height: 15px; }
-
-    /* the tally */
-    .terr-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
-      gap: 0.95rem;
-      margin-top: 2.1rem;
-    }
-    .terr-stat {
-      border: 1.5px solid rgba(59, 42, 26, 0.32);
-      background: rgba(232, 217, 180, 0.3);
-      padding: 1.05rem 0.7rem;
-      text-align: center;
-    }
-    .terr-stat b {
-      display: block;
-      font-family: 'MedievalSharp', serif;
-      font-size: 1.85rem;
-      line-height: 1.1;
-      color: var(--primary);
-      margin-bottom: 0.35rem;
-      font-variant-numeric: tabular-nums;
-    }
-    .terr-stat span {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.67rem;
-      font-weight: 600;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      line-height: 1.5;
-    }
-
-    .terr-table-wrap { overflow-x: auto; margin-top: 2rem; }
-    .terr-table {
-      width: 100%;
-      min-width: 480px;
-      border-collapse: collapse;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.86rem;
-    }
-    .terr-table th {
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--ink-faint);
-      text-align: right;
-      padding: 0.5rem 0.6rem;
-      border-bottom: 1.5px solid rgba(59, 42, 26, 0.3);
-      white-space: nowrap;
-    }
-    .terr-table td {
-      padding: 0.62rem 0.6rem;
-      text-align: right;
-      color: var(--ink-soft);
-      border-bottom: 1px solid rgba(59, 42, 26, 0.14);
-      font-variant-numeric: tabular-nums;
-    }
+    .terr-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-2); margin-top: var(--space-8); }
+    .terr-stat { background: var(--paper); border: var(--border-hairline) solid var(--rule); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; gap: 2px; }
+    .terr-stat b { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 28px; color: var(--bordeaux); font-variant-numeric: tabular-nums; }
+    .terr-stat span { font-size: 13px; line-height: 18px; color: var(--ink-soft); }
+    .terr-table-wrap { overflow-x: auto; margin-top: var(--space-8); background: var(--paper); border: var(--border-hairline) solid var(--rule); border-radius: var(--radius-md); }
+    .terr-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 14px; }
+    .terr-table th { font: 700 11px/14px var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); text-align: right; padding: var(--space-3) var(--space-4); border-bottom: var(--border-hairline) solid var(--rule-strong); white-space: nowrap; }
+    .terr-table td { padding: var(--space-3) var(--space-4); text-align: right; color: var(--ink-soft); border-bottom: var(--border-hairline) solid var(--rule); font-variant-numeric: tabular-nums; }
     .terr-table th:first-child, .terr-table td:first-child { text-align: left; }
-    .terr-table td:first-child {
-      font-family: 'IM Fell English', serif;
-      font-size: 1rem;
-      color: var(--ink);
-      font-variant-numeric: normal;
-    }
-    .terr-table .terr-total td {
-      border-bottom: none;
-      border-top: 1.5px solid rgba(59, 42, 26, 0.3);
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .terr-table .terr-play { color: var(--primary); font-weight: 600; }
+    .terr-table td:first-child { font-weight: 700; color: var(--ink); }
+    .terr-table .terr-total td { border-bottom: none; border-top: var(--border-control) solid var(--rule-strong); font-weight: 700; color: var(--ink); }
+    .terr-table .terr-play { color: var(--bordeaux); font-weight: 700; }
+    .terr-note { font-size: 12px; line-height: 1.7; color: var(--ink-faint); text-align: center; max-width: 780px; margin: var(--space-6) auto 0; }
 
-    .terr-note {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
-      line-height: 1.75;
-      color: var(--ink-faint);
-      text-align: center;
-      max-width: 780px;
-      margin: 1.5rem auto 0;
+    /* phone mockup — the app's new look */
+    .phone {
+      width: 300px; flex: none; border-radius: 40px; padding: 10px;
+      background: var(--night-ink); box-shadow: 0 0 0 1px #2a1d12, 0 24px 50px rgba(51, 36, 26, 0.30);
+      position: relative;
     }
+    .phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 70px; height: 6px; margin-left: -35px; border-radius: 3px; background: #23180f; z-index: 2; }
+    .ph {
+      border-radius: 31px; overflow: hidden; height: 680px; display: flex; flex-direction: column;
+      background: var(--parchment); color: var(--ink); font-size: 14px; line-height: 20px;
+    }
+    .ph-top { display: flex; align-items: center; justify-content: space-between; padding: 34px var(--space-4) var(--space-3); border-bottom: var(--border-hairline) solid var(--rule); }
+    .ph-title { font-family: var(--font-display); font-size: 24px; line-height: 28px; }
+    .ph-ib { width: 38px; height: 38px; border-radius: 50%; border: var(--border-hairline) solid var(--rule); background: var(--paper); display: flex; align-items: center; justify-content: center; color: var(--ink-soft); }
+    .ph-ct { flex: 1; padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); overflow: hidden; }
+    .ph-ct > * { flex-shrink: 0; }
+    .ph .my-stat { padding: var(--space-2) var(--space-3); }
+    .ph .my-stat__value { font-size: 22px; line-height: 24px; }
+    .ph .my-stat__label { font-size: 12px; line-height: 16px; }
+    .ph .my-li { padding: 9px var(--space-3); min-height: 0; gap: var(--space-2); cursor: default; }
+    .ph .my-li__title { font-size: 14px; line-height: 18px; }
+    .ph .my-li__sub { font-size: 12px; line-height: 16px; }
+    .ph .my-nav { padding: 6px 0 10px; }
+    .ph .my-nav__item { min-height: 0; font-size: 11px; cursor: default; }
+    .ph .my-nav__item svg { width: 20px; height: 20px; }
+    .rankcard { background: var(--paper); border: var(--border-hairline) solid var(--rule); border-radius: var(--radius-md); padding: var(--space-3); display: flex; gap: var(--space-3); align-items: center; }
+    .rankcard .rk { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .rankcard .rn { font-family: var(--font-display); font-size: 17px; line-height: 20px; }
+    .rankcard .rs { font-size: 11px; line-height: 14px; color: var(--ink-faint); }
+    .seal-rank { width: 46px; height: 46px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 20px; color: var(--ink); border: 2px solid rgba(51, 36, 26, 0.25); box-shadow: inset 0 0 0 3px rgba(248, 242, 225, 0.45); }
+    .seal-bronze { background: var(--rank-bronze); color: var(--paper); }
+    .seal-silver { background: var(--rank-silver); }
+    .seal-gold { background: var(--rank-gold); }
+    .seal-platinum { background: var(--rank-platinum); color: var(--paper); }
+    .ph .my-cap { font-size: 10px; margin-top: 2px; }
+    .ph .my-seg { width: 100%; }
+    .ph .my-seg button { flex: 1; padding: 0 4px; min-height: 30px; font-size: 12px; cursor: default; }
+    .ph .chips { display: flex; gap: 6px; flex-wrap: nowrap; }
+    .ph .my-chip { min-height: 28px; font-size: 12px; padding: 0 10px; cursor: default; }
+    .lb-rank { width: 24px; font-family: var(--font-display); font-size: 16px; text-align: center; color: var(--ink-faint); flex: none; }
+    .lb-me { background: var(--bordeaux-tint); }
+    .lb-me .lb-rank { color: var(--bordeaux); }
+    .avatar { width: 28px; height: 28px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font: 700 12px/1 var(--font-sans); color: var(--paper); }
+
+    /* feature layout (Journal / Community) */
+    .feature { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-12); align-items: start; }
+    .feature.rev { grid-template-columns: minmax(0, 1fr) auto; }
+    .feature.rev .phone { order: 2; }
+    .phone-col { display: flex; justify-content: center; position: sticky; top: calc(var(--nav-h) + 24px); }
+    .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+    .tile {
+      background: var(--paper); border: var(--border-hairline) solid var(--rule); border-radius: var(--radius-md);
+      padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2);
+    }
+    .tile-head { display: flex; align-items: center; gap: var(--space-2); color: var(--bordeaux); }
+    .tile-head .my-ico { width: 22px; height: 22px; }
+    .tile h3 { font-family: var(--font-display); font-weight: 400; font-size: 19px; line-height: 23px; color: var(--ink); }
+    .tile p { font-size: 14px; line-height: 21px; color: var(--ink-soft); }
+    .tile .my-badge { align-self: flex-start; }
+    .tile.wide { grid-column: 1 / -1; }
+    .ranks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); margin-bottom: var(--space-3); }
+    .rank { background: var(--paper); border: var(--border-hairline) solid var(--rule); border-radius: var(--radius-md); padding: var(--space-3) var(--space-2); display: flex; flex-direction: column; align-items: center; gap: var(--space-1); text-align: center; }
+    .rank b { font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+    .rank span { font-size: 12px; line-height: 16px; color: var(--ink-faint); }
+    .ranks-cap { font-size: 13px; color: var(--ink-faint); margin: 0 0 var(--space-6); text-align: center; }
+    .rhythm { display: flex; align-items: flex-end; gap: 6px; height: 64px; padding-top: var(--space-2); }
+    .rhythm i { flex: 1; background: var(--bordeaux); border-radius: 2px 2px 0 0; opacity: 0.85; }
+    .rhythm i:last-child { background: var(--gold); }
+    .rhythm-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); border-top: var(--border-hairline) solid var(--rule-strong); padding-top: 2px; }
+    .bar-row { display: flex; align-items: center; gap: var(--space-2); font-size: 13px; color: var(--ink-soft); }
+    .bar-row .my-progress { flex: 1; }
+
+    /* itineraries teaser — small and honest */
+    .teaser {
+      max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--space-6); align-items: center;
+      background: transparent; border: var(--border-control) dashed var(--rule-strong); border-radius: var(--radius-lg); padding: var(--space-6);
+    }
+    .teaser h2 { font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 30px; margin: var(--space-2) 0; }
+    .teaser p { color: var(--ink-soft); font-size: 15px; }
+    .teaser svg { width: 150px; height: 110px; }
+
+    /* download */
+    #download { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+    .x-spot { width: 120px; height: 120px; }
+    #download h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; }
+    #download .lead { max-width: 560px; }
+    #download .stores { justify-content: center; margin-top: var(--space-3); }
+    .langs { display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; margin-top: var(--space-8); }
+    .lang-item { display: flex; align-items: center; gap: var(--space-2); background: var(--paper); border: var(--border-hairline) solid var(--rule); border-radius: var(--radius-pill); padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1); font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+    .lang-item .my-seal { width: 30px; height: 30px; font-size: 13px; }
+
+    footer.site-foot { background: var(--night-ink); color: var(--parchment); text-align: center; padding: var(--space-12) var(--gutter); border-top: 3px double var(--rule-strong); position: relative; z-index: 61; }
+    .footer-logo { font-family: var(--font-display); font-size: 26px; color: var(--paper); margin-bottom: var(--space-4); }
+    .footer-logo span { color: var(--gold-light); }
+    .footer-links { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); justify-content: center; margin-bottom: var(--space-4); }
+    .footer-links a { color: var(--parchment); font-size: 13px; text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; color: var(--paper); }
+    .footer-copy { font-size: 12px; color: var(--rule); }
 
     /* ── RESPONSIVE ── */
-    @media (max-width: 860px) {
-      .step { grid-template-columns: 1fr; gap: 2.4rem; padding: 5rem 1.5rem; }
-      .step.rev .step-text   { order: 1; }
-      .step.rev .step-visual { order: 2; }
-      .compass-rose { top: 12%; right: 4%; }
+    @media (max-width: 1100px) {
+      .nav-links { gap: var(--space-4); }
+      .feature, .feature.rev { grid-template-columns: 1fr; gap: var(--space-8); }
+      .feature.rev .phone-col { order: 0; }
+      .phone-col { position: static; }
     }
-
-    @media (max-width: 600px) {
-      nav { padding: 0.8rem 1.1rem; }
+    @media (max-width: 960px) {
       .nav-links { display: none; }
-      .cartouche { padding: 2.2rem 1.4rem 2rem; }
-      #territory { padding: 4rem 1.1rem 3rem; }
-      .terr-plate { padding: 0.9rem 0.9rem 0.8rem; }
-      .terr-stat b { font-size: 1.55rem; }
-      .phone { width: 248px; }
-      .phone-screen { height: 506px; }
+    }
+    /* Phone: the map becomes a sticky strip at the top, the stops scroll under it */
+    @media (max-width: 760px) {
+      :root { --nav-h: 56px; --gutter: var(--space-4); }
+      .nav-logo { font-size: 23px; }
+      .lang-btn { min-width: 36px; padding: 0 6px; }
+      #walk { grid-template-columns: minmax(0, 1fr); padding: 0; }
+      .walk-map {
+        grid-column: 1; grid-row: 1;
+        height: 42vh; height: 42svh; min-height: 280px;
+        padding: var(--space-2) var(--space-2) var(--space-2);
+        background: var(--parchment);
+        box-shadow: 0 10px 14px -10px rgba(51, 36, 26, 0.35);
+      }
+      .walk-stops { grid-column: 1; grid-row: 2; padding: 0 var(--gutter); }
+      .stop, .stop + .stop { min-height: 0; padding: var(--space-8) 0 var(--space-12); max-width: none; }
+      .stop + .stop { min-height: 52vh; min-height: 52svh; }
+      .stop.hero { padding-top: var(--space-6); }
+      .hero-title { font-size: 38px; }
+      .lead { font-size: 16px; }
+      .map-title { top: var(--space-2); left: var(--space-2); padding: 4px var(--space-3); }
+      .map-title-name { font-size: 16px; line-height: 20px; }
+      .map-title .eyebrow-b { font-size: 9px; }
+      .map-compass { width: 52px; height: 52px; right: var(--space-2); bottom: var(--space-2); }
+      .map-hud { bottom: auto; top: var(--space-2); }
+      .map-title { transition: opacity 180ms ease-out; }
+      .map-panel.is-on .map-title { opacity: 0; }
+      .map-hud .my-toast { padding: var(--space-2) var(--space-3); font-size: 13px; line-height: 18px; }
+      .warmth { padding: 4px var(--space-3); }
+      .band { padding: 72px var(--gutter); }
+      .terr-plate { padding: var(--space-3); }
+      .tiles { grid-template-columns: 1fr; }
+      .ranks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .teaser { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: var(--space-5); }
+      .phone { width: 280px; }
+      .ph { height: 680px; }
+      .find-card .my-cartouche { padding: var(--space-4); }
+    }
+    @media (max-width: 360px) {
+      .lang-btn { min-width: 32px; }
+      .nav-logo { font-size: 20px; }
     }
   </style>
 </head>
 <body>
 
-<div class="vignette"></div>
+<div class="vignette" aria-hidden="true"></div>
 
-<!-- NAV -->
-<nav>
+<nav class="site-nav" aria-label="Mystigo">
   <a href="/" class="nav-logo">Myst<span>i</span>go</a>
   <ul class="nav-links">
-    <li><a href="#hero"     data-i18n="nav.adventure"></a></li>
-    <li><a href="#step-1"   data-i18n="nav.trail"></a></li>
+    <li><a href="#walk"      data-i18n="nav.discover"></a></li>
     <li><a href="#territory" data-i18n="nav.lands"></a></li>
-    <li><a href="#download" data-i18n="nav.download"></a></li>
-    <li><a href="terms.html" data-i18n="nav.terms"></a></li>
+    <li><a href="#carnet"    data-i18n="nav.journal"></a></li>
+    <li><a href="#community" data-i18n="nav.community"></a></li>
+    <li><a href="#download"  data-i18n="nav.download"></a></li>
   </ul>
-  <div class="lang-switcher">
-    <button class="lang-btn active" data-lang="en">EN</button>
-    <button class="lang-btn"        data-lang="fr">FR</button>
-    <button class="lang-btn"        data-lang="pt">PT</button>
-    <button class="lang-btn"        data-lang="zh">中</button>
+  <div class="lang-switcher" role="group" aria-label="Language">
+    <button class="lang-btn active" data-lang="en" lang="en">EN</button>
+    <button class="lang-btn"        data-lang="fr" lang="fr">FR</button>
+    <button class="lang-btn"        data-lang="pt" lang="pt">PT</button>
+    <button class="lang-btn"        data-lang="zh" lang="zh" aria-label="中文">中</button>
   </div>
 </nav>
 
-<div id="page">
-  <svg id="trail-svg" aria-hidden="true">
-    <defs>
-      <clipPath id="inkClip"><rect id="inkRect" x="0" y="0" width="100%" height="0" /></clipPath>
-    </defs>
-    <path id="trail-base" class="trail-base" d="" />
-    <path id="trail-ink"  class="trail-ink"  d="" clip-path="url(#inkClip)" />
-    <g id="traveler" style="display:none;">
-      <g id="traveler-flip">
-        <g class="walker-bob">
-          <ellipse cx="0" cy="17" rx="10" ry="3" fill="rgba(59,42,26,0.25)" />
-          <g stroke="#2a1c0f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <path d="M0 -7 L0 3" />
-            <path d="M0 -4.5 L-5.5 0.5" />
-            <path d="M0 -4.5 L5 -7.5" />
-            <path d="M6 -10 L8.5 7" />
-            <path d="M0 3 L-5 11" />
-            <path d="M0 3 L4 7.5 L4.5 12" />
+<main id="page">
+
+  <!-- ═══ THE WALK: a sticky hand-drawn map; the stops scroll beside it ═══ -->
+  <section id="walk" aria-labelledby="hero-title">
+    <div class="walk-map">
+      <div class="map-panel">
+        <svg class="map-svg" id="map-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="map-svg-title">
+<title id="map-svg-title" data-i18n="map.alt"></title>
+<defs>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="7" height="7" fill="#E9DDBF"/><line x1="0" y1="0" x2="0" y2="7" stroke="#8A6F4D" stroke-width="1" opacity="0.55"/></pattern>
+  <pattern id="field" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-20)"><line x1="0" y1="0" x2="0" y2="12" stroke="#8A6F4D" stroke-width="1" opacity="0.35"/></pattern>
+  <filter id="mistBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <mask id="trailMask" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1200" height="1200"><path id="trail-mask" d="" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/></mask>
+</defs>
+<path class="m-sea" d="M -20,640 C 80,610 140,690 210,705 S 290,780 320,850 S 420,960 470,1020 L -20,1020 Z"/>
+<path class="m-ripple" d="M40,730 q9,-7 18,0 q9,7 18,0"/>
+<path class="m-ripple" d="M110,780 q9,-7 18,0 q9,7 18,0"/>
+<path class="m-ripple" d="M60,860 q9,-7 18,0 q9,7 18,0"/>
+<path class="m-ripple" d="M170,860 q9,-7 18,0 q9,7 18,0"/>
+<path class="m-ripple" d="M230,930 q9,-7 18,0 q9,7 18,0"/>
+<path class="m-ripple" d="M120,950 q9,-7 18,0 q9,7 18,0"/>
+<path class="m-ripple" d="M30,990 q9,-7 18,0 q9,7 18,0"/>
+<path class="m-ripple" d="M300,990 q9,-7 18,0 q9,7 18,0"/>
+<path class="m-ripple" d="M200,810 q9,-7 18,0 q9,7 18,0"/>
+<path class="m-coast2" d="M -20,662 C 80,632 130,712 196,726 S 270,800 300,866 S 400,975 450,1030"/>
+<path class="m-coast" d="M -20,640 C 80,610 140,690 210,705 S 290,780 320,850 S 420,960 470,1020"/>
+<text class="m-label" x="70" y="905" data-i18n="map.sea"></text>
+<polygon points="70,70 250,50 275,190 95,225" fill="url(#field)" stroke="#8A6F4D" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8"/>
+<polygon points="300,60 420,70 410,170 310,160" fill="url(#field)" stroke="#8A6F4D" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8"/>
+<polygon points="110,250 240,240 230,330 120,350" fill="url(#field)" stroke="#8A6F4D" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8"/>
+<rect class="m-block" x="380" y="360" width="40" height="26" transform="rotate(-8 400.0 373.0)"/>
+<rect class="m-block" x="430" y="380" width="34" height="30" transform="rotate(5 447.0 395.0)"/>
+<rect class="m-block" x="520" y="370" width="46" height="28" transform="rotate(-4 543.0 384.0)"/>
+<rect class="m-block" x="570" y="402" width="30" height="24" transform="rotate(10 585.0 414.0)"/>
+<rect class="m-block" x="630" y="384" width="44" height="30" transform="rotate(-6 652.0 399.0)"/>
+<rect class="m-block" x="690" y="392" width="36" height="28" transform="rotate(4 708.0 406.0)"/>
+<rect class="m-block" x="400" y="420" width="30" height="30" transform="rotate(0 415.0 435.0)"/>
+<rect class="m-block" x="560" y="448" width="38" height="22" transform="rotate(-10 579.0 459.0)"/>
+<rect class="m-block" x="640" y="424" width="30" height="26" transform="rotate(8 655.0 437.0)"/>
+<rect class="m-block" x="726" y="420" width="42" height="30" transform="rotate(-3 747.0 435.0)"/>
+<rect class="m-block" x="800" y="410" width="36" height="26" transform="rotate(6 818.0 423.0)"/>
+<rect class="m-block" x="826" y="452" width="30" height="22" transform="rotate(-5 841.0 463.0)"/>
+<rect class="m-block" x="330" y="382" width="26" height="24" transform="rotate(12 343.0 394.0)"/>
+<rect class="m-block" x="500" y="250" width="40" height="30" transform="rotate(-5 520.0 265.0)"/>
+<rect class="m-block" x="560" y="262" width="30" height="26" transform="rotate(6 575.0 275.0)"/>
+<rect class="m-block" x="380" y="270" width="34" height="24" transform="rotate(4 397.0 282.0)"/>
+<rect class="m-block" x="620" y="250" width="40" height="30" transform="rotate(-8 640.0 265.0)"/>
+<rect class="m-block" x="860" y="560" width="40" height="28" transform="rotate(6 880.0 574.0)"/>
+<rect class="m-block" x="470" y="600" width="30" height="26" transform="rotate(-6 485.0 613.0)"/>
+<rect class="m-block" x="420" y="640" width="36" height="24" transform="rotate(8 438.0 652.0)"/>
+<rect class="m-block" x="820" y="640" width="30" height="30" transform="rotate(-4 835.0 655.0)"/>
+<path class="m-river" d="M 780,-20 C 760,110 820,200 770,290 S 610,330 520,420 S 380,560 330,640 S 280,760 318,850"/><path class="m-river-edge" d="M 780,-20 C 760,110 820,200 770,290 S 610,330 520,420 S 380,560 330,640 S 280,760 318,850"/>
+<path class="m-lane" d="M 300,180 L 340,330 L 380,470 L 330,600"/>
+<path class="m-lane" d="M 600,330 L 640,200 L 700,60"/>
+<path class="m-lane" d="M 380,470 L 520,470"/>
+<path class="m-lane" d="M 560,560 L 850,720"/>
+<path class="m-lane" d="M 610,730 L 800,560"/>
+<path class="m-lane" d="M 760,470 L 800,560"/>
+<path class="m-lane" d="M 150,470 L 380,470"/>
+<path class="m-road-o" d="M -20,330 C 200,300 420,360 600,330 S 860,300 1020,350"/>
+<path class="m-road-o" d="M 450,-20 C 470,150 440,250 470,330 S 520,480 560,560 S 640,760 690,1020"/>
+<path class="m-road-o" d="M 470,330 C 560,420 640,460 760,470 S 920,520 1020,500"/>
+<path class="m-road-i" d="M -20,330 C 200,300 420,360 600,330 S 860,300 1020,350"/>
+<path class="m-road-i" d="M 450,-20 C 470,150 440,250 470,330 S 520,480 560,560 S 640,760 690,1020"/>
+<path class="m-road-i" d="M 470,330 C 560,420 640,460 760,470 S 920,520 1020,500"/>
+<g transform="translate(479 330) rotate(-10)" class="m-ink"><path d="M-16,-12 L16,-12 M-16,12 L16,12"/></g>
+<g transform="translate(470 452) rotate(40)" class="m-ink"><path d="M-16,-12 L16,-12 M-16,12 L16,12"/></g>
+<g transform="translate(560 70) scale(1.25)" class="m-ink-soft"><path d="M5 62 L30 18 L42 38 L52 24 L70 62"/><path d="M60 62 L88 10 L104 36 L114 22 L135 62"/><path d="M24 30 L30 24 L36 32"/><path d="M82 24 L88 16 L96 28"/></g>
+<g class="m-ink-soft"><path d="M881,130 v8"/><circle cx="881" cy="119" r="11"/></g>
+<g class="m-ink-soft"><path d="M923,114 v8"/><circle cx="923" cy="106" r="8"/></g>
+<g class="m-ink-soft"><path d="M945,176 v8"/><circle cx="945" cy="168" r="8"/></g>
+<g class="m-ink-soft"><path d="M886,182 v8"/><circle cx="886" cy="174" r="8"/></g>
+<g class="m-ink-soft"><path d="M956,173 v8"/><circle cx="956" cy="164" r="9"/></g>
+<g class="m-ink-soft"><path d="M844,122 v8"/><circle cx="844" cy="111" r="11"/></g>
+<g class="m-ink-soft"><path d="M893,117 v8"/><circle cx="893" cy="108" r="9"/></g>
+<g class="m-ink-soft"><path d="M851,181 v8"/><circle cx="851" cy="170" r="11"/></g>
+<g class="m-ink-soft"><path d="M847,180 v8"/><circle cx="847" cy="172" r="8"/></g>
+<g class="m-ink-soft"><path d="M878,862 v8"/><circle cx="878" cy="850" r="12"/></g>
+<g class="m-ink-soft"><path d="M857,855 v8"/><circle cx="857" cy="843" r="12"/></g>
+<g class="m-ink-soft"><path d="M900,785 v8"/><circle cx="900" cy="776" r="9"/></g>
+<g class="m-ink-soft"><path d="M855,850 v8"/><circle cx="855" cy="841" r="9"/></g>
+<g class="m-ink-soft"><path d="M887,832 v8"/><circle cx="887" cy="823" r="9"/></g>
+<g class="m-ink-soft"><path d="M919,797 v8"/><circle cx="919" cy="785" r="12"/></g>
+<g class="m-ink-soft"><path d="M889,850 v8"/><circle cx="889" cy="841" r="9"/></g>
+<g class="m-ink-soft"><path d="M863,856 v8"/><circle cx="863" cy="844" r="12"/></g>
+<g class="m-ink-soft"><path d="M931,804 v8"/><circle cx="931" cy="794" r="10"/></g>
+<g class="m-ink-soft"><path d="M862,848 v8"/><circle cx="862" cy="840" r="8"/></g>
+<g class="m-ink-soft"><path d="M132,529 v8"/><circle cx="132" cy="517" r="12"/></g>
+<g class="m-ink-soft"><path d="M86,585 v8"/><circle cx="86" cy="573" r="12"/></g>
+<g class="m-ink-soft"><path d="M114,619 v8"/><circle cx="114" cy="609" r="10"/></g>
+<g class="m-ink-soft"><path d="M119,595 v8"/><circle cx="119" cy="584" r="11"/></g>
+<g class="m-ink-soft"><path d="M106,557 v8"/><circle cx="106" cy="548" r="9"/></g>
+<g class="m-ink-soft"><path d="M291,582 v8"/><circle cx="291" cy="573" r="9"/></g>
+<g class="m-ink-soft"><path d="M200,633 v8"/><circle cx="200" cy="623" r="10"/></g>
+<g class="m-ink-soft"><path d="M257,623 v8"/><circle cx="257" cy="613" r="10"/></g>
+<g class="m-ink-soft"><path d="M283,617 v8"/><circle cx="283" cy="607" r="10"/></g>
+<g id="other-zones">
+<path class="m-zone-other" d="M 289,272 Q 294,295 273,305 Q 252,316 234,304 Q 216,292 201,280 Q 187,269 187,250 Q 188,231 198,213 Q 209,196 230,189 Q 252,183 262,203 Q 272,223 278,237 Q 283,250 289,272 Z"/>
+<path class="m-zone-other" d="M 919,271 Q 911,293 889,289 Q 866,286 854,284 Q 841,283 821,277 Q 801,271 803,251 Q 804,230 818,215 Q 831,200 850,203 Q 868,206 885,210 Q 902,215 915,232 Q 927,250 919,271 Z"/>
+<path class="m-zone-other" d="M 605,898 Q 604,917 586,923 Q 569,930 550,930 Q 531,931 517,916 Q 504,900 513,883 Q 523,866 532,857 Q 541,847 556,831 Q 572,814 584,832 Q 596,850 601,865 Q 606,880 605,898 Z"/>
+<path class="m-zone-other" d="M 178,430 Q 173,439 165,448 Q 157,457 145,452 Q 134,447 129,439 Q 123,430 119,418 Q 114,407 119,391 Q 124,375 141,374 Q 158,372 172,381 Q 186,389 185,405 Q 184,420 178,430 Z"/>
+<circle class="m-found" cx="640" cy="180" r="8"/>
+<circle class="m-found" cx="330" cy="560" r="8"/>
+<circle class="m-found" cx="900" cy="420" r="8"/>
+</g>
+<g id="zone"><path class="m-zone" id="zone-path" d="M 598,622 C 600,585 640,566 668,574 C 690,546 744,552 760,580 C 792,590 802,630 782,652 C 798,688 768,726 730,720 C 710,748 656,744 642,722 C 604,724 582,690 596,664 C 580,650 586,632 598,622 Z"/><text class="m-zone-label" id="zone-label" x="690" y="770" text-anchor="middle" data-i18n="map.zone"></text></g>
+<g id="mist" filter="url(#mistBlur)" fill="#F8F2E1"><ellipse cx="700" cy="620" rx="70" ry="40"/><ellipse cx="660" cy="680" rx="60" ry="34"/><ellipse cx="740" cy="660" rx="40" ry="30"/></g>
+<g id="chapel" transform="translate(738 612)" opacity="0">
+  <g fill="#F8F2E1" stroke="#33241A" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-24,0 V-26 H24 V0 Z"/><path d="M-28,-26 L0,-48 L28,-26 Z"/><path d="M-7,-46 V-62 H7 V-46"/>
+  </g>
+  <g fill="none" stroke="#33241A" stroke-width="2" stroke-linecap="round"><path d="M0,-62 V-74 M-5,-69 H5"/><path d="M-6,0 V-11 A6,6 0 0 1 6,-11 V0"/><path d="M-16,-14 v-6 M16,-14 v-6"/><path d="M-32,0 H32" stroke="#7A5F40"/></g>
+</g>
+<g id="valid" opacity="0" transform="translate(774 576)"><circle r="15" fill="#2E6B45" stroke="#F8F2E1" stroke-width="3"/><path d="M-6,0 l4,4 l8,-8" fill="none" stroke="#F8F2E1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path class="m-trail" id="trail" d="M 180,470 C 260,440 330,500 400,520 S 500,600 560,690 S 650,722 680,680 S 694,652 696,648"/>
+<path class="m-trail-ink" d="M 180,470 C 260,440 330,500 400,520 S 500,600 560,690 S 650,722 680,680 S 694,652 696,648" mask="url(#trailMask)"/>
+<circle cx="180" cy="470" r="7" fill="none" stroke="#681417" stroke-width="2.4"/>
+<g id="ring" opacity="0"><circle class="m-ring2" id="ring-fill" r="40"/><circle class="m-ring" id="ring-line" r="40"/></g>
+<g id="walker" transform="translate(180 470)"><g id="walker-s"><g id="walker-flip"><g class="walker-bob">
+  <ellipse cx="0" cy="17" rx="10" ry="3" fill="rgba(51,36,26,0.25)"/>
+  <g stroke="#33241A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M0 -7 L0 3"/><path d="M0 -4.5 L-5.5 0.5"/><path d="M0 -4.5 L5 -7.5"/><path d="M6 -10 L8.5 7"/><path d="M0 3 L-5 11"/><path d="M0 3 L4 7.5 L4.5 12"/>
+  </g>
+  <circle cx="0" cy="-11" r="3.6" fill="#33241A"/>
+  <path d="M-5.5 -13.5 L5.5 -13.5 L2.5 -14.5 L1.5 -18.5 L-2.5 -18 L-3.5 -14.5 Z" fill="#33241A"/>
+</g></g></g></g>
+</svg>
+        <div class="map-title" aria-hidden="true">
+          <div class="eyebrow-b" data-i18n="map.sheet"></div>
+          <div class="map-title-name" data-i18n="map.town"></div>
+        </div>
+        <svg class="map-compass" viewBox="0 0 100 100" aria-hidden="true">
+          <g stroke="#33241A" fill="none" stroke-width="1">
+            <circle cx="50" cy="50" r="34" /><circle cx="50" cy="50" r="28" stroke-dasharray="2 3" />
           </g>
-          <circle cx="0" cy="-11" r="3.6" fill="#2a1c0f" />
-          <path d="M-5.5 -13.5 L5.5 -13.5 L2.5 -14.5 L1.5 -18.5 L-2.5 -18 L-3.5 -14.5 Z" fill="#2a1c0f" />
-        </g>
-      </g>
-    </g>
-  </svg>
-
-  <!-- HERO -->
-  <section id="hero">
-    <svg class="compass-rose" viewBox="0 0 100 100" aria-hidden="true">
-      <g stroke="#3b2a1a" fill="none" stroke-width="1">
-        <circle cx="50" cy="50" r="34" />
-        <circle cx="50" cy="50" r="28" stroke-dasharray="2 3" />
-        <circle cx="50" cy="50" r="4" fill="#3b2a1a" stroke="none" />
-      </g>
-      <g fill="#3b2a1a">
-        <polygon points="50,8 54,46 50,50 46,46" />
-        <polygon points="50,92 54,54 50,50 46,54" opacity="0.55" />
-        <polygon points="8,50 46,46 50,50 46,54" opacity="0.55" />
-        <polygon points="92,50 54,46 50,50 54,54" opacity="0.55" />
-        <polygon points="26,26 46,44 44,46" opacity="0.4" />
-        <polygon points="74,26 56,44 54,42" opacity="0.4" />
-        <polygon points="26,74 44,56 42,54" opacity="0.4" />
-        <polygon points="74,74 56,56 58,54" opacity="0.4" />
-      </g>
-      <text x="50" y="6" text-anchor="middle" font-size="9" font-family="serif" fill="#3b2a1a">N</text>
-    </svg>
-
-    <svg class="hero-doodle-left" viewBox="0 0 140 70" aria-hidden="true">
-      <g stroke="#3b2a1a" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M5 62 L30 18 L42 38 L52 24 L70 62" />
-        <path d="M60 62 L88 10 L104 36 L114 22 L135 62" />
-        <path d="M24 30 L30 24 L36 32" />
-        <path d="M82 24 L88 16 L96 28" />
-      </g>
-    </svg>
-
-    <div class="cartouche">
-      <div class="hero-kicker" data-i18n="hero.kicker"></div>
-      <h1 class="hero-title" data-i18n-html="hero.title"></h1>
-      <p class="hero-subtitle" data-i18n="hero.sub"></p>
-      <div class="hero-store-icons">
-        <a href="#download" class="store-badge">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M3.18 23.5C2.84 23.31 2.5 22.96 2.5 22.38V1.62C2.5 1.04 2.84 0.69 3.18 0.5L14.29 11.94L3.18 23.5Z" fill="#EA4335"/>
-            <path d="M18.37 15.8L14.29 11.94L18.37 8.08L21.5 9.9C22.38 10.42 22.38 11.46 21.5 11.98L18.37 15.8Z" fill="#FBBC04"/>
-            <path d="M3.18 23.5L14.29 11.94L18.37 15.8L5.5 23.23C4.71 23.66 3.77 23.84 3.18 23.5Z" fill="#34A853"/>
-            <path d="M3.18 0.5C3.77 0.16 4.71 0.34 5.5 0.77L18.37 8.08L14.29 11.94L3.18 0.5Z" fill="#4285F4"/>
-          </svg>
-          <div class="badge-label">
-            <span class="badge-sub"  data-i18n="store.play.sub"></span>
-            <span class="badge-name">Google Play</span>
+          <g fill="#33241A">
+            <polygon points="50,8 54,46 50,50 46,46" fill="#681417" />
+            <polygon points="50,92 54,54 50,50 46,54" opacity="0.55" />
+            <polygon points="8,50 46,46 50,50 46,54" opacity="0.55" />
+            <polygon points="92,50 54,46 50,50 54,54" opacity="0.55" />
+            <polygon points="26,26 46,44 44,46" opacity="0.4" /><polygon points="74,26 56,44 54,42" opacity="0.4" />
+            <polygon points="26,74 44,56 42,54" opacity="0.4" /><polygon points="74,74 56,56 58,54" opacity="0.4" />
+            <circle cx="50" cy="50" r="3.5" />
+          </g>
+          <text x="50" y="6" text-anchor="middle" font-size="9" font-family="MedievalSharp, serif" fill="#33241A">N</text>
+        </svg>
+        <div class="map-hud" id="map-hud" aria-hidden="true">
+          <div class="warmth" id="warmth">
+            <span class="my-cap" data-i18n="hud.warmth"></span>
+            <div class="my-steps" id="warmth-steps"><span></span><span></span><span></span><span></span><span></span></div>
           </div>
-        </a>
-        <a href="#download" class="store-badge">
-          <svg width="20" height="22" viewBox="0 0 814 1000" fill="#E9E6DF" xmlns="http://www.w3.org/2000/svg">
-            <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105.4-57.4-155.9-127.3C34 353.5 6.4 262.7 6.4 175.7 6.4 79.8 43.8 37.6 98.5 37.6c49.7 0 82.1 33.4 139.7 33.4 55.8 0 92.7-33.4 143.8-33.4 52.3 0 90.7 32.9 131.3 91.9C537.3 164.5 578.7 194 620.1 194c49.7 0 87.1 30.6 91.8 34.3zm-37-235.3c-33.4 40.7-85 72.8-139.7 72.8-6.4 0-12.8-.6-19.2-1.3C566.3 108.9 610 60 644.8 26.2c-.6 38.2-28.8 79-45.4 79.4z"/>
-          </svg>
-          <div class="badge-label">
-            <span class="badge-sub"  data-i18n="store.apple.sub"></span>
-            <span class="badge-name">App Store</span>
-          </div>
-        </a>
-      </div>
-    </div>
-
-    <div class="hero-scroll">
-      <span data-i18n="hero.scroll"></span>
-      <span class="arrow">⌄</span>
-    </div>
-    <div class="trail-stop-point" data-trail-point></div>
-  </section>
-
-  <!-- STEP 1 — choose your quest -->
-  <section class="step" id="step-1">
-    <div class="step-text">
-      <div class="step-head">
-        <div class="trail-stop" data-trail-point><div class="seal">I</div></div>
-        <div class="step-kicker"><span data-i18n="step.word"></span> 1/7</div>
-      </div>
-      <h2 class="step-title" data-i18n="s1.title"></h2>
-      <p class="step-body" data-i18n="s1.body"></p>
-    </div>
-    <div class="step-visual">
-      <div class="quest-notes">
-        <div class="quest-note">
-          <h4 data-i18n="it1.name"></h4>
-          <div class="meta"><span data-i18n="it1.meta"></span><span class="stars">★★★★★</span></div>
-        </div>
-        <div class="quest-note">
-          <h4 data-i18n="it2.name"></h4>
-          <div class="meta"><span data-i18n="it2.meta"></span><span class="stars">★★★★☆</span></div>
-        </div>
-        <div class="quest-note">
-          <h4 data-i18n="it3.name"></h4>
-          <div class="meta"><span data-i18n="it3.meta"></span><span class="stars">★★★★★</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STEP 2 — walk toward the unknown (Figma homage) -->
-  <section class="step rev" id="step-2">
-    <div class="step-text">
-      <div class="step-head">
-        <div class="trail-stop" data-trail-point><div class="seal">II</div></div>
-        <div class="step-kicker"><span data-i18n="step.word"></span> 2/7</div>
-      </div>
-      <h2 class="step-title" data-i18n="s2.title"></h2>
-      <p class="step-body" data-i18n="s2.body"></p>
-    </div>
-    <div class="step-visual">
-      <div class="phone tilt-r">
-        <div class="phone-screen">
-          <div class="app-topbar"><span class="back">‹</span><span data-i18n="m2.step"></span></div>
-          <div class="app-map">
-            <svg class="map-route" viewBox="0 0 252 310" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M48 226 C 80 200, 70 150, 120 120 S 190 80, 198 60"
-                    fill="none" stroke="#681417" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity="0.85"/>
-            </svg>
-            <div class="fuzzy-zone"></div>
-            <div class="user-dot"></div>
-            <div class="map-hint-card">
-              <div class="hint-label" data-i18n="m2.label"></div>
-              <div class="hint-text" data-i18n="m2.hint"></div>
-              <div class="hint-dist">📍 <span data-i18n="m2.dist"></span></div>
-            </div>
-          </div>
-          <div class="app-bottomnav">
-            <div class="tab">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 11 L12 4 L21 11 V20 H14 V14 H10 V20 H3 Z"/></svg>
-              <span data-i18n="mock.home"></span>
-            </div>
-            <div class="tab active">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 4 L3 6 V20 L9 18 L15 20 L21 18 V4 L15 6 L9 4 Z M9 4 V18 M15 6 V20"/></svg>
-              <span data-i18n="mock.map"></span>
-            </div>
-            <div class="tab">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M8 6 H20 M8 12 H20 M8 18 H20 M4 6 H4.01 M4 12 H4.01 M4 18 H4.01"/></svg>
-              <span data-i18n="mock.list"></span>
-            </div>
-            <div class="tab">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21 C4 16.6 7.6 14 12 14 C16.4 14 20 16.6 20 21"/></svg>
-              <span data-i18n="mock.profile"></span>
-            </div>
+          <div class="my-toast my-toast--info" id="hud-toast">
+            <span class="my-toast__icon" id="hud-icon"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></span>
+            <span class="my-toast__text" id="hud-text"></span>
           </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- STEP 3 — solve the enigma -->
-  <section class="step" id="step-3">
-    <div class="step-text">
-      <div class="step-head">
-        <div class="trail-stop" data-trail-point><div class="seal">III</div></div>
-        <div class="step-kicker"><span data-i18n="step.word"></span> 3/7</div>
-      </div>
-      <h2 class="step-title" data-i18n="s3.title"></h2>
-      <p class="step-body" data-i18n="s3.body"></p>
-      <div class="enigma-chips">
-        <span class="chip"><span class="chip-dot dot-red"></span>   <span data-i18n="e1"></span></span>
-        <span class="chip"><span class="chip-dot dot-navy"></span>  <span data-i18n="e2"></span></span>
-        <span class="chip"><span class="chip-dot dot-green"></span> <span data-i18n="e3"></span></span>
-        <span class="chip"><span class="chip-dot dot-yellow"></span><span data-i18n="e4"></span></span>
-        <span class="chip"><span class="chip-dot dot-red"></span>   <span data-i18n="e5"></span></span>
-        <span class="chip"><span class="chip-dot dot-navy"></span>  <span data-i18n="e6"></span></span>
-        <span class="chip"><span class="chip-dot dot-green"></span> <span data-i18n="e7"></span></span>
-        <span class="chip"><span class="chip-dot dot-yellow"></span><span data-i18n="e8"></span></span>
-      </div>
-    </div>
-    <div class="step-visual">
-      <div class="phone tilt-l">
-        <div class="phone-screen">
-          <div class="app-topbar"><span class="back">‹</span><span data-i18n="m3.step"></span></div>
-          <div class="enigma-img">🦁</div>
-          <div class="enigma-body">
-            <div class="enigma-title" data-i18n="m3.title"></div>
-            <div class="enigma-q" data-i18n="m3.q"></div>
-            <div class="enigma-input" data-i18n="m3.ph"></div>
-            <div class="enigma-validate" data-i18n="m3.btn"></div>
-            <div class="enigma-hint">💡 <span data-i18n="m3.hint"></span></div>
-          </div>
-          <div class="app-bottomnav">
-            <div class="tab">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 11 L12 4 L21 11 V20 H14 V14 H10 V20 H3 Z"/></svg>
-              <span data-i18n="mock.home"></span>
-            </div>
-            <div class="tab active">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 4 L3 6 V20 L9 18 L15 20 L21 18 V4 L15 6 L9 4 Z M9 4 V18 M15 6 V20"/></svg>
-              <span data-i18n="mock.map"></span>
-            </div>
-            <div class="tab">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M8 6 H20 M8 12 H20 M8 18 H20 M4 6 H4.01 M4 12 H4.01 M4 18 H4.01"/></svg>
-              <span data-i18n="mock.list"></span>
-            </div>
-            <div class="tab">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21 C4 16.6 7.6 14 12 14 C16.4 14 20 16.6 20 21"/></svg>
-              <span data-i18n="mock.profile"></span>
-            </div>
+    <div class="walk-stops">
+
+      <!-- Stop 0 — hero: the map is already there -->
+      <article class="stop hero" data-stop="0">
+        <div class="eyebrow-b" data-i18n="hero.kicker"></div>
+        <h1 class="hero-title" id="hero-title" data-i18n-html="hero.title"></h1>
+        <p class="lead" data-i18n="hero.sub"></p>
+        <div class="stores">
+          <a href="https://play.google.com/store/apps/details?id=com.mystigo.app" class="store-badge" rel="noopener">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.18 23.5C2.84 23.31 2.5 22.96 2.5 22.38V1.62C2.5 1.04 2.84 0.69 3.18 0.5L14.29 11.94L3.18 23.5Z" fill="#EA4335"/><path d="M18.37 15.8L14.29 11.94L18.37 8.08L21.5 9.9C22.38 10.42 22.38 11.46 21.5 11.98L18.37 15.8Z" fill="#FBBC04"/><path d="M3.18 23.5L14.29 11.94L18.37 15.8L5.5 23.23C4.71 23.66 3.77 23.84 3.18 23.5Z" fill="#34A853"/><path d="M3.18 0.5C3.77 0.16 4.71 0.34 5.5 0.77L18.37 8.08L14.29 11.94L3.18 0.5Z" fill="#4285F4"/></svg>
+            <span class="badge-label"><span class="badge-sub" data-i18n="store.play.sub"></span><span class="badge-name">Google Play</span></span>
+          </a>
+          <span class="store-badge is-soon" aria-disabled="true">
+            <svg width="20" height="22" viewBox="0 0 814 1000" fill="currentColor" aria-hidden="true"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105.4-57.4-155.9-127.3C34 353.5 6.4 262.7 6.4 175.7 6.4 79.8 43.8 37.6 98.5 37.6c49.7 0 82.1 33.4 139.7 33.4 55.8 0 92.7-33.4 143.8-33.4 52.3 0 90.7 32.9 131.3 91.9C537.3 164.5 578.7 194 620.1 194c49.7 0 87.1 30.6 91.8 34.3zm-37-235.3c-33.4 40.7-85 72.8-139.7 72.8-6.4 0-12.8-.6-19.2-1.3C566.3 108.9 610 60 644.8 26.2c-.6 38.2-28.8 79-45.4 79.4z"/></svg>
+            <span class="badge-label"><span class="badge-sub" data-i18n="store.apple.sub"></span><span class="badge-name">App Store</span></span>
+          </span>
+        </div>
+        <p class="voice" data-i18n="hero.voice"></p>
+        <a class="scroll-cue" href="#stop-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span data-i18n="hero.scroll"></span></a>
+      </article>
+
+      <!-- Stop I — a zone appears -->
+      <article class="stop" data-stop="1" id="stop-1">
+        <div class="stop-head"><div class="stop-seal" aria-hidden="true">I</div><div class="eyebrow-b" data-i18n="s1.kicker"></div></div>
+        <h2 data-i18n="s1.title"></h2>
+        <p class="lead" data-i18n="s1.body"></p>
+        <div class="my-banner my-banner--live">
+          <div class="my-banner__eyebrow" data-i18n="s1.card.eyebrow"></div>
+          <div class="my-banner__title" data-i18n="s1.card.title"></div>
+          <div class="my-banner__body" data-i18n="s1.card.body"></div>
+          <div class="my-banner__actions" aria-hidden="true">
+            <span class="my-btn my-btn--ghost" data-i18n="s1.card.later"></span>
+            <span class="my-btn my-btn--primary" data-i18n="s1.card.start"></span>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </article>
 
-  <!-- STEP 4 — final quiz -->
-  <section class="step rev" id="step-4">
-    <div class="step-text">
-      <div class="step-head">
-        <div class="trail-stop" data-trail-point><div class="seal">IV</div></div>
-        <div class="step-kicker"><span data-i18n="step.word"></span> 4/7</div>
-      </div>
-      <h2 class="step-title" data-i18n="s4.title"></h2>
-      <p class="step-body" data-i18n="s4.body"></p>
-    </div>
-    <div class="step-visual">
-      <div class="quiz-card">
-        <div class="quiz-label" data-i18n="q.label"></div>
-        <div class="quiz-q" data-i18n="q.q"></div>
-        <div class="quiz-opt"><span class="ring"></span>1689</div>
-        <div class="quiz-opt good"><span class="ring"></span>1742</div>
-        <div class="quiz-opt"><span class="ring"></span>1815</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STEP 5 — discovery mode -->
-  <section class="step" id="step-5">
-    <div class="step-text">
-      <div class="step-head">
-        <div class="trail-stop" data-trail-point><div class="seal">V</div></div>
-        <div class="step-kicker"><span data-i18n="step.word"></span> 5/7</div>
-      </div>
-      <h2 class="step-title" data-i18n="s5.title"></h2>
-      <p class="step-body" data-i18n="s5.body"></p>
-    </div>
-    <div class="step-visual">
-      <div class="disc-visual">
-        <div class="disc-radar">
-          <div class="disc-ring"></div>
-          <div class="disc-ring"></div>
-          <div class="disc-ring"></div>
-          🏛️
+      <!-- Stop II — getting warmer -->
+      <article class="stop" data-stop="2">
+        <div class="stop-head"><div class="stop-seal" aria-hidden="true">II</div><div class="eyebrow-b" data-i18n="s2.kicker"></div></div>
+        <h2 data-i18n="s2.title"></h2>
+        <p class="lead" data-i18n="s2.body"></p>
+        <div class="clue">
+          <div class="eyebrow-b" data-i18n="s2.clue.eyebrow"></div>
+          <p class="voice" data-i18n="s2.clue"></p>
+          <span class="my-badge my-badge--info"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3 19c1-3 3.5-4 6-4s5 1 6 4"/><circle cx="17" cy="10" r="2.5"/><path d="M16 15c2.5 0 4.5 1 5 4"/></svg><span data-i18n="s2.others"></span></span>
         </div>
-        <div class="disc-toast">
-          <div class="toast-icon">✨</div>
-          <div>
-            <div class="toast-title" data-i18n="toast.title"></div>
-            <div class="toast-body"  data-i18n="toast.body"></div>
+      </article>
+
+      <!-- Stop III — found: the zone dissolves, a Journal page opens -->
+      <article class="stop" data-stop="3" id="stop-found">
+        <div class="stop-head"><div class="stop-seal" aria-hidden="true">III</div><div class="eyebrow-b" data-i18n="s3.kicker"></div></div>
+        <h2 data-i18n="s3.title"></h2>
+        <p class="lead" data-i18n="s3.body"></p>
+        <div class="find-card">
+          <div class="my-cartouche">
+            <div class="find-top">
+              <div class="my-cartouche__eyebrow" data-i18n="find.eyebrow"></div>
+              <svg class="find-art" viewBox="0 0 240 120" aria-hidden="true">
+                <g class="chapel-draw" fill="none" stroke="#33241A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M20 110 H220" stroke="#8A6F4D"/>
+                  <path d="M84 110 V70 H156 V110"/><path d="M78 70 L120 40 L162 70"/>
+                  <path d="M110 42 V20 H130 V40"/><path d="M120 20 V6 M114 12 H126"/>
+                  <path d="M112 110 V94 A8 8 0 0 1 128 94 V110"/><path d="M98 88 v-10 M142 88 v-10"/>
+                  <path d="M186 110 V82 M180 88 H192"/><path d="M182 110 h8"/>
+                  <path d="M40 110 c0 -14 6 -22 12 -22 s12 8 12 22"/><path d="M52 110 v-14"/>
+                </g>
+                <g class="find-mist" fill="#F8F2E1"><rect x="0" y="0" width="240" height="120"/></g>
+              </svg>
+              <div class="my-cartouche__title" data-i18n="find.name"></div>
+              <div class="my-cartouche__flavor" data-i18n="find.voice"></div>
+            </div>
+            <div class="find-body">
+              <div>
+                <p data-i18n="find.history"></p>
+                <div class="my-row">
+                  <span class="my-badge my-badge--neutral"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="find.period"></span></span>
+                  <span class="my-badge my-badge--neutral"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M10 4h4M7 21V11l5-4 5 4v10M4 21h16M10 21v-4a2 2 0 0 1 4 0v4"/></svg><span data-i18n="find.type"></span></span>
+                  <span class="my-badge my-badge--success"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h5"/></svg><span data-i18n="find.saved"></span></span>
+                </div>
+                <p class="find-note" data-i18n="find.note"></p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </article>
+
+      <!-- Stop IV — validate on site -->
+      <article class="stop" data-stop="4">
+        <div class="stop-head"><div class="stop-seal" aria-hidden="true">IV</div><div class="eyebrow-b" data-i18n="s4.kicker"></div></div>
+        <h2 data-i18n="s4.title"></h2>
+        <p class="lead" data-i18n="s4.body"></p>
+        <div class="quiz">
+          <div class="my-row"><span class="my-badge my-badge--info"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="q.onsite"></span></span></div>
+          <div class="quiz-q" data-i18n="q.q"></div>
+          <div class="quiz-opt"><span class="ring"></span><span data-i18n="q.a1"></span></div>
+          <div class="quiz-opt good"><span class="ring"></span><span data-i18n="q.a2"></span></div>
+          <div class="quiz-opt"><span class="ring"></span><span data-i18n="q.a3"></span></div>
+          <div class="quiz-foot">
+            <span class="my-badge my-badge--success"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span data-i18n="q.reward"></span></span>
+            <span class="caption-s" data-i18n="q.penalty"></span>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- STEP 6 — ranks -->
-  <section class="step rev" id="step-6">
-    <div class="step-text">
-      <div class="step-head">
-        <div class="trail-stop" data-trail-point><div class="seal">VI</div></div>
-        <div class="step-kicker"><span data-i18n="step.word"></span> 6/7</div>
-      </div>
-      <h2 class="step-title" data-i18n="s6.title"></h2>
-      <p class="step-body" data-i18n="s6.body"></p>
+  <!-- ═══ Stop V — the lands already charted ═══ -->
+  <section id="territory" class="band" aria-labelledby="terr-title">
+    <div class="band-head">
+      <div class="stop-seal" aria-hidden="true">V</div>
+      <div class="eyebrow-b" data-i18n="terr.kicker"></div>
+      <h2 id="terr-title" data-i18n="terr.title"></h2>
+      <p class="lead" data-i18n="terr.lead"></p>
     </div>
-    <div class="step-visual">
-      <div class="ranks">
-        <div class="rank bronze">
-          <div class="rank-medal">B</div>
-          <h4 data-i18n="tier1.name"></h4><p data-i18n="tier1.pts"></p>
-        </div>
-        <div class="rank silver">
-          <div class="rank-medal">S</div>
-          <h4 data-i18n="tier2.name"></h4><p data-i18n="tier2.pts"></p>
-        </div>
-        <div class="rank gold">
-          <div class="rank-medal">G</div>
-          <h4 data-i18n="tier3.name"></h4><p data-i18n="tier3.pts"></p>
-        </div>
-        <div class="rank platinum">
-          <div class="rank-medal">P</div>
-          <h4 data-i18n="tier4.name"></h4><p data-i18n="tier4.pts"></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- THE SURVEY — where the game is actually live -->
-  <section id="territory">
-    <div class="terr-head">
-      <div class="trail-stop terr-seal" data-trail-point><div class="seal">❖</div></div>
-      <div class="step-kicker" data-i18n="terr.kicker"></div>
-      <h2 class="terr-title" data-i18n="terr.title"></h2>
-      <p class="terr-lead" data-i18n="terr.lead"></p>
-    </div>
-
     <div class="terr-plate">
       <div class="terr-map-wrap">
         <svg class="terr-map" viewBox="0 0 1000 729.7" role="img" aria-labelledby="terr-map-title">
@@ -1600,142 +944,290 @@
     <p class="terr-note" data-i18n="terr.note"></p>
   </section>
 
-  <!-- STEP 7 — the treasure / download -->
-  <section id="download">
-    <div class="x-spot" data-trail-point>
-      <svg viewBox="0 0 130 130" aria-hidden="true">
-        <circle cx="65" cy="65" r="56" fill="none" stroke="#3b2a1a" stroke-width="1.8" stroke-dasharray="5 7" opacity="0.55" />
-        <circle cx="65" cy="65" r="46" fill="none" stroke="#681417" stroke-width="1.4" opacity="0.4" />
+  <!-- ═══ THE JOURNAL ═══ -->
+  <section id="carnet" class="band" aria-labelledby="carnet-title">
+    <div class="band-head">
+      <div class="eyebrow-b" data-i18n="j.kicker"></div>
+      <h2 id="carnet-title" data-i18n="j.title"></h2>
+      <p class="lead" data-i18n="j.lead"></p>
+    </div>
+    <div class="feature">
+      <div class="phone-col">
+        <div class="phone" aria-hidden="true">
+          <div class="ph">
+            <div class="ph-top"><div class="ph-title" data-i18n="ph.journal"></div><div class="ph-ib"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-5 8-5s6.5 1 8 5"/></svg></div></div>
+            <div class="ph-ct">
+              <div class="rankcard">
+                <div class="seal-rank seal-silver" data-i18n="rank.s.initial"></div>
+                <div class="rk">
+                  <div class="my-cap" data-i18n="ph.rank"></div>
+                  <div class="rn" data-i18n="ph.rank.name"></div>
+                  <div class="my-progress"><div class="my-progress__fill" style="width:62%"></div></div>
+                  <div class="rs" data-i18n="ph.rank.next"></div>
+                </div>
+              </div>
+              <div class="my-stats">
+                <div class="my-stat"><div class="my-stat__value" data-num="12"></div><div class="my-stat__label" data-i18n="ph.st.finds"></div></div>
+                <div class="my-stat"><div class="my-stat__value" data-num="9"></div><div class="my-stat__label" data-i18n="ph.st.valid"></div></div>
+                <div class="my-stat"><div class="my-stat__value" data-num="4"></div><div class="my-stat__label" data-i18n="ph.st.towns"></div></div>
+                <div class="my-stat"><div class="my-stat__value" data-num="1240"></div><div class="my-stat__label" data-i18n="ph.st.pts"></div></div>
+              </div>
+              <div class="my-cap" data-i18n="ph.coll"></div>
+              <div class="my-list">
+                <div class="my-li"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div class="my-li__text"><div class="my-li__title" data-i18n="t.finds"></div><div class="my-li__sub" data-i18n="ph.finds.sub"></div></div><div class="my-li__meta" data-num="12"></div></div>
+                <div class="my-li"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div class="my-li__text"><div class="my-li__title" data-i18n="t.towns"></div><div class="my-li__sub" data-i18n="ph.towns.sub"></div></div><div class="my-li__meta" data-num="4"></div></div>
+                <div class="my-li"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><div class="my-li__text"><div class="my-li__title" data-i18n="t.coll"></div><div class="my-li__sub" data-i18n="ph.coll.sub"></div></div><div class="my-li__meta" data-num="2"></div></div>
+                <div class="my-li"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/></svg><div class="my-li__text"><div class="my-li__title" data-i18n="t.badges"></div><div class="my-li__sub" data-i18n="ph.badges.sub"></div></div><div class="my-li__meta">3/17</div></div>
+              </div>
+            </div>
+            <div class="my-nav">
+              <span class="my-nav__item"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="ph.nav.explore"></span></span>
+              <span class="my-nav__item" aria-current="page"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h5"/></svg><span data-i18n="ph.journal"></span></span>
+              <span class="my-nav__item"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3 19c1-3 3.5-4 6-4s5 1 6 4"/><circle cx="17" cy="10" r="2.5"/><path d="M16 15c2.5 0 4.5 1 5 4"/></svg><span data-i18n="ph.nav.community"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ranks">
+          <div class="rank"><div class="seal-rank seal-bronze" data-i18n="rank.b.initial"></div><b data-i18n="tier1.name"></b><span data-i18n="tier1.pts"></span></div>
+          <div class="rank"><div class="seal-rank seal-silver" data-i18n="rank.s.initial"></div><b data-i18n="tier2.name"></b><span data-i18n="tier2.pts"></span></div>
+          <div class="rank"><div class="seal-rank seal-gold" data-i18n="rank.g.initial"></div><b data-i18n="tier3.name"></b><span data-i18n="tier3.pts"></span></div>
+          <div class="rank"><div class="seal-rank seal-platinum" data-i18n="rank.p.initial"></div><b data-i18n="tier4.name"></b><span data-i18n="tier4.pts"></span></div>
+        </div>
+        <p class="ranks-cap" data-i18n="j.ranks"></p>
+        <div class="tiles">
+          <div class="tile"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><h3 data-i18n="t.finds"></h3></div><p data-i18n="t.finds.d"></p></div>
+          <div class="tile"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><h3 data-i18n="t.towns"></h3></div><p data-i18n="t.towns.d"></p>
+            <div class="bar-row"><span>Vannes</span><div class="my-progress"><div class="my-progress__fill" style="width:38%"></div></div><span data-i18n="t.towns.pct"></span></div>
+          </div>
+          <div class="tile"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3 data-i18n="t.timeline"></h3></div><p data-i18n="t.timeline.d"></p></div>
+          <div class="tile"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><h3 data-i18n="t.saved"></h3></div><p data-i18n="t.saved.d"></p></div>
+          <div class="tile"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><h3 data-i18n="t.coll"></h3></div><p data-i18n="t.coll.d"></p></div>
+          <div class="tile"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/></svg><h3 data-i18n="t.badges17"></h3></div><p data-i18n="t.badges.d"></p></div>
+          <div class="tile"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-6 6 0 9-6s5-6 7-6"/><circle cx="4" cy="18" r="1.5"/><circle cx="20" cy="6" r="1.5"/></svg><h3 data-i18n="t.trips"></h3></div><p data-i18n="t.trips.d"></p></div>
+          <div class="tile"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M10 20V5M15 20v-7M20 20V9M3 20h18"/></svg><h3 data-i18n="t.rhythm"></h3></div><p data-i18n="t.rhythm.d"></p>
+            <div aria-hidden="true">
+              <div class="rhythm"><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:80%"></i><i style="height:65%"></i><i style="height:100%"></i></div>
+              <div class="rhythm-axis"><span data-i18n="t.rhythm.from"></span><span data-i18n="t.rhythm.to"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ THE COMMUNITY ═══ -->
+  <section id="community" class="band" aria-labelledby="community-title">
+    <div class="band-head">
+      <div class="eyebrow-b" data-i18n="c.kicker"></div>
+      <h2 id="community-title" data-i18n="c.title"></h2>
+      <p class="lead" data-i18n="c.lead"></p>
+    </div>
+    <div class="feature rev">
+      <div class="tiles">
+        <div class="tile wide"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg><h3 data-i18n="c.lb"></h3></div><p data-i18n="c.lb.d"></p></div>
+        <div class="tile"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><path d="M12 6v6M9 9h6"/></svg><h3 data-i18n="c.add"></h3></div><p data-i18n="c.add.d"></p><span class="my-badge my-badge--neutral" data-i18n="c.moderated"></span></div>
+        <div class="tile"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3 data-i18n="c.photo"></h3></div><p data-i18n="c.photo.d"></p><span class="my-badge my-badge--neutral">CC BY-SA 4.0</span></div>
+        <div class="tile"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><h3 data-i18n="c.report"></h3></div><p data-i18n="c.report.d"></p></div>
+        <div class="tile"><div class="tile-head"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-6 6 0 9-6s5-6 7-6"/><circle cx="4" cy="18" r="1.5"/><circle cx="20" cy="6" r="1.5"/></svg><h3 data-i18n="c.trails"></h3></div><p data-i18n="c.trails.d"></p><span class="my-badge my-badge--warning" data-i18n="soon"></span></div>
+      </div>
+      <div class="phone-col">
+        <div class="phone" aria-hidden="true">
+          <div class="ph">
+            <div class="ph-top"><div class="ph-title" data-i18n="ph.nav.community"></div><div class="ph-ib"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><path d="M12 6v6M9 9h6"/></svg></div></div>
+            <div class="ph-ct">
+              <div class="my-seg"><button aria-pressed="true" tabindex="-1" data-i18n="ph.lb.week"></button><button tabindex="-1" data-i18n="ph.lb.season"></button><button tabindex="-1" data-i18n="ph.lb.all"></button></div>
+              <div class="chips"><span class="my-chip" aria-pressed="true" data-i18n="ph.lb.world"></span><span class="my-chip">Morbihan</span><span class="my-chip">Vannes</span></div>
+              <div class="my-list">
+                <div class="my-li"><span class="lb-rank">1</span><span class="avatar" style="background:var(--night)">K</span><div class="my-li__text"><div class="my-li__title">Korrigan56</div><div class="my-li__sub" data-i18n="ph.lb.l1"></div></div><div class="my-li__meta" data-num="3480"></div></div>
+                <div class="my-li"><span class="lb-rank">2</span><span class="avatar" style="background:var(--moss)">M</span><div class="my-li__text"><div class="my-li__title">Menhirette</div><div class="my-li__sub" data-i18n="ph.lb.l2"></div></div><div class="my-li__meta" data-num="2915"></div></div>
+                <div class="my-li"><span class="lb-rank">3</span><span class="avatar" style="background:var(--amber)">G</span><div class="my-li__text"><div class="my-li__title">Gwenn_A</div><div class="my-li__sub" data-i18n="ph.lb.l3"></div></div><div class="my-li__meta" data-num="2210"></div></div>
+                <div class="my-li lb-me"><span class="lb-rank">14</span><span class="avatar" style="background:var(--bordeaux)">V</span><div class="my-li__text"><div class="my-li__title" data-i18n="ph.lb.you"></div><div class="my-li__sub" data-i18n="ph.lb.l4"></div></div><div class="my-li__meta" data-num="1240"></div></div>
+              </div>
+              <div class="my-banner" style="box-shadow:none;padding:12px">
+                <div class="my-banner__eyebrow" data-i18n="ph.prop.eyebrow"></div>
+                <div class="my-banner__body" data-i18n="ph.prop.body"></div>
+              </div>
+            </div>
+            <div class="my-nav">
+              <span class="my-nav__item"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="ph.nav.explore"></span></span>
+              <span class="my-nav__item"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h5"/></svg><span data-i18n="ph.journal"></span></span>
+              <span class="my-nav__item" aria-current="page"><svg class="my-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3 19c1-3 3.5-4 6-4s5 1 6 4"/><circle cx="17" cy="10" r="2.5"/><path d="M16 15c2.5 0 4.5 1 5 4"/></svg><span data-i18n="ph.nav.community"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ITINERARIES — teaser only ═══ -->
+  <section id="trails" class="band" aria-labelledby="trails-title" style="padding-top:24px">
+    <div class="teaser">
+      <svg viewBox="0 0 150 110" aria-hidden="true">
+        <path d="M14 92 C 40 60, 30 40, 64 40 S 100 70, 118 30" fill="none" stroke="#7A5F40" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+        <circle cx="14" cy="92" r="6" fill="#F8F2E1" stroke="#681417" stroke-width="2"/>
+        <circle cx="64" cy="40" r="6" fill="#F8F2E1" stroke="#681417" stroke-width="2"/>
+        <g transform="translate(118 30)"><path d="M-7 -7 L7 7 M7 -7 L-7 7" stroke="#681417" stroke-width="3" stroke-linecap="round"/></g>
+        <path d="M100 98 l26 -26 l8 8 l-26 26 h-8 z M120 78 l8 8" fill="none" stroke="#33241A" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
-      <div class="x-mark">✕</div>
-    </div>
-    <div class="dl-kicker"><span data-i18n="step.word"></span> 7/7 — <span data-i18n="dl.kicker"></span></div>
-    <h2 class="dl-title" data-i18n="dl.title"></h2>
-    <p class="dl-body" data-i18n="dl.body"></p>
-    <div class="download-cta">
-      <a href="#" class="store-badge" style="padding:0.9rem 1.8rem;">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M3.18 23.5C2.84 23.31 2.5 22.96 2.5 22.38V1.62C2.5 1.04 2.84 0.69 3.18 0.5L14.29 11.94L3.18 23.5Z" fill="#EA4335"/>
-          <path d="M18.37 15.8L14.29 11.94L18.37 8.08L21.5 9.9C22.38 10.42 22.38 11.46 21.5 11.98L18.37 15.8Z" fill="#FBBC04"/>
-          <path d="M3.18 23.5L14.29 11.94L18.37 15.8L5.5 23.23C4.71 23.66 3.77 23.84 3.18 23.5Z" fill="#34A853"/>
-          <path d="M3.18 0.5C3.77 0.16 4.71 0.34 5.5 0.77L18.37 8.08L14.29 11.94L3.18 0.5Z" fill="#4285F4"/>
-        </svg>
-        <div class="badge-label">
-          <span class="badge-sub"  data-i18n="dl.play.sub"></span>
-          <span class="badge-name">Google Play</span>
-        </div>
-      </a>
-      <a href="#" class="store-badge" style="padding:0.9rem 1.8rem;opacity:0.55;cursor:default;" aria-disabled="true">
-        <svg width="22" height="24" viewBox="0 0 814 1000" fill="#E9E6DF" xmlns="http://www.w3.org/2000/svg">
-          <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105.4-57.4-155.9-127.3C34 353.5 6.4 262.7 6.4 175.7 6.4 79.8 43.8 37.6 98.5 37.6c49.7 0 82.1 33.4 139.7 33.4 55.8 0 92.7-33.4 143.8-33.4 52.3 0 90.7 32.9 131.3 91.9C537.3 164.5 578.7 194 620.1 194c49.7 0 87.1 30.6 91.8 34.3zm-37-235.3c-33.4 40.7-85 72.8-139.7 72.8-6.4 0-12.8-.6-19.2-1.3C566.3 108.9 610 60 644.8 26.2c-.6 38.2-28.8 79-45.4 79.4z"/>
-        </svg>
-        <div class="badge-label">
-          <span class="badge-sub"  data-i18n="dl.apple.sub"></span>
-          <span class="badge-name">App Store</span>
-        </div>
-      </a>
+      <div>
+        <span class="my-badge my-badge--warning" data-i18n="soon.prep"></span>
+        <h2 id="trails-title" data-i18n="tr.title"></h2>
+        <p data-i18n="tr.body"></p>
+      </div>
     </div>
   </section>
 
-  <!-- LANGUAGES -->
-  <section id="languages">
-    <h2 data-i18n="langs.title"></h2>
-    <div class="lang-grid">
-      <div class="lang-item"><div class="lang-flag">🇺🇸</div><div class="lang-name">English</div></div>
-      <div class="lang-item"><div class="lang-flag">🇫🇷</div><div class="lang-name">Français</div></div>
-      <div class="lang-item"><div class="lang-flag">🇧🇷</div><div class="lang-name">Português</div></div>
-      <div class="lang-item"><div class="lang-flag">🇨🇳</div><div class="lang-name">中文</div></div>
+  <!-- ═══ DOWNLOAD ═══ -->
+  <section id="download" class="band" aria-labelledby="dl-title">
+    <svg class="x-spot" viewBox="0 0 130 130" aria-hidden="true">
+      <circle cx="65" cy="65" r="56" fill="none" stroke="#33241A" stroke-width="1.8" stroke-dasharray="5 7" opacity="0.55" />
+      <circle cx="65" cy="65" r="44" fill="none" stroke="#681417" stroke-width="1.4" opacity="0.45" />
+      <path d="M45 45 L85 85 M85 45 L45 85" stroke="#681417" stroke-width="8" stroke-linecap="round" />
+    </svg>
+    <div class="eyebrow-b" data-i18n="dl.kicker"></div>
+    <h2 id="dl-title" data-i18n="dl.title"></h2>
+    <p class="lead" data-i18n="dl.body"></p>
+    <div class="stores">
+      <a href="https://play.google.com/store/apps/details?id=com.mystigo.app" class="store-badge" rel="noopener">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.18 23.5C2.84 23.31 2.5 22.96 2.5 22.38V1.62C2.5 1.04 2.84 0.69 3.18 0.5L14.29 11.94L3.18 23.5Z" fill="#EA4335"/><path d="M18.37 15.8L14.29 11.94L18.37 8.08L21.5 9.9C22.38 10.42 22.38 11.46 21.5 11.98L18.37 15.8Z" fill="#FBBC04"/><path d="M3.18 23.5L14.29 11.94L18.37 15.8L5.5 23.23C4.71 23.66 3.77 23.84 3.18 23.5Z" fill="#34A853"/><path d="M3.18 0.5C3.77 0.16 4.71 0.34 5.5 0.77L18.37 8.08L14.29 11.94L3.18 0.5Z" fill="#4285F4"/></svg>
+        <span class="badge-label"><span class="badge-sub" data-i18n="dl.play.sub"></span><span class="badge-name">Google Play</span></span>
+      </a>
+      <span class="store-badge is-soon" aria-disabled="true">
+        <svg width="20" height="22" viewBox="0 0 814 1000" fill="currentColor" aria-hidden="true"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105.4-57.4-155.9-127.3C34 353.5 6.4 262.7 6.4 175.7 6.4 79.8 43.8 37.6 98.5 37.6c49.7 0 82.1 33.4 139.7 33.4 55.8 0 92.7-33.4 143.8-33.4 52.3 0 90.7 32.9 131.3 91.9C537.3 164.5 578.7 194 620.1 194c49.7 0 87.1 30.6 91.8 34.3zm-37-235.3c-33.4 40.7-85 72.8-139.7 72.8-6.4 0-12.8-.6-19.2-1.3C566.3 108.9 610 60 644.8 26.2c-.6 38.2-28.8 79-45.4 79.4z"/></svg>
+        <span class="badge-label"><span class="badge-sub" data-i18n="dl.apple.sub"></span><span class="badge-name">App Store</span></span>
+      </span>
     </div>
+    <div class="langs" aria-labelledby="langs-title">
+      <span class="sr-only" id="langs-title" data-i18n="langs.title"></span>
+      <span class="lang-item" lang="en"><span class="my-seal my-seal--bordeaux">EN</span>English</span>
+      <span class="lang-item" lang="fr"><span class="my-seal my-seal--bordeaux">FR</span>Français</span>
+      <span class="lang-item" lang="pt"><span class="my-seal my-seal--bordeaux">PT</span>Português</span>
+      <span class="lang-item" lang="zh"><span class="my-seal my-seal--bordeaux">中</span>中文</span>
+    </div>
+    <p class="voice" style="margin-top:8px" data-i18n="langs.title"></p>
   </section>
-</div>
+</main>
 
-<!-- FOOTER -->
-<footer>
+<footer class="site-foot">
   <div class="footer-logo">Myst<span>i</span>go</div>
   <ul class="footer-links">
-    <li><a href="#step-1"      data-i18n="nav.trail"></a></li>
-    <li><a href="#territory"   data-i18n="nav.lands"></a></li>
-    <li><a href="#download"    data-i18n="nav.download"></a></li>
-    <li><a href="terms.html"   data-i18n="footer.terms"></a></li>
-    <li><a href="privacy.html" data-i18n="footer.privacy"></a></li>
-    <li><a href="credits.html" data-i18n="footer.credits"></a></li>
+    <li><a href="#walk"                  data-i18n="nav.discover"></a></li>
+    <li><a href="#territory"             data-i18n="nav.lands"></a></li>
+    <li><a href="#download"              data-i18n="nav.download"></a></li>
+    <li><a href="terms.html"             data-i18n="footer.terms"></a></li>
+    <li><a href="privacy.html"           data-i18n="footer.privacy"></a></li>
+    <li><a href="credits.html"           data-i18n="footer.credits"></a></li>
+    <li><a href="account-deletion.html"  data-i18n="footer.delete"></a></li>
   </ul>
   <p class="footer-copy" data-i18n="footer.copy"></p>
 </footer>
 
 <script>
+/* ── i18n ─────────────────────────────────────────────────────
+   Every visible string lives here, keyed by data-i18n (text) or
+   data-i18n-html (markup). French typography (non-breaking space
+   before ? ! : ; % and inside « ») is applied by frTypo() below, so
+   the French strings can be typed with ordinary spaces.          */
 const T = {
   en: {
-    'nav.adventure': 'The Adventure',
-    'nav.trail':     'The Trail',
-    'nav.download':  'Download',
-    'nav.terms':     'Terms',
+    "nav.discover": "Discovery", "nav.lands": "The Lands", "nav.journal": "Journal", "nav.community": "Community", "nav.download": "Download",
 
-    'hero.kicker': 'A real-world treasure hunt',
-    'hero.title':  'Your City Is a<br><span class="accent">Treasure Map</span>',
-    'hero.sub':    'Mystigo turns real streets into a giant treasure hunt. Over 16 000 heritage sites are already on the map: walk from point to point, solve enigmas in front of the real monument, and climb the world leaderboard. Escape room meets Pokémon GO.',
-    'hero.scroll': 'Follow the trail',
+    "map.alt": "A hand-drawn town map: an explorer follows a path towards a search zone where a chapel is hidden.",
+    "map.sea": "The sea", "map.zone": "A place is hiding here…", "map.sheet": "Sheet I", "map.town": "Your town",
+    "hud.warmth": "Warmth", "hud.detect": "Detection running", "hud.warmer": "You're getting closer…", "hud.close": "Very close",
+    "hud.found": "Found · Notre-Dame Chapel", "hud.valid": "Place validated · +40 pts",
 
-    'store.play.sub':  'Available on',
-    'store.apple.sub': 'Coming soon on',
+    "hero.kicker": "A real-world heritage hunt",
+    "hero.title": "Your city is a<br><span class='accent'>treasure map</span>",
+    "hero.sub": "Mystigo hides more than 13,000 heritage places of Brittany and Loire-Atlantique under search zones. Walk, get closer, find them: every find opens a page of history in your Journal.",
+    "hero.voice": "The mist covers the map. It is yours to lift.",
+    "hero.scroll": "Follow the explorer",
+    "store.play.sub": "Get it on", "store.apple.sub": "Coming soon on",
 
-    'step.word': 'Step',
+    "s1.kicker": "Stop I · The zone",
+    "s1.title": "A zone appears on the map",
+    "s1.body": "Around every real heritage place, the map draws a search zone of about 125 m. The place hides inside it, never in the middle. Start a detection and set off on foot.",
+    "s1.card.eyebrow": "Detection",
+    "s1.card.title": "Start a detection",
+    "s1.card.body": "You decide when it starts and when it stops. It works with the screen off, and nothing is tracked outside the session.",
+    "s1.card.later": "Later", "s1.card.start": "Start",
 
-    's1.title': 'Choose your quest',
-    's1.body':  'Browse curated itineraries by city or distance — each one a chain of mysterious points of interest created by the community. No account needed to explore the catalog.',
-    'it1.name': 'Mysteries of the Old Town',  'it1.meta': '7 steps · 2.4 km',
-    'it2.name': 'Fountains & Legends',        'it2.meta': '5 steps · 1.8 km',
-    'it3.name': 'Ghosts of the Citadel',      'it3.meta': '9 steps · 3.1 km',
+    "s2.kicker": "Stop II · Getting warmer",
+    "s2.title": "You're getting closer…",
+    "s2.body": "Step into the zone and a ring tightens around you as the place gets nearer: “You're getting closer…”, then “Very close”. Stay a few minutes in the zone and a clue unlocks.",
+    "s2.clue.eyebrow": "Clue unlocked",
+    "s2.clue": "“A granite cross keeps watch over the crossroads.”",
+    "s2.others": "Already found on site by 12 other players",
 
-    's2.title': 'Walk toward the unknown',
-    's2.body':  'The map never gives away the exact spot — only a fuzzy search zone and a clue. Follow the streets, watch the distance shrink… the point only reveals itself once you are a few metres away.',
-    'm2.step':  'STEP 2/7',
-    'm2.label': 'Look for',
-    'm2.hint':  'A gorgon lion’s head',
-    'm2.dist':  '700 m from the point',
-    'mock.home': 'Home', 'mock.map': 'Map', 'mock.list': 'List', 'mock.profile': 'Profile',
+    "s3.kicker": "Stop III · Found",
+    "s3.title": "Found. The mist lifts.",
+    "s3.body": "Within 50 m of the place, the zone dissolves and the place reveals itself. A page of your Journal opens: its name, its period, its story.",
+    "find.eyebrow": "NEW FIND",
+    "find.name": "Notre-Dame Chapel",
+    "find.voice": "The mist lifts over a place from the 15th century.",
+    "find.history": "A small granite chapel beside an old road, with a bell-gable, a pointed-arch doorway and a calvary at the nearby crossroads. Built at the end of the Middle Ages by a rural parish, it has watched over travellers ever since.",
+    "find.period": "15th century", "find.type": "Religious building", "find.saved": "Added to your Journal",
+    "find.note": "Example page. Each place comes with its description and period, drawn from public heritage records, and often an archive photo.",
 
-    's3.title': 'Solve the enigma',
-    's3.body':  'Every discovered point unlocks a challenge about the place right in front of you — eight formats, from riddles to QR codes, compass headings and AI camera scans. Careful: wrong answers and hints cost points.',
-    'm3.step':  'STEP 3/7',
-    'm3.title': 'A gorgon lion’s head',
-    'm3.q':     'How many lion heads guard the fountain?',
-    'm3.ph':    'Your answer…',
-    'm3.btn':   'Validate',
-    'm3.hint':  'Hint · −5 pts',
-    'e1': 'Multiple Choice', 'e2': 'Free Text',       'e3': 'Numeric',        'e4': 'QR Code Scan',
-    'e5': 'Sequence',        'e6': 'Compass Heading', 'e7': 'AI Camera Scan', 'e8': 'Photo Overlay',
+    "s4.kicker": "Stop IV · On site",
+    "s4.title": "Validate on site",
+    "s4.body": "Within 30 m, the question unlocks, and only on site. Answer to validate the place and earn points; every wrong answer lowers the reward.",
+    "q.onsite": "On site · 30 m",
+    "q.q": "What keeps watch over the crossroads in front of the chapel?",
+    "q.a1": "A fountain", "q.a2": "A granite cross", "q.a3": "A standing stone",
+    "q.reward": "+40 pts", "q.penalty": "A wrong answer lowers the reward",
 
-    's4.title': 'Survive the final quiz',
-    's4.body':  'At the end of the route, one last quiz tests what you actually noticed along the way. The best explorers read the city, not just the map.',
-    'q.label':  'Final quiz · question 3/5',
-    'q.q':      'In what year was the fountain built?',
+    "terr.lead": "Real heritage is already on the map: listed monuments, chapels, manors, megaliths, pulled from public archives, described, photographed and turned into on-site questions. Brittany and Loire-Atlantique are surveyed end to end; the discs mark where the ground is densest.",
 
-    's5.title': 'Real heritage, already on the map',
-    's5.body':  'You don’t need a trail to play. Over 16 000 heritage sites are already on the map — listed monuments, chapels, manors, megalithic alignments — drawn from the French Ministry of Culture’s Mérimée register, GLAD (Brittany Region) and Wikidata, each with its description, its archive photo and a question to answer on the spot. Discovery mode notifies you the moment you walk within 15 metres, even with the app closed. A site missing? Add it — your city’s map grows with you.',
-    'toast.title': 'Heritage nearby!',
-    'toast.body':  'Fountain of the Lions — 12 m',
+    "j.kicker": "The Journal",
+    "j.title": "What you find, you keep",
+    "j.lead": "The Journal is the memory of your walks: your numbers, your rank, your places, your towns, your collections and your badges.",
+    "j.ranks": "Your rank rises with your points: from Bronze to Platinum, each rank has its seal.",
+    "ph.journal": "Journal", "ph.rank": "Rank", "ph.rank.name": "Silver explorer", "ph.rank.next": "1,240 pts · 760 more for Gold",
+    "ph.st.finds": "Finds", "ph.st.valid": "Validated places", "ph.st.towns": "Towns", "ph.st.pts": "Points",
+    "ph.coll": "Your collection",
+    "ph.finds.sub": "Latest: Notre-Dame Chapel", "ph.towns.sub": "Vannes 38% explored", "ph.timeline.sub": "Middle Ages · 5 finds",
+    "ph.coll.sub": "Megaliths · 18/29", "ph.badges.sub": "3 earned · 14 to discover",
+    "ph.nav.explore": "Explore", "ph.nav.community": "Community",
+    "rank.b.initial": "B", "rank.s.initial": "S", "rank.g.initial": "G", "rank.p.initial": "P",
+    "tier1.name": "Bronze", "tier1.pts": "Starting rank", "tier2.name": "Silver", "tier2.pts": "500+ points",
+    "tier3.name": "Gold", "tier3.pts": "2,000+ points", "tier4.name": "Platinum", "tier4.pts": "10,000+ points",
+    "t.finds": "My finds", "t.finds.d": "Every place you have found, with its page and the day you found it.",
+    "t.towns": "My towns", "t.towns.d": "Your progress town by town: how many of its places you have found.", "t.towns.pct": "38%",
+    "t.timeline": "Timeline", "t.timeline.d": "Your finds laid out by historical period, from prehistory to the present day.",
+    "t.saved": "Saved places", "t.saved.d": "Put aside the places you want to look for later.",
+    "t.coll": "Collections", "t.coll.d": "Themed sets by heritage type (megaliths, chapels, manors…), with a bonus when a set is complete.",
+    "t.badges": "Badges", "t.badges17": "17 badges", "t.badges.d": "Seventeen badges to earn as your explorations add up.",
+    "t.trips": "My trips", "t.trips.d": "The record of your outings, one by one.",
+    "t.rhythm": "Your rhythm", "t.rhythm.d": "Your finds month by month.", "t.rhythm.from": "May", "t.rhythm.to": "Oct",
 
-    's6.title': 'Climb the ranks',
-    's6.body':  'Every finished trip, every solved enigma, every validated discovery earns leaderboard points. Rise from Bronze to Platinum — the city holds no secrets from a Platinum explorer.',
-    'tier1.name': 'Bronze',   'tier1.pts': 'Starting rank',
-    'tier2.name': 'Silver',   'tier2.pts': '500+ points',
-    'tier3.name': 'Gold',     'tier3.pts': '2,000+ points',
-    'tier4.name': 'Platinum', 'tier4.pts': '10,000+ points',
+    "c.kicker": "The Community",
+    "c.title": "A map we complete together",
+    "c.lead": "Measure yourself against other explorers and help complete the map: every contribution is reviewed before it is published.",
+    "c.lb": "Leaderboards", "c.lb.d": "This week, this season and all time. And, if you opt in, local boards for your département and your town.",
+    "c.add": "Propose a missing place", "c.add.d": "A heritage place is missing from the map? Propose it.", "c.moderated": "Reviewed by moderators",
+    "c.photo": "Share your photos", "c.photo.d": "Propose your own photos of a place. Once approved, they are published under an open licence.",
+    "c.report": "Report an error", "c.report.d": "A wrong date, a misplaced pin? Report it from the place's page.",
+    "c.trails": "Community itineraries", "c.trails.d": "The itineraries written by players will gather here.",
+    "soon": "Coming soon", "soon.prep": "In preparation",
+    "ph.lb.week": "Week", "ph.lb.season": "Season", "ph.lb.all": "All time", "ph.lb.world": "Everyone",
+    "ph.lb.l1": "Vannes · 61 places", "ph.lb.l2": "Rennes · 52 places", "ph.lb.l3": "Brest · 40 places", "ph.lb.l4": "Vannes · 12 places", "ph.lb.you": "You",
+    "ph.prop.eyebrow": "PROPOSE A PLACE", "ph.prop.body": "Is a place missing near you? Send it to the moderators.",
 
-    'dl.kicker':    '✕ marks the spot',
-    'dl.title':     'The treasure? Your own city.',
-    'dl.body':      'Download Mystigo and start your first quest today. Free on Android — coming soon to iOS.',
-    'dl.play.sub':  'Get it on',
-    'dl.apple.sub': 'Coming soon on',
+    "tr.title": "Coming: riddle trails written by the community",
+    "tr.body": "Link several places into a trail and write its riddles, with a writing assistant to help you. This part is still in preparation; discovering places is playable today.",
 
-    'langs.title': 'Explore in your language',
-
-    'nav.lands': 'The Lands',
-
+    "dl.kicker": "X marks the spot",
+    "dl.title": "The treasure? Your own city.",
+    "dl.body": "Free on Android, coming soon to iOS. The game covers Brittany and Loire-Atlantique today; new regions will be added as they are surveyed.",
+    "dl.play.sub": "Get it on", "dl.apple.sub": "Coming soon on",
+    "langs.title": "Play in English, French, Portuguese or Chinese.",
+    "footer.delete": "Delete your account",
     'terr.kicker': 'The surveyor’s report',
     'terr.title':  'The lands already charted',
-    'terr.lead':   'Mystigo is not played only along hand-written trails. Real heritage is already on the map — listed monuments, chapels, manors, megaliths — pulled from public archives, described, photographed and turned into riddles. Brittany and Loire-Atlantique are surveyed end to end; the discs mark where the ground is densest.',
     'terr.map.alt':      'Map of Brittany and Loire-Atlantique: the whole territory is surveyed, with eleven denser areas marked.',
     'terr.leg.open':     'Dense area, open for play',
     'terr.leg.land':     'Surveyed territory',
@@ -1757,7 +1249,6 @@ const T = {
     'terr.tr.rest':      'Rest of the surveyed territory',
     'terr.tr.total':     'Total',
     'terr.note':         'Surveyed on 12 October 2026 against the live database. Sources: the French listed-monuments register (Mérimée / POP, Ministry of Culture), GLAD (Brittany Region), Wikidata and Wikipedia, OpenStreetMap. All five départements of Brittany and Loire-Atlantique are covered; new regions are added campaign by campaign.',
-
     'footer.terms':   'Terms & Services',
     'footer.privacy': 'Privacy Policy',
     'footer.credits': 'Sources & credits',
@@ -1765,76 +1256,101 @@ const T = {
   },
 
   fr: {
-    'nav.adventure': 'L’Aventure',
-    'nav.trail':     'Le Sentier',
-    'nav.download':  'Télécharger',
-    'nav.terms':     'CGU',
+    "nav.discover": "Découverte", "nav.lands": "Les terres", "nav.journal": "Carnet", "nav.community": "Communauté", "nav.download": "Télécharger",
 
-    'hero.kicker': 'Une chasse au trésor grandeur nature',
-    'hero.title':  'Votre Ville Est une<br><span class="accent">Carte au Trésor</span>',
-    'hero.sub':    'Mystigo transforme les vraies rues en chasse au trésor géante. Plus de 16 000 lieux patrimoniaux sont déjà sur la carte : marchez de point en point, résolvez des énigmes devant le monument réel et grimpez au classement mondial. Un escape room rencontre Pokémon GO.',
-    'hero.scroll': 'Suivez le sentier',
+    "map.alt": "Carte dessinée d'une ville : un explorateur suit un chemin vers une zone de recherche où se cache une chapelle.",
+    "map.sea": "La mer", "map.zone": "Un lieu se cache ici…", "map.sheet": "Feuille I", "map.town": "Votre ville",
+    "hud.warmth": "Proximité", "hud.detect": "Détection en cours", "hud.warmer": "Vous vous rapprochez…", "hud.close": "Tout près",
+    "hud.found": "Trouvé · Chapelle Notre-Dame", "hud.valid": "Lieu validé · +40 pts",
 
-    'store.play.sub':  'Disponible sur',
-    'store.apple.sub': 'Bientôt sur',
+    "hero.kicker": "Une chasse au patrimoine grandeur nature",
+    "hero.title": "Votre ville est une<br><span class='accent'>carte au trésor</span>",
+    "hero.sub": "Mystigo cache plus de 13 000 lieux patrimoniaux de Bretagne et de Loire-Atlantique sous des zones de recherche. Marchez, approchez-vous, trouvez-les : à chaque découverte, une page d'histoire s'ouvre dans votre carnet.",
+    "hero.voice": "La brume recouvre la carte. À vous de la lever.",
+    "hero.scroll": "Suivez l'explorateur",
+    "store.play.sub": "Disponible sur", "store.apple.sub": "Bientôt sur",
 
-    'step.word': 'Étape',
+    "s1.kicker": "Étape I · La zone",
+    "s1.title": "Une zone apparaît sur la carte",
+    "s1.body": "Autour de chaque lieu patrimonial réel, la carte trace une zone de recherche d'environ 125 m. Le lieu s'y cache, jamais en son centre. Lancez une détection et partez à pied.",
+    "s1.card.eyebrow": "Détection",
+    "s1.card.title": "Lancer une détection",
+    "s1.card.body": "Vous choisissez quand elle commence et quand elle s'arrête. Elle fonctionne écran éteint, et rien n'est suivi en dehors de la session.",
+    "s1.card.later": "Plus tard", "s1.card.start": "Commencer",
 
-    's1.title': 'Choisissez votre quête',
-    's1.body':  'Parcourez des itinéraires sélectionnés par ville ou par distance — chacun est une chaîne de points d’intérêt mystérieux créés par la communauté. Aucun compte requis pour explorer le catalogue.',
-    'it1.name': 'Mystères du Vieux Quartier', 'it1.meta': '7 étapes · 2,4 km',
-    'it2.name': 'Fontaines & Légendes',       'it2.meta': '5 étapes · 1,8 km',
-    'it3.name': 'Fantômes de la Citadelle',   'it3.meta': '9 étapes · 3,1 km',
+    "s2.kicker": "Étape II · Ça se réchauffe",
+    "s2.title": "Vous vous rapprochez…",
+    "s2.body": "Entrez dans la zone : un anneau se resserre autour de vous à mesure que le lieu approche. « Vous vous rapprochez… », puis « Tout près ». Restez quelques minutes dans la zone et un indice se débloque.",
+    "s2.clue.eyebrow": "Indice débloqué",
+    "s2.clue": "« Une croix de granit veille sur le carrefour. »",
+    "s2.others": "Déjà trouvé sur place par 12 autres joueurs",
 
-    's2.title': 'Marchez vers l’inconnu',
-    's2.body':  'La carte ne révèle jamais l’emplacement exact — seulement une zone de recherche floue et un indice. Suivez les rues, regardez la distance fondre… le point ne se dévoile qu’à quelques mètres.',
-    'm2.step':  'ÉTAPE 2/7',
-    'm2.label': 'Cherchez',
-    'm2.hint':  'Une tête de lion gorgone',
-    'm2.dist':  '700 m du point',
-    'mock.home': 'Accueil', 'mock.map': 'Carte', 'mock.list': 'Liste', 'mock.profile': 'Profil',
+    "s3.kicker": "Étape III · Trouvé",
+    "s3.title": "Trouvé. La brume se lève.",
+    "s3.body": "À 50 m du lieu, la zone se dissipe et le lieu se révèle. Une page de votre carnet s'ouvre : son nom, son époque, son histoire.",
+    "find.eyebrow": "TROUVAILLE",
+    "find.name": "Chapelle Notre-Dame",
+    "find.voice": "La brume se lève sur un lieu du XVᵉ siècle.",
+    "find.history": "Une petite chapelle de granit au bord d'un ancien chemin, avec son clocher-mur, sa porte en arc brisé et un calvaire au carrefour voisin. Élevée à la fin du Moyen Âge par une paroisse rurale, elle veille depuis sur les passants.",
+    "find.period": "XVᵉ siècle", "find.type": "Édifice religieux", "find.saved": "Ajoutée au carnet",
+    "find.note": "Fiche d'exemple. Chaque lieu a sa description et sa période, tirées des bases publiques du patrimoine, et souvent une photo d'archive.",
 
-    's3.title': 'Résolvez l’énigme',
-    's3.body':  'Chaque point découvert déverrouille un défi lié au lieu qui vous fait face — huit formats, des devinettes aux QR codes, caps de boussole et scans caméra IA. Attention : mauvaises réponses et indices coûtent des points.',
-    'm3.step':  'ÉTAPE 3/7',
-    'm3.title': 'Une tête de lion gorgone',
-    'm3.q':     'Combien de têtes de lion gardent la fontaine ?',
-    'm3.ph':    'Votre réponse…',
-    'm3.btn':   'Valider',
-    'm3.hint':  'Indice · −5 pts',
-    'e1': 'Choix Multiple', 'e2': 'Texte Libre',      'e3': 'Numérique',       'e4': 'Scan QR Code',
-    'e5': 'Séquence',       'e6': 'Cap de Boussole',  'e7': 'Scan Caméra IA',  'e8': 'Superposition Photo',
+    "s4.kicker": "Étape IV · Sur place",
+    "s4.title": "Validez sur place",
+    "s4.body": "À 30 m, la question se débloque, et seulement sur place. Répondez pour valider le lieu et gagner des points ; chaque mauvaise réponse réduit la récompense.",
+    "q.onsite": "Sur place · 30 m",
+    "q.q": "Qu'est-ce qui veille sur le carrefour, devant la chapelle ?",
+    "q.a1": "Une fontaine", "q.a2": "Une croix de granit", "q.a3": "Un menhir",
+    "q.reward": "+40 pts", "q.penalty": "Une erreur réduit la récompense",
 
-    's4.title': 'Survivez au quiz final',
-    's4.body':  'À la fin du parcours, un dernier quiz teste ce que vous avez vraiment observé en chemin. Les meilleurs explorateurs lisent la ville, pas seulement la carte.',
-    'q.label':  'Quiz final · question 3/5',
-    'q.q':      'En quelle année la fontaine fut-elle bâtie ?',
+    "terr.lead": "Le patrimoine réel est déjà sur la carte : monuments classés, chapelles, manoirs, mégalithes, tirés des bases publiques, décrits, photographiés et assortis d'une question à résoudre sur place. La Bretagne et la Loire-Atlantique sont relevées de bout en bout ; les disques marquent les endroits les plus denses.",
 
-    's5.title': 'Le patrimoine réel, déjà sur la carte',
-    's5.body':  'Pas besoin de parcours pour jouer. Plus de 16 000 lieux patrimoniaux sont déjà sur la carte — monuments classés, chapelles, manoirs, alignements mégalithiques — venus de la base Mérimée du ministère de la Culture, de GLAD (Région Bretagne) et de Wikidata, chacun avec sa description, sa photo d’archive et sa question à résoudre sur place. Le mode découverte vous notifie dès que vous passez à moins de 15 mètres, même appli fermée. Un lieu manque ? Ajoutez-le : la carte de votre ville s’enrichit.',
-    'toast.title': 'Patrimoine à proximité !',
-    'toast.body':  'Fontaine des Lions — 12 m',
+    "j.kicker": "Le Carnet",
+    "j.title": "Ce que vous trouvez, vous le gardez",
+    "j.lead": "Le Carnet est la mémoire de vos explorations : vos chiffres, votre rang, vos lieux, vos communes, vos collections et vos badges.",
+    "j.ranks": "Votre rang monte avec vos points : du Bronze au Platine, chaque rang a son sceau.",
+    "ph.journal": "Carnet", "ph.rank": "Rang", "ph.rank.name": "Explorateur d'argent", "ph.rank.next": "1 240 pts · encore 760 pts pour l'or",
+    "ph.st.finds": "Trouvailles", "ph.st.valid": "Lieux validés", "ph.st.towns": "Communes", "ph.st.pts": "Points",
+    "ph.coll": "Votre collection",
+    "ph.finds.sub": "Dernière : Chapelle Notre-Dame", "ph.towns.sub": "Vannes explorée à 38 %", "ph.timeline.sub": "Moyen Âge · 5 trouvailles",
+    "ph.coll.sub": "Mégalithes · 18/29", "ph.badges.sub": "3 obtenus · 14 à découvrir",
+    "ph.nav.explore": "Explorer", "ph.nav.community": "Communauté",
+    "rank.b.initial": "B", "rank.s.initial": "A", "rank.g.initial": "O", "rank.p.initial": "P",
+    "tier1.name": "Bronze", "tier1.pts": "Rang de départ", "tier2.name": "Argent", "tier2.pts": "500+ points",
+    "tier3.name": "Or", "tier3.pts": "2 000+ points", "tier4.name": "Platine", "tier4.pts": "10 000+ points",
+    "t.finds": "Mes trouvailles", "t.finds.d": "Chaque lieu trouvé, avec sa fiche et le jour de la découverte.",
+    "t.towns": "Mes communes", "t.towns.d": "Votre progression commune par commune : combien de ses lieux vous avez trouvés.", "t.towns.pct": "38 %",
+    "t.timeline": "Frise chronologique", "t.timeline.d": "Vos trouvailles rangées par période historique, de la Préhistoire à nos jours.",
+    "t.saved": "Lieux sauvegardés", "t.saved.d": "Mettez de côté les lieux à chercher plus tard.",
+    "t.coll": "Collections", "t.coll.d": "Des séries par type de patrimoine (mégalithes, chapelles, manoirs…), avec un bonus quand la série est complète.",
+    "t.badges": "Badges", "t.badges17": "17 badges", "t.badges.d": "Dix-sept badges à décrocher au fil de vos explorations.",
+    "t.trips": "Mes parcours", "t.trips.d": "L'historique de vos sorties, une à une.",
+    "t.rhythm": "Votre rythme", "t.rhythm.d": "Vos trouvailles, mois par mois.", "t.rhythm.from": "mai", "t.rhythm.to": "oct.",
 
-    's6.title': 'Gravissez les rangs',
-    's6.body':  'Chaque voyage terminé, chaque énigme résolue, chaque découverte validée rapporte des points au classement. Montez du Bronze au Platine — la ville n’a plus de secrets pour un explorateur Platine.',
-    'tier1.name': 'Bronze',  'tier1.pts': 'Rang de départ',
-    'tier2.name': 'Argent',  'tier2.pts': '500+ points',
-    'tier3.name': 'Or',      'tier3.pts': '2 000+ points',
-    'tier4.name': 'Platine', 'tier4.pts': '10 000+ points',
+    "c.kicker": "La Communauté",
+    "c.title": "Une carte que l'on complète ensemble",
+    "c.lead": "Mesurez-vous aux autres explorateurs et aidez à compléter la carte : chaque contribution est relue avant d'être publiée.",
+    "c.lb": "Classements", "c.lb.d": "De la semaine, de la saison et de tous les temps. Et, si vous le souhaitez, des classements locaux pour votre département et votre commune.",
+    "c.add": "Proposer un lieu manquant", "c.add.d": "Un lieu patrimonial manque sur la carte ? Proposez-le.", "c.moderated": "Relu par la modération",
+    "c.photo": "Proposer vos photos", "c.photo.d": "Proposez vos propres photos d'un lieu. Une fois validées, elles sont publiées sous licence libre.",
+    "c.report": "Signaler une erreur", "c.report.d": "Une date fausse, un lieu mal placé ? Signalez-le depuis sa fiche.",
+    "c.trails": "Itinéraires de la communauté", "c.trails.d": "Les itinéraires écrits par les joueurs se retrouveront ici.",
+    "soon": "Bientôt", "soon.prep": "En préparation",
+    "ph.lb.week": "Semaine", "ph.lb.season": "Saison", "ph.lb.all": "Toujours", "ph.lb.world": "Tous",
+    "ph.lb.l1": "Vannes · 61 lieux", "ph.lb.l2": "Rennes · 52 lieux", "ph.lb.l3": "Brest · 40 lieux", "ph.lb.l4": "Vannes · 12 lieux", "ph.lb.you": "Vous",
+    "ph.prop.eyebrow": "PROPOSER UN LIEU", "ph.prop.body": "Un lieu manque près de vous ? Envoyez-le à la modération.",
 
-    'dl.kicker':    '✕ marque le trésor',
-    'dl.title':     'Le trésor ? Votre propre ville.',
-    'dl.body':      'Téléchargez Mystigo et lancez votre première quête dès aujourd’hui. Gratuit sur Android — bientôt sur iOS.',
-    'dl.play.sub':  'Télécharger sur',
-    'dl.apple.sub': 'Bientôt sur',
+    "tr.title": "Bientôt : des parcours d'énigmes écrits par la communauté",
+    "tr.body": "Reliez plusieurs lieux en un parcours et écrivez ses énigmes, avec une aide à la rédaction. Cette partie est encore en préparation ; la découverte des lieux, elle, se joue dès aujourd'hui.",
 
-    'langs.title': 'Explorez dans votre langue',
-
-    'nav.lands': 'Les Terres',
-
+    "dl.kicker": "Le trésor est marqué d'une croix",
+    "dl.title": "Le trésor ? Votre propre ville.",
+    "dl.body": "Gratuit sur Android, bientôt sur iOS. Le jeu couvre aujourd'hui la Bretagne et la Loire-Atlantique ; de nouvelles régions s'ajouteront au fil des relevés.",
+    "dl.play.sub": "Disponible sur", "dl.apple.sub": "Bientôt sur",
+    "langs.title": "Jouez en français, en anglais, en portugais ou en chinois.",
+    "footer.delete": "Supprimer votre compte",
     'terr.kicker': 'Le relevé du cartographe',
     'terr.title':  'Les terres déjà cartographiées',
-    'terr.lead':   'Mystigo ne se joue pas seulement sur des parcours écrits à la main. Le patrimoine réel est déjà sur la carte — monuments classés, chapelles, manoirs, mégalithes — tiré des bases publiques, décrit, photographié et transformé en énigmes. La Bretagne et la Loire-Atlantique sont relevées de bout en bout ; les disques marquent les endroits les plus denses.',
     'terr.map.alt':      'Carte de la Bretagne et de la Loire-Atlantique : tout le territoire est relevé, avec onze zones plus denses marquées.',
     'terr.leg.open':     'Zone dense, ouverte au jeu',
     'terr.leg.land':     'Territoire relevé',
@@ -1856,7 +1372,6 @@ const T = {
     'terr.tr.rest':      'Reste du territoire relevé',
     'terr.tr.total':     'Total',
     'terr.note':         'Relevé du 12 octobre 2026, mesuré sur la base en production. Sources : Monuments Historiques (base Mérimée / POP, ministère de la Culture), GLAD (Région Bretagne), Wikidata et Wikipédia, OpenStreetMap. Les cinq départements bretons et ligérien sont couverts ; de nouvelles régions s’ajoutent au fil des campagnes de relevé.',
-
     'footer.terms':   'CGU',
     'footer.privacy': 'Politique de confidentialité',
     'footer.credits': 'Sources & crédits',
@@ -1864,76 +1379,101 @@ const T = {
   },
 
   pt: {
-    'nav.adventure': 'A Aventura',
-    'nav.trail':     'A Trilha',
-    'nav.download':  'Baixar',
-    'nav.terms':     'Termos',
+    "nav.discover": "Descoberta", "nav.lands": "As Terras", "nav.journal": "Caderno", "nav.community": "Comunidade", "nav.download": "Baixar",
 
-    'hero.kicker': 'Uma caça ao tesouro no mundo real',
-    'hero.title':  'Sua Cidade É um<br><span class="accent">Mapa do Tesouro</span>',
-    'hero.sub':    'Mystigo transforma as ruas reais em uma caça ao tesouro gigante. Mais de 16 000 locais de patrimônio já estão no mapa: caminhe de ponto em ponto, resolva enigmas diante do monumento real e suba no ranking mundial. Um escape room encontra o Pokémon GO.',
-    'hero.scroll': 'Siga a trilha',
+    "map.alt": "Mapa desenhado à mão de uma cidade: um explorador segue um caminho até uma zona de busca onde se esconde uma capela.",
+    "map.sea": "O mar", "map.zone": "Um lugar se esconde aqui…", "map.sheet": "Folha I", "map.town": "Sua cidade",
+    "hud.warmth": "Proximidade", "hud.detect": "Detecção em andamento", "hud.warmer": "Você está chegando perto…", "hud.close": "Muito perto",
+    "hud.found": "Encontrado · Capela de Notre-Dame", "hud.valid": "Lugar validado · +40 pts",
 
-    'store.play.sub':  'Disponível em',
-    'store.apple.sub': 'Em breve na',
+    "hero.kicker": "Uma caça ao patrimônio em tamanho real",
+    "hero.title": "Sua cidade é um<br><span class='accent'>mapa do tesouro</span>",
+    "hero.sub": "O Mystigo esconde mais de 13.000 lugares de patrimônio da Bretanha e do Loire-Atlantique sob zonas de busca. Caminhe, chegue perto, encontre-os: a cada descoberta, uma página de história se abre no seu caderno.",
+    "hero.voice": "A névoa cobre o mapa. Cabe a você dissipá-la.",
+    "hero.scroll": "Siga o explorador",
+    "store.play.sub": "Disponível no", "store.apple.sub": "Em breve na",
 
-    'step.word': 'Etapa',
+    "s1.kicker": "Etapa I · A zona",
+    "s1.title": "Uma zona aparece no mapa",
+    "s1.body": "Em volta de cada lugar de patrimônio real, o mapa traça uma zona de busca de cerca de 125 m. O lugar se esconde nela, nunca no centro. Inicie uma detecção e saia a pé.",
+    "s1.card.eyebrow": "Detecção",
+    "s1.card.title": "Iniciar uma detecção",
+    "s1.card.body": "Você escolhe quando ela começa e quando termina. Funciona com a tela desligada, e nada é rastreado fora da sessão.",
+    "s1.card.later": "Mais tarde", "s1.card.start": "Começar",
 
-    's1.title': 'Escolha sua missão',
-    's1.body':  'Explore itinerários selecionados por cidade ou distância — cada um é uma sequência de pontos de interesse misteriosos criados pela comunidade. Nenhuma conta é necessária para navegar pelo catálogo.',
-    'it1.name': 'Mistérios do Centro Histórico', 'it1.meta': '7 etapas · 2,4 km',
-    'it2.name': 'Fontes & Lendas',               'it2.meta': '5 etapas · 1,8 km',
-    'it3.name': 'Fantasmas da Cidadela',         'it3.meta': '9 etapas · 3,1 km',
+    "s2.kicker": "Etapa II · Esquentando",
+    "s2.title": "Você está chegando perto…",
+    "s2.body": "Entre na zona e um anel se aperta à sua volta conforme o lugar se aproxima: “Você está chegando perto…”, depois “Muito perto”. Fique alguns minutos na zona e uma pista é liberada.",
+    "s2.clue.eyebrow": "Pista liberada",
+    "s2.clue": "“Uma cruz de granito vigia o cruzamento.”",
+    "s2.others": "Já encontrado no local por outros 12 jogadores",
 
-    's2.title': 'Caminhe rumo ao desconhecido',
-    's2.body':  'O mapa nunca entrega o local exato — apenas uma zona de busca difusa e uma pista. Siga as ruas, veja a distância diminuir… o ponto só se revela quando você está a poucos metros.',
-    'm2.step':  'ETAPA 2/7',
-    'm2.label': 'Procure',
-    'm2.hint':  'Uma cabeça de leão górgona',
-    'm2.dist':  '700 m do ponto',
-    'mock.home': 'Início', 'mock.map': 'Mapa', 'mock.list': 'Lista', 'mock.profile': 'Perfil',
+    "s3.kicker": "Etapa III · Encontrado",
+    "s3.title": "Encontrado. A névoa se dissipa.",
+    "s3.body": "A 50 m do lugar, a zona se desfaz e o lugar se revela. Uma página do seu caderno se abre: o nome, a época, a história.",
+    "find.eyebrow": "DESCOBERTA",
+    "find.name": "Capela de Notre-Dame",
+    "find.voice": "A névoa se dissipa sobre um lugar do século XV.",
+    "find.history": "Uma pequena capela de granito à beira de um antigo caminho, com campanário de empena, portal em arco ogival e um calvário no cruzamento vizinho. Erguida no fim da Idade Média por uma paróquia rural, desde então vela pelos que passam.",
+    "find.period": "Século XV", "find.type": "Edifício religioso", "find.saved": "Adicionada ao caderno",
+    "find.note": "Página de exemplo. Cada lugar tem descrição e época, vindas de bases públicas de patrimônio, e muitas vezes uma foto de arquivo.",
 
-    's3.title': 'Resolva o enigma',
-    's3.body':  'Cada ponto descoberto desbloqueia um desafio sobre o lugar à sua frente — oito formatos, de charadas a QR codes, direções de bússola e scans por IA. Cuidado: respostas erradas e dicas custam pontos.',
-    'm3.step':  'ETAPA 3/7',
-    'm3.title': 'Uma cabeça de leão górgona',
-    'm3.q':     'Quantas cabeças de leão guardam a fonte?',
-    'm3.ph':    'Sua resposta…',
-    'm3.btn':   'Validar',
-    'm3.hint':  'Dica · −5 pts',
-    'e1': 'Múltipla Escolha', 'e2': 'Texto Livre',        'e3': 'Numérico',     'e4': 'Scan QR Code',
-    'e5': 'Sequência',        'e6': 'Direção de Bússola', 'e7': 'Scan por IA',  'e8': 'Sobreposição de Foto',
+    "s4.kicker": "Etapa IV · No local",
+    "s4.title": "Valide no local",
+    "s4.body": "A 30 m, a pergunta é liberada, e só no local. Responda para validar o lugar e ganhar pontos; cada resposta errada reduz a recompensa.",
+    "q.onsite": "No local · 30 m",
+    "q.q": "O que vigia o cruzamento em frente à capela?",
+    "q.a1": "Uma fonte", "q.a2": "Uma cruz de granito", "q.a3": "Um menir",
+    "q.reward": "+40 pts", "q.penalty": "Um erro reduz a recompensa",
 
-    's4.title': 'Sobreviva ao quiz final',
-    's4.body':  'No fim da rota, um último quiz testa o que você realmente notou pelo caminho. Os melhores exploradores leem a cidade, não apenas o mapa.',
-    'q.label':  'Quiz final · pergunta 3/5',
-    'q.q':      'Em que ano a fonte foi construída?',
+    "terr.lead": "O patrimônio real já está no mapa: monumentos tombados, capelas, solares, megálitos, trazidos de bases públicas, descritos, fotografados e acompanhados de uma pergunta a responder no local. A Bretanha e o Loire-Atlantique estão levantados de ponta a ponta; os discos marcam onde o terreno é mais denso.",
 
-    's5.title': 'O patrimônio real, já no mapa',
-    's5.body':  'Você não precisa de um roteiro para jogar. Mais de 16 000 locais de patrimônio já estão no mapa — monumentos tombados, capelas, solares, alinhamentos megalíticos — vindos da base Mérimée do Ministério da Cultura da França, do GLAD (Região da Bretanha) e do Wikidata, cada um com descrição, foto de arquivo e uma pergunta para responder no local. O modo descoberta avisa quando você passa a menos de 15 metros, mesmo com o app fechado. Falta um local? Adicione: o mapa da sua cidade cresce.',
-    'toast.title': 'Patrimônio por perto!',
-    'toast.body':  'Fonte dos Leões — 12 m',
+    "j.kicker": "O Caderno",
+    "j.title": "O que você encontra, você guarda",
+    "j.lead": "O Caderno é a memória das suas explorações: seus números, sua patente, seus lugares, suas cidades, suas coleções e suas insígnias.",
+    "j.ranks": "Sua patente sobe com seus pontos: do Bronze à Platina, cada patente tem seu selo.",
+    "ph.journal": "Caderno", "ph.rank": "Patente", "ph.rank.name": "Explorador de prata", "ph.rank.next": "1.240 pts · faltam 760 para o ouro",
+    "ph.st.finds": "Descobertas", "ph.st.valid": "Lugares validados", "ph.st.towns": "Cidades", "ph.st.pts": "Pontos",
+    "ph.coll": "Sua coleção",
+    "ph.finds.sub": "Última: Capela de Notre-Dame", "ph.towns.sub": "Vannes explorada em 38%", "ph.timeline.sub": "Idade Média · 5 descobertas",
+    "ph.coll.sub": "Megálitos · 18/29", "ph.badges.sub": "3 conquistadas · 14 a descobrir",
+    "ph.nav.explore": "Explorar", "ph.nav.community": "Comunidade",
+    "rank.b.initial": "B", "rank.s.initial": "P", "rank.g.initial": "O", "rank.p.initial": "Pl",
+    "tier1.name": "Bronze", "tier1.pts": "Patente inicial", "tier2.name": "Prata", "tier2.pts": "500+ pontos",
+    "tier3.name": "Ouro", "tier3.pts": "2.000+ pontos", "tier4.name": "Platina", "tier4.pts": "10.000+ pontos",
+    "t.finds": "Minhas descobertas", "t.finds.d": "Cada lugar encontrado, com sua página e o dia da descoberta.",
+    "t.towns": "Minhas cidades", "t.towns.d": "Seu progresso cidade por cidade: quantos dos lugares dela você já encontrou.", "t.towns.pct": "38%",
+    "t.timeline": "Linha do tempo", "t.timeline.d": "Suas descobertas organizadas por período histórico, da Pré-História aos dias de hoje.",
+    "t.saved": "Lugares salvos", "t.saved.d": "Guarde os lugares que você quer procurar mais tarde.",
+    "t.coll": "Coleções", "t.coll.d": "Séries por tipo de patrimônio (megálitos, capelas, solares…), com um bônus quando a série está completa.",
+    "t.badges": "Insígnias", "t.badges17": "17 insígnias", "t.badges.d": "Dezessete insígnias para conquistar ao longo das suas explorações.",
+    "t.trips": "Meus passeios", "t.trips.d": "O histórico das suas saídas, uma a uma.",
+    "t.rhythm": "Seu ritmo", "t.rhythm.d": "Suas descobertas, mês a mês.", "t.rhythm.from": "mai.", "t.rhythm.to": "out.",
 
-    's6.title': 'Suba de posto',
-    's6.body':  'Cada viagem concluída, cada enigma resolvido, cada descoberta validada rende pontos no ranking. Suba do Bronze ao Platina — a cidade não tem segredos para um explorador Platina.',
-    'tier1.name': 'Bronze',  'tier1.pts': 'Posto inicial',
-    'tier2.name': 'Prata',   'tier2.pts': '500+ pontos',
-    'tier3.name': 'Ouro',    'tier3.pts': '2.000+ pontos',
-    'tier4.name': 'Platina', 'tier4.pts': '10.000+ pontos',
+    "c.kicker": "A Comunidade",
+    "c.title": "Um mapa que completamos juntos",
+    "c.lead": "Compare-se com outros exploradores e ajude a completar o mapa: cada contribuição é revisada antes de ser publicada.",
+    "c.lb": "Rankings", "c.lb.d": "Da semana, da temporada e de todos os tempos. E, se você quiser, rankings locais do seu departamento e da sua cidade.",
+    "c.add": "Propor um lugar que falta", "c.add.d": "Falta um lugar de patrimônio no mapa? Proponha-o.", "c.moderated": "Revisado pela moderação",
+    "c.photo": "Enviar suas fotos", "c.photo.d": "Proponha suas próprias fotos de um lugar. Depois de aprovadas, são publicadas sob licença livre.",
+    "c.report": "Relatar um erro", "c.report.d": "Uma data errada, um lugar fora de posição? Relate pela página do lugar.",
+    "c.trails": "Roteiros da comunidade", "c.trails.d": "Os roteiros escritos pelos jogadores vão se reunir aqui.",
+    "soon": "Em breve", "soon.prep": "Em preparação",
+    "ph.lb.week": "Semana", "ph.lb.season": "Temporada", "ph.lb.all": "Sempre", "ph.lb.world": "Todos",
+    "ph.lb.l1": "Vannes · 61 lugares", "ph.lb.l2": "Rennes · 52 lugares", "ph.lb.l3": "Brest · 40 lugares", "ph.lb.l4": "Vannes · 12 lugares", "ph.lb.you": "Você",
+    "ph.prop.eyebrow": "PROPOR UM LUGAR", "ph.prop.body": "Falta um lugar perto de você? Envie para a moderação.",
 
-    'dl.kicker':    '✕ marca o tesouro',
-    'dl.title':     'O tesouro? Sua própria cidade.',
-    'dl.body':      'Baixe o Mystigo e comece sua primeira missão hoje. Grátis no Android — em breve no iOS.',
-    'dl.play.sub':  'Baixar em',
-    'dl.apple.sub': 'Em breve na',
+    "tr.title": "Em breve: roteiros de enigmas escritos pela comunidade",
+    "tr.body": "Ligue vários lugares em um roteiro e escreva seus enigmas, com um assistente de escrita para ajudar. Esta parte ainda está em preparação; a descoberta de lugares já pode ser jogada hoje.",
 
-    'langs.title': 'Explore no seu idioma',
-
-    'nav.lands': 'As Terras',
-
+    "dl.kicker": "O X marca o tesouro",
+    "dl.title": "O tesouro? Sua própria cidade.",
+    "dl.body": "Grátis no Android, em breve no iOS. Hoje o jogo cobre a Bretanha e o Loire-Atlantique; novas regiões serão adicionadas a cada levantamento.",
+    "dl.play.sub": "Disponível no", "dl.apple.sub": "Em breve na",
+    "langs.title": "Jogue em português, inglês, francês ou chinês.",
+    "footer.delete": "Excluir sua conta",
     'terr.kicker': 'O relatório do cartógrafo',
     'terr.title':  'As terras já cartografadas',
-    'terr.lead':   'Mystigo não se joga apenas em roteiros escritos à mão. O patrimônio real já está no mapa — monumentos tombados, capelas, solares, megálitos — trazido de bases públicas, descrito, fotografado e transformado em enigmas. A Bretanha e o Loire-Atlantique estão levantados de ponta a ponta; os discos marcam onde o terreno é mais denso.',
     'terr.map.alt':      'Mapa da Bretanha e do Loire-Atlantique: todo o território está levantado, com onze áreas mais densas marcadas.',
     'terr.leg.open':     'Área densa, aberta para jogar',
     'terr.leg.land':     'Território levantado',
@@ -1955,7 +1495,6 @@ const T = {
     'terr.tr.rest':      'Resto do território levantado',
     'terr.tr.total':     'Total',
     'terr.note':         'Levantamento de 12 de outubro de 2026, medido no banco em produção. Fontes: Monumentos Históricos (base Mérimée / POP, Ministério da Cultura da França), GLAD (Região da Bretanha), Wikidata e Wikipédia, OpenStreetMap. Os cinco departamentos da Bretanha e do Loire-Atlantique estão cobertos; novas regiões entram a cada campanha.',
-
     'footer.terms':   'Termos & Serviços',
     'footer.privacy': 'Política de Privacidade',
     'footer.credits': 'Fontes e créditos',
@@ -1963,76 +1502,101 @@ const T = {
   },
 
   zh: {
-    'nav.adventure': '冒险之旅',
-    'nav.trail':     '探索路线',
-    'nav.download':  '下载',
-    'nav.terms':     '条款',
+    "nav.discover": "探索", "nav.lands": "已开放区域", "nav.journal": "手记", "nav.community": "社区", "nav.download": "下载",
 
-    'hero.kicker': '一场真实世界的寻宝之旅',
-    'hero.title':  '你的城市就是一张<br><span class="accent">藏宝图</span>',
-    'hero.sub':    'Mystigo 把真实的街道变成一场巨型寻宝。超过 16 000 处文化遗产地点已经标在地图上：从一个点走到下一个点，在真实的古迹前解开谜题，并在全球排行榜上一路攀升。密室逃脱遇上 Pokémon GO。',
-    'hero.scroll': '沿着小路前进',
+    "map.alt": "手绘城镇地图：一位探险者沿小路走向藏着一座小教堂的搜索区域。",
+    "map.sea": "大海", "map.zone": "这里藏着一处地点……", "map.sheet": "第一页", "map.town": "你的城市",
+    "hud.warmth": "接近度", "hud.detect": "探测进行中", "hud.warmer": "你正在靠近……", "hud.close": "就在附近",
+    "hud.found": "已找到 · 圣母小教堂", "hud.valid": "地点已验证 · +40 分",
 
-    'store.play.sub':  '立即下载',
-    'store.apple.sub': '即将推出',
+    "hero.kicker": "一场真实世界的文化遗产寻宝",
+    "hero.title": "你的城市就是一张<br><span class='accent'>藏宝图</span>",
+    "hero.sub": "Mystigo 把布列塔尼与卢瓦尔-大西洋省的 13,000 多处文化遗产藏在搜索区域之下。走过去、靠近、找到它们：每一次发现，都会在你的手记里翻开一页历史。",
+    "hero.voice": "迷雾笼罩着地图，等你去揭开。",
+    "hero.scroll": "跟随探险者",
+    "store.play.sub": "立即获取", "store.apple.sub": "即将登陆",
 
-    'step.word': '步骤',
+    "s1.kicker": "第一站 · 区域",
+    "s1.title": "地图上出现一片区域",
+    "s1.body": "在每一处真实的文化遗产周围，地图都会画出一片约 125 米的搜索区域。地点就藏在其中，但从不在正中央。开启探测，步行出发吧。",
+    "s1.card.eyebrow": "探测",
+    "s1.card.title": "开启探测",
+    "s1.card.body": "何时开始、何时结束，由你决定。熄屏也能运行，会话之外不会追踪任何信息。",
+    "s1.card.later": "稍后", "s1.card.start": "开始",
 
-    's1.title': '选择你的任务',
-    's1.body':  '按城市或距离浏览精选路线——每条路线都是由社区创建的一连串神秘兴趣点。无需账号即可浏览目录。',
-    'it1.name': '老城区之谜',   'it1.meta': '7 站 · 2.4 公里',
-    'it2.name': '喷泉与传说',   'it2.meta': '5 站 · 1.8 公里',
-    'it3.name': '城堡的幽灵',   'it3.meta': '9 站 · 3.1 公里',
+    "s2.kicker": "第二站 · 越来越近",
+    "s2.title": "你正在靠近……",
+    "s2.body": "走进区域后，随着地点越来越近，你周围的圆环会逐渐收紧：先是「你正在靠近……」，然后是「就在附近」。在区域里停留几分钟，就会解锁一条线索。",
+    "s2.clue.eyebrow": "线索已解锁",
+    "s2.clue": "「一座花岗岩十字架守望着路口。」",
+    "s2.others": "已有 12 位玩家在现场找到",
 
-    's2.title': '走向未知',
-    's2.body':  '地图绝不会直接告诉你确切位置——只有一个模糊的搜索圈和一条线索。沿着街道前行，看着距离缩短……只有走到几米之内，地点才会显现。',
-    'm2.step':  '步骤 2/7',
-    'm2.label': '寻找',
-    'm2.hint':  '一个戈尔贡狮头',
-    'm2.dist':  '距目标 700 米',
-    'mock.home': '首页', 'mock.map': '地图', 'mock.list': '列表', 'mock.profile': '我的',
+    "s3.kicker": "第三站 · 找到了",
+    "s3.title": "找到了，迷雾散去。",
+    "s3.body": "距离地点 50 米时，区域消散，地点显现。你的手记翻开新的一页：它的名字、年代与历史。",
+    "find.eyebrow": "新发现",
+    "find.name": "圣母小教堂",
+    "find.voice": "迷雾散去，一处 15 世纪的地点显露出来。",
+    "find.history": "一座位于古道旁的花岗岩小教堂，有山墙式钟楼、尖拱门，邻近的路口还立着一座十字架碑。它由一个乡村教区在中世纪末建成，自那以后一直守望着过往行人。",
+    "find.period": "15 世纪", "find.type": "宗教建筑", "find.saved": "已加入手记",
+    "find.note": "示例页面。每个地点都附有来自公共文化遗产数据库的介绍与年代，往往还有一张档案照片。",
 
-    's3.title': '解开谜题',
-    's3.body':  '每个发现的地点都会解锁一个与眼前场所相关的挑战——八种形式，从谜语到二维码、指南针方向和 AI 摄像头扫描。注意：答错和使用提示都会扣分。',
-    'm3.step':  '步骤 3/7',
-    'm3.title': '一个戈尔贡狮头',
-    'm3.q':     '有多少个狮头守护着这座喷泉？',
-    'm3.ph':    '你的答案……',
-    'm3.btn':   '验证',
-    'm3.hint':  '提示 · −5 分',
-    'e1': '多项选择', 'e2': '自由文本',   'e3': '数字',          'e4': '二维码扫描',
-    'e5': '序列',     'e6': '指南针方向', 'e7': 'AI 摄像头扫描', 'e8': '照片叠加',
+    "s4.kicker": "第四站 · 现场",
+    "s4.title": "在现场验证",
+    "s4.body": "距离 30 米时，问题才会解锁，而且只能在现场作答。答对即可验证地点并获得积分；每答错一次，奖励就会减少。",
+    "q.onsite": "现场 · 30 米",
+    "q.q": "小教堂前的路口由什么守望着？",
+    "q.a1": "一口泉井", "q.a2": "一座花岗岩十字架", "q.a3": "一块立石",
+    "q.reward": "+40 分", "q.penalty": "答错会减少奖励",
 
-    's4.title': '通过最终测验',
-    's4.body':  '路线结束时，最后一个测验将检验你沿途真正注意到了什么。最优秀的探险家读懂的是城市，而不仅仅是地图。',
-    'q.label':  '最终测验 · 第 3/5 题',
-    'q.q':      '这座喷泉建于哪一年？',
+    "terr.lead": "真实的文化遗产早已在地图上——历史保护建筑、教堂、庄园、巨石遗迹——从公共数据库导入，配上介绍与照片，并附有需要在现场回答的问题。布列塔尼与卢瓦尔-大西洋省已全境勘测完毕，圆点标示的是最密集的地方。",
 
-    's5.title': '真实的文化遗产，早已在地图上',
-    's5.body':  '不需要路线也能玩。超过 16 000 处文化遗产地点已经标在地图上——历史保护建筑、教堂、庄园、巨石阵列——数据来自法国文化部 Mérimée 名录、GLAD（布列塔尼大区）与 Wikidata，每一处都配有介绍、档案照片，以及需要在现场解答的问题。发现模式会在你走到 15 米内时提醒你，即使应用已关闭。缺了某处？把它加上——你所在城市的地图会随之丰富。',
-    'toast.title': '附近有古迹！',
-    'toast.body':  '狮子喷泉 — 12 米',
+    "j.kicker": "手记",
+    "j.title": "你找到的，都归你珍藏",
+    "j.lead": "手记记录你的每一次探索：你的数据、段位、地点、市镇、收藏与徽章。",
+    "j.ranks": "段位随积分提升：从青铜到铂金，每个段位都有自己的印章。",
+    "ph.journal": "手记", "ph.rank": "段位", "ph.rank.name": "白银探险家", "ph.rank.next": "1,240 分 · 距黄金还差 760 分",
+    "ph.st.finds": "发现", "ph.st.valid": "已验证地点", "ph.st.towns": "市镇", "ph.st.pts": "积分",
+    "ph.coll": "你的收藏",
+    "ph.finds.sub": "最新：圣母小教堂", "ph.towns.sub": "瓦讷已探索 38%", "ph.timeline.sub": "中世纪 · 5 处发现",
+    "ph.coll.sub": "巨石遗迹 · 18/29", "ph.badges.sub": "已获得 3 枚 · 还有 14 枚",
+    "ph.nav.explore": "探索", "ph.nav.community": "社区",
+    "rank.b.initial": "铜", "rank.s.initial": "银", "rank.g.initial": "金", "rank.p.initial": "铂",
+    "tier1.name": "青铜", "tier1.pts": "起始段位", "tier2.name": "白银", "tier2.pts": "500+ 积分",
+    "tier3.name": "黄金", "tier3.pts": "2,000+ 积分", "tier4.name": "铂金", "tier4.pts": "10,000+ 积分",
+    "t.finds": "我的发现", "t.finds.d": "你找到的每一处地点，连同它的介绍页和发现日期。",
+    "t.towns": "我的市镇", "t.towns.d": "逐个市镇查看进度：你已找到其中多少处地点。", "t.towns.pct": "38%",
+    "t.timeline": "时间轴", "t.timeline.d": "按历史时期排列你的发现，从史前一直到当代。",
+    "t.saved": "收藏的地点", "t.saved.d": "把想以后再去寻找的地点先存起来。",
+    "t.coll": "收藏系列", "t.coll.d": "按文化遗产类型划分的系列（巨石、教堂、庄园……），集齐一个系列可获得额外奖励。",
+    "t.badges": "徽章", "t.badges17": "17 枚徽章", "t.badges.d": "随着探索的积累，共有十七枚徽章等你解锁。",
+    "t.trips": "我的行程", "t.trips.d": "逐次记录你的每一次出行。",
+    "t.rhythm": "你的节奏", "t.rhythm.d": "按月统计你的发现。", "t.rhythm.from": "5月", "t.rhythm.to": "10月",
 
-    's6.title': '晋升段位',
-    's6.body':  '每次完成旅程、每个解开的谜题、每次验证的发现都会赢得排行榜积分。从青铜升至白金——城市对白金探险家再无秘密。',
-    'tier1.name': '青铜', 'tier1.pts': '起始段位',
-    'tier2.name': '白银', 'tier2.pts': '500+ 积分',
-    'tier3.name': '黄金', 'tier3.pts': '2,000+ 积分',
-    'tier4.name': '白金', 'tier4.pts': '10,000+ 积分',
+    "c.kicker": "社区",
+    "c.title": "一张我们共同完善的地图",
+    "c.lead": "与其他探险者一较高下，并一起完善地图：每一份贡献都会在发布前经过审核。",
+    "c.lb": "排行榜", "c.lb.d": "本周、本赛季与历史总榜。你还可以选择加入所在省份与市镇的本地排行榜。",
+    "c.add": "提议缺失的地点", "c.add.d": "地图上少了一处文化遗产？提议添加吧。", "c.moderated": "由管理员审核",
+    "c.photo": "分享你的照片", "c.photo.d": "为某个地点提交你自己拍摄的照片。审核通过后，将以开放许可发布。",
+    "c.report": "报告错误", "c.report.d": "年代写错了，或位置标偏了？在地点页面上报告即可。",
+    "c.trails": "社区路线", "c.trails.d": "玩家编写的路线将汇集于此。",
+    "soon": "即将推出", "soon.prep": "筹备中",
+    "ph.lb.week": "本周", "ph.lb.season": "本赛季", "ph.lb.all": "总榜", "ph.lb.world": "全部",
+    "ph.lb.l1": "瓦讷 · 61 处", "ph.lb.l2": "雷恩 · 52 处", "ph.lb.l3": "布雷斯特 · 40 处", "ph.lb.l4": "瓦讷 · 12 处", "ph.lb.you": "你",
+    "ph.prop.eyebrow": "提议地点", "ph.prop.body": "附近少了一处地点？提交给管理员吧。",
 
-    'dl.kicker':    '✕ 标记宝藏所在',
-    'dl.title':     '宝藏是什么？是你自己的城市。',
-    'dl.body':      '立即下载 Mystigo，今天就开始你的第一个任务。Android 免费下载，iOS 即将推出。',
-    'dl.play.sub':  '下载至',
-    'dl.apple.sub': '即将推出',
+    "tr.title": "即将推出：由社区编写的谜题路线",
+    "tr.body": "把多个地点串成一条路线并为它编写谜题，还有写作助手从旁协助。这一部分仍在筹备中；而发现地点，今天就能玩。",
 
-    'langs.title': '用你的语言探索',
-
-    'nav.lands': '已开放区域',
-
+    "dl.kicker": "X 标记着宝藏",
+    "dl.title": "宝藏？就是你的城市。",
+    "dl.body": "Android 版免费，iOS 版即将推出。目前游戏覆盖布列塔尼与卢瓦尔-大西洋省；新的地区将随勘测陆续加入。",
+    "dl.play.sub": "立即获取", "dl.apple.sub": "即将登陆",
+    "langs.title": "支持中文、英语、法语和葡萄牙语。",
+    "footer.delete": "删除账户",
     'terr.kicker': '制图师的勘测记录',
     'terr.title':  '已经绘入地图的土地',
-    'terr.lead':   'Mystigo 不只有人工编写的路线。真实的文化遗产早已在地图上——历史保护建筑、教堂、庄园、巨石遗迹——从公共数据库导入，配上介绍与照片，并生成谜题。布列塔尼与卢瓦尔-大西洋省已全境勘测完毕，圆点标示的是最密集的地方。',
     'terr.map.alt':      '布列塔尼与卢瓦尔-大西洋省地图：全境已勘测，并标出十一处更为密集的区域。',
     'terr.leg.open':     '密集区域，已开放游玩',
     'terr.leg.land':     '已勘测区域',
@@ -2054,7 +1618,6 @@ const T = {
     'terr.tr.rest':      '其余已勘测区域',
     'terr.tr.total':     '合计',
     'terr.note':         '数据于 2026 年 10 月 12 日取自生产数据库。来源：法国历史建筑名录（Mérimée / POP，法国文化部）、GLAD（布列塔尼大区）、Wikidata 与维基百科、OpenStreetMap。布列塔尼与卢瓦尔-大西洋省的五个省已全部覆盖；新的地区将随每一次勘测逐步加入。',
-
     'footer.terms':   '服务条款',
     'footer.privacy': '隐私政策',
     'footer.credits': '来源与致谢',
@@ -2062,20 +1625,26 @@ const T = {
   },
 };
 
+// French typography: non-breaking space before ? ! : ; % » and after «.
+function frTypo(s) {
+  return s.replace(/ ([?!:;%»])/g, ' $1').replace(/« /g, '« ');
+}
+Object.keys(T.fr).forEach(k => { T.fr[k] = frTypo(T.fr[k]); });
+
 const HTML_LANG = { en: 'en', fr: 'fr', pt: 'pt-BR', zh: 'zh-CN' };
 const PAGE_TITLE = {
   en: 'Mystigo — Your City Is a Treasure Map',
-  fr: 'Mystigo — Votre Ville Est une Carte au Trésor',
-  pt: 'Mystigo — Sua Cidade É um Mapa do Tesouro',
+  fr: 'Mystigo — Votre ville est une carte au trésor',
+  pt: 'Mystigo — Sua cidade é um mapa do tesouro',
   zh: 'Mystigo — 你的城市就是一张藏宝图',
 };
-
 const NUM_LOCALE = { en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', zh: 'zh-CN' };
+let LANG = 'en';
 
 function applyLang(code) {
   const t = T[code];
   if (!t) return;
-
+  LANG = code;
   document.documentElement.lang = HTML_LANG[code] || code;
   document.title = PAGE_TITLE[code] || PAGE_TITLE.en;
 
@@ -2083,180 +1652,190 @@ function applyLang(code) {
     const v = t[el.dataset.i18n];
     if (v !== undefined) el.textContent = v;
   });
-
-  // Figures are stored raw in data-num and grouped per locale, so "16 114"
-  // never has to be re-typed in four dictionaries.
-  const numFmt = new Intl.NumberFormat(NUM_LOCALE[code] || 'en-US');
-  document.querySelectorAll('[data-num]').forEach(el => {
-    el.textContent = numFmt.format(Number(el.dataset.num));
-  });
-
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
     const v = t[el.getAttribute('data-i18n-html')];
     if (v !== undefined) el.innerHTML = v;
   });
-
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.lang === code);
+  // Figures are stored raw in data-num and grouped per locale.
+  const numFmt = new Intl.NumberFormat(NUM_LOCALE[code] || 'en-US');
+  document.querySelectorAll('[data-num]').forEach(el => {
+    el.textContent = numFmt.format(Number(el.dataset.num)).replace(/\u202f/g, '\u00a0');
   });
-
-  localStorage.setItem('mystigo-lang', code);
-
-  // text length changed → section heights changed → rebuild the trail
-  requestAnimationFrame(buildTrail);
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    const on = btn.dataset.lang === code;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  try { localStorage.setItem('mystigo-lang', code); } catch (e) {}
+  hudState = null;            // force the map HUD to re-read its text
+  requestAnimationFrame(update);
 }
-
 document.querySelectorAll('.lang-btn').forEach(btn => {
   btn.addEventListener('click', () => applyLang(btn.dataset.lang));
 });
 
-/* ── THE TRAIL ───────────────────────────────────────────────
-   A dotted path is drawn through every [data-trail-point] anchor.
-   An ink-drawn explorer walks along it as the visitor scrolls;
-   the travelled portion is inked in red, and each wax seal
-   lights up when the explorer reaches it.                      */
+/* ── THE MAP WALK ─────────────────────────────────────────────
+   The stops (article.stop) scroll beside a sticky SVG map. Their
+   positions give a continuous progress s ∈ [0, 4]: 0 hero, 1 zone,
+   2 warmer, 3 found, 4 validated. From s we place the explorer on
+   the dotted trail, move the camera (the SVG viewBox), tighten the
+   ring, dissolve the zone and reveal the place. With reduced motion,
+   s snaps to whole stops: each state simply appears, nothing glides. */
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)');
+const PHONE = window.matchMedia('(max-width: 760px)');
+const root = document.documentElement;
+root.classList.toggle('js-motion', !RM.matches);
 
-const trailSvg   = document.getElementById('trail-svg');
-const basePath   = document.getElementById('trail-base');
-const inkPath    = document.getElementById('trail-ink');
-const inkRect    = document.getElementById('inkRect');
-const traveler   = document.getElementById('traveler');
-const travFlip   = document.getElementById('traveler-flip');
+const $ = id => document.getElementById(id);
+const svg = $('map-svg'), trail = $('trail'), trailMask = $('trail-mask');
+const walker = $('walker'), walkerS = $('walker-s'), walkerFlip = $('walker-flip');
+const ring = $('ring'), ringFill = $('ring-fill'), ringLine = $('ring-line');
+const zone = $('zone'), mist = $('mist'), chapel = $('chapel'), valid = $('valid'), others = $('other-zones');
+const hud = $('map-hud'), hudToast = $('hud-toast'), hudText = $('hud-text'), hudIcon = $('hud-icon');
+const warmth = $('warmth'), warmthSteps = [...$('warmth-steps').children];
+const stops = [...document.querySelectorAll('.walk-stops .stop')];
+const mapBox = document.querySelector('.walk-map');
+const foundStop = $('stop-found');
+const zoneLabel = $('zone-label'), panel = document.querySelector('.map-panel');
 
-let samples = [];      // [{x, y, len}] along the path
-let stopsY  = [];      // {el, y} for seal activation
+const L = trail.getTotalLength();
+trailMask.setAttribute('d', trail.getAttribute('d'));
+trailMask.style.strokeDasharray = L + ' ' + L;
 
-function docPos(el) {
-  // offsetTop accumulation: immune to the reveal-animation transforms
-  let x = el.offsetWidth / 2, y = el.offsetHeight / 2, n = el;
-  while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
-  return { x, y };
+// camera keyframes [x, y, w, h] and trail position t, one per stop
+const KEYS = [
+  { t: 0.00, vb: [0, 0, 1000, 1000] },
+  { t: 0.42, vb: [170, 250, 760, 760] },
+  { t: 0.84, vb: [455, 440, 440, 440] },
+  { t: 1.00, vb: [545, 465, 340, 340] },
+  { t: 1.00, vb: [545, 465, 340, 340] },
+];
+const ICONS = {
+  info: '<svg class="my-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>',
+  warning: '<svg class="my-ico" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2.5 2 3 3 0-2 0-4 0-6z"/></svg>',
+  success: '<svg class="my-ico" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>',
+};
+const HUD = {
+  detect: ['info', 'hud.detect'], warmer: ['warning', 'hud.warmer'], close: ['warning', 'hud.close'],
+  found: ['success', 'hud.found'], valid: ['success', 'hud.valid'],
+};
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, f) => a + (b - a) * f;
+const smooth = f => f * f * (3 - 2 * f);
+const ramp = (s, a, b) => clamp((s - a) / (b - a));
+
+function progress() {
+  const vh = window.innerHeight;
+  const phone = PHONE.matches;
+  const mapBottom = mapBox.getBoundingClientRect().bottom;
+  const focus = phone ? mapBottom + (vh - mapBottom) * 0.5 : vh * 0.5;
+  const anchors = stops.map(el => {
+    const r = el.getBoundingClientRect();
+    return r.top + r.height / 2;
+  });
+  if (focus <= anchors[0]) return 0;
+  for (let i = 0; i < anchors.length - 1; i++) {
+    if (focus < anchors[i + 1]) return i + (focus - anchors[i]) / (anchors[i + 1] - anchors[i]);
+  }
+  return anchors.length - 1;
 }
 
-function catmullRomPath(pts) {
-  if (pts.length < 2) return '';
-  let d = `M ${pts[0].x} ${pts[0].y}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-    const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
-    const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
-    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
-  }
-  return d;
+let hudState;
+function setHud(state) {
+  if (state === hudState) return;
+  hudState = state;
+  hud.classList.toggle('on', !!state);
+  if (!state) return;
+  const [kind, key] = HUD[state];
+  hudToast.className = 'my-toast my-toast--' + kind;
+  hudIcon.innerHTML = ICONS[kind];
+  hudText.textContent = (T[LANG] || T.en)[key];
 }
 
-function buildTrail() {
-  const page = document.getElementById('page');
-  const W = document.documentElement.clientWidth;
-  const H = page.scrollHeight;
-  trailSvg.setAttribute('width', W);
-  trailSvg.setAttribute('height', H);
-  trailSvg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+function render(s) {
+  if (RM.matches) s = Math.round(s);
+  const i = Math.min(Math.floor(s), KEYS.length - 2);
+  const e = smooth(ramp(s - i, 0.12, 0.88));
+  const a = KEYS[i], b = KEYS[i + 1];
+  const t = lerp(a.t, b.t, e);
+  const vb = a.vb.map((v, k) => lerp(v, b.vb[k], e));
+  // on a phone the HUD sits on top of the strip: aim the camera a little higher
+  if (PHONE.matches) vb[1] -= vb[3] * 0.16 * clamp(i + e);
+  svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' '));
 
-  const anchors = [...document.querySelectorAll('[data-trail-point]')];
-  if (anchors.length < 2) return;
+  // pixels per map unit (slice = the larger ratio) keeps the explorer and ring a constant on-screen size
+  const box = svg.getBoundingClientRect();
+  const ppu = Math.max(box.width / vb[2], box.height / vb[3]) || 1;
+  const p = trail.getPointAtLength(L * t);
+  const ahead = trail.getPointAtLength(Math.min(L, L * t + 6));
+  const behind = trail.getPointAtLength(Math.max(0, L * t - 6));
+  walker.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+  walkerS.setAttribute('transform', `scale(${((PHONE.matches ? 0.9 : 1.25) / ppu).toFixed(3)})`);
+  walkerFlip.setAttribute('transform', ahead.x - behind.x < -0.5 ? 'scale(-1 1)' : 'scale(1 1)');
+  trailMask.style.strokeDashoffset = (L * (1 - t)).toFixed(1);
 
-  const stops = anchors.map(docPos);
-  stopsY = anchors
-    .filter(el => el.classList.contains('trail-stop'))
-    .map(el => ({ el, y: docPos(el).y }));
+  // the zone fades in, then the mist lifts at 50 m
+  const lift = ramp(s, 2.55, 2.95);
+  const zoneIn = ramp(s, 0.45, 0.85) * (1 - lift);
+  zone.style.opacity = zoneIn.toFixed(3);
+  zone.setAttribute('transform', `translate(690 645) scale(${(1 + 0.18 * lift).toFixed(3)}) translate(-690 -645)`);
+  mist.style.opacity = (0.9 * zoneIn).toFixed(3);
+  zoneLabel.style.fontSize = ((PHONE.matches ? 13 : 17) / ppu).toFixed(1) + 'px';
+  zoneLabel.style.opacity = (1 - ramp(s, 1.4, 1.8)).toFixed(3);
+  panel.classList.toggle('is-on', s >= 0.55);
+  others.style.opacity = (1 - 0.4 * ramp(s, 1, 2)).toFixed(3);
 
-  // gentle extra meander between consecutive stops
-  const pts = [];
-  for (let i = 0; i < stops.length; i++) {
-    pts.push(stops[i]);
-    if (i < stops.length - 1) {
-      const a = stops[i], b = stops[i + 1];
-      const sway = Math.min(W * 0.12, 130) * (i % 2 === 0 ? 1 : -1);
-      pts.push({ x: (a.x + b.x) / 2 + sway, y: (a.y + b.y) / 2 });
-    }
-  }
+  // the ring tightens around the explorer inside the zone
+  const ringOn = ramp(s, 1.3, 1.6) * (1 - ramp(s, 2.5, 2.8));
+  const rpx = lerp(70, 18, ramp(s, 1.4, 2.5));
+  ring.style.opacity = ringOn.toFixed(3);
+  ring.setAttribute('transform', `translate(${p.x.toFixed(1)} ${(p.y + 4).toFixed(1)})`);
+  ringFill.setAttribute('r', (rpx / ppu).toFixed(1));
+  ringLine.setAttribute('r', (rpx / ppu).toFixed(1));
+  ringLine.style.strokeWidth = (2 / ppu).toFixed(2);
 
-  const d = catmullRomPath(pts);
-  basePath.setAttribute('d', d);
-  inkPath.setAttribute('d', d);
+  chapel.style.opacity = ramp(s, 2.6, 2.95).toFixed(3);
+  valid.style.opacity = ramp(s, 3.45, 3.75).toFixed(3);
 
-  // sample the path for scroll mapping
-  const L = basePath.getTotalLength();
-  const N = 500;
-  samples = [];
-  for (let i = 0; i <= N; i++) {
-    const len = (L * i) / N;
-    const p = basePath.getPointAtLength(len);
-    samples.push({ x: p.x, y: p.y, len });
-  }
+  const n = s < 0.55 || s >= 2.6 ? 0 : clamp(Math.round((s - 0.6) * 2.5), 1, 5);
+  warmth.classList.toggle('on', s >= 0.55 && s < 2.6);
+  warmthSteps.forEach((el, k) => {
+    el.dataset.done = k < n ? 'true' : 'false';
+    el.dataset.hot = k < n && n >= 4 ? 'true' : 'false';
+  });
+  setHud(s < 0.55 ? null : s < 1.55 ? 'detect' : s < 2.15 ? 'warmer' : s < 2.6 ? 'close' : s < 3.45 ? 'found' : 'valid');
 
-  traveler.style.display = '';
-  updateTraveler();
+  if (s >= 2.55 || RM.matches) foundStop.classList.add('revealed');
 }
 
-function updateTraveler() {
-  if (!samples.length) return;
-
-  const targetY = window.scrollY + window.innerHeight * 0.45;
-  const startY = samples[0].y, endY = samples[samples.length - 1].y;
-  const clampedY = Math.max(startY, Math.min(endY, targetY));
-
-  // binary search the sample closest to clampedY (path is y-monotonic enough)
-  let lo = 0, hi = samples.length - 1;
-  while (lo < hi) {
-    const mid = (lo + hi) >> 1;
-    if (samples[mid].y < clampedY) lo = mid + 1; else hi = mid;
-  }
-  const i = lo;
-  const p = samples[i];
-
-  traveler.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
-
-  // face the walking direction
-  const next = samples[Math.min(i + 3, samples.length - 1)];
-  const prev = samples[Math.max(i - 3, 0)];
-  travFlip.setAttribute('transform', next.x - prev.x < 0 ? 'scale(-1 1)' : 'scale(1 1)');
-
-  // ink the travelled portion
-  inkRect.setAttribute('height', Math.max(0, p.y + 6));
-
-  // light up reached seals
-  stopsY.forEach(s => s.el.classList.toggle('reached', p.y >= s.y - 14));
-}
-
-let scrollTick = false;
+let ticking = false, walkTimer;
+function update() { ticking = false; render(progress()); }
 window.addEventListener('scroll', () => {
-  if (scrollTick) return;
-  scrollTick = true;
-  requestAnimationFrame(() => { updateTraveler(); scrollTick = false; });
+  if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  svg.classList.add('is-walking');
+  clearTimeout(walkTimer);
+  walkTimer = setTimeout(() => svg.classList.remove('is-walking'), 220);
 }, { passive: true });
+window.addEventListener('resize', () => requestAnimationFrame(update));
+RM.addEventListener && RM.addEventListener('change', () => { root.classList.toggle('js-motion', !RM.matches); update(); });
 
-let resizeTimer;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(buildTrail, 150);
-});
-
-/* reveal-on-scroll */
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('reveal'); });
-}, { threshold: 0.15 });
-document.querySelectorAll('.step-text, .step-visual').forEach(el => revealObserver.observe(el));
-
-/* init */
+/* init: ?lang= wins, then the saved choice, then the browser language */
 (function init() {
-  const saved   = localStorage.getItem('mystigo-lang');
+  let saved = null;
+  try { saved = localStorage.getItem('mystigo-lang'); } catch (e) {}
+  const asked = new URLSearchParams(location.search).get('lang');
   const browser = (navigator.language || '').toLowerCase();
-  let detected  = 'en';
-
-  if (saved && T[saved])             detected = saved;
-  else if (browser.startsWith('fr')) detected = 'fr';
-  else if (browser.startsWith('pt')) detected = 'pt';
-  else if (browser.startsWith('zh')) detected = 'zh';
-
-  applyLang(detected);
+  let lang = 'en';
+  if (asked && T[asked])            lang = asked;
+  else if (saved && T[saved])       lang = saved;
+  else if (browser.startsWith('fr')) lang = 'fr';
+  else if (browser.startsWith('pt')) lang = 'pt';
+  else if (browser.startsWith('zh')) lang = 'zh';
+  applyLang(lang);
+  update();
 })();
-
-window.addEventListener('load', buildTrail);
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => requestAnimationFrame(buildTrail));
-}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
 </script>
 
 </body>

@@ -1,0 +1,50 @@
+/* Mystigo — legal and info pages (privacy, terms, credits, account deletion).
+   Same Parchemin tokens as the app and the home page: NightInk nav/footer,
+   Ink text on Parchment, Paper reading sheet, Inter for the text. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--parchment); }
+body {
+  font-family: var(--font-sans); color: var(--ink); background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 15% 8%, rgba(122, 86, 40, 0.10), transparent 70%),
+    radial-gradient(ellipse 55% 38% at 85% 80%, rgba(122, 86, 40, 0.09), transparent 70%);
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
+  min-height: var(--size-topbar); padding: 0 var(--space-6);
+  background: var(--night-ink); border-bottom: 3px double var(--rule-strong);
+}
+.nav-logo { font-family: var(--font-display); font-size: 26px; line-height: 30px; color: var(--paper); text-decoration: none; }
+.nav-logo span { color: var(--gold-light); }
+.nav-back { font: 700 13px/18px var(--font-sans); color: var(--parchment); text-decoration: none; padding: var(--space-3) 0; }
+.nav-back:hover { color: var(--paper); text-decoration: underline; }
+main {
+  flex: 1; width: calc(100% - 2 * var(--space-4)); max-width: 780px;
+  margin: var(--space-12) auto; padding: var(--space-8) clamp(var(--space-5), 5vw, var(--space-12));
+  background: var(--paper); border: var(--border-hairline) solid var(--rule-strong);
+  box-shadow: var(--shadow-frame); border-radius: 2px;
+}
+h1 { font-family: var(--font-display); font-size: 32px; line-height: 38px; font-weight: 400; color: var(--ink); margin-bottom: var(--space-2); }
+.updated { font-size: 13px; line-height: 18px; color: var(--ink-faint); margin-bottom: var(--space-8); padding-bottom: var(--space-4); border-bottom: var(--border-hairline) solid var(--rule); }
+h2 { font-family: var(--font-display); font-size: 21px; line-height: 26px; font-weight: 400; margin: var(--space-8) 0 var(--space-3); color: var(--bordeaux); }
+h3 { font-family: var(--font-sans); font-size: 15px; font-weight: 700; margin: var(--space-5) 0 var(--space-2); }
+p, li { font-size: 15px; color: var(--ink-soft); line-height: 1.7; margin-bottom: var(--space-3); }
+strong { color: var(--ink); }
+ul, ol { padding-left: 1.4rem; }
+a { color: var(--bordeaux); text-underline-offset: 2px; }
+a:focus-visible { outline: var(--border-focus) solid var(--focus); outline-offset: 2px; }
+code { font-size: 0.9em; background: var(--parchment-deep); padding: 1px 5px; border-radius: var(--radius-xs); color: var(--ink); }
+.card { background: var(--parchment); border: var(--border-hairline) solid var(--rule); border-radius: var(--radius-md); padding: var(--space-5) var(--space-6); margin: var(--space-4) 0; }
+footer { background: var(--night-ink); padding: var(--space-8) var(--space-6); text-align: center; border-top: 3px double var(--rule-strong); }
+.footer-logo { font-family: var(--font-display); font-size: 21px; color: var(--paper); margin-bottom: var(--space-3); }
+.footer-logo span { color: var(--gold-light); }
+.footer-links { font-size: 13px; margin-bottom: var(--space-3); color: var(--parchment-deep); }
+.footer-links a { color: var(--parchment); }
+.footer-copy { font-size: 12px; color: var(--rule); }
+@media (max-width: 600px) {
+  nav { padding: 0 var(--space-4); }
+  main { margin: var(--space-6) auto; padding: var(--space-6) var(--space-5); }
+  h1 { font-size: 26px; line-height: 30px; }
+}
