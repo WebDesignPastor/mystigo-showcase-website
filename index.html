@@ -98,24 +98,17 @@
 
     /* Store badges — NightInk plates, Google Play live, App Store coming */
     .stores { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-    .store-badge {
-      display: inline-flex; align-items: center; gap: var(--space-3);
-      min-height: 52px; padding: var(--space-2) var(--space-5) var(--space-2) var(--space-4);
-      background: var(--night-ink); color: var(--paper); text-decoration: none;
-      border-radius: var(--radius-sm); border: var(--border-hairline) solid var(--night-ink);
-      box-shadow: var(--shadow-raised);
-    }
-    .store-badge:hover { background: var(--ink); }
-    .store-badge svg { flex: none; }
-    .badge-label { display: flex; flex-direction: column; line-height: 1.15; }
-    .badge-sub { font: 400 11px/14px var(--font-sans); letter-spacing: 0.04em; color: var(--parchment); }
-    .badge-name { font: 700 17px/22px var(--font-sans); }
-    .store-badge.is-soon {
-      background: transparent; color: var(--ink-soft); border: var(--border-control) dashed var(--rule-strong);
-      box-shadow: none; cursor: default;
-    }
-    .store-badge.is-soon .badge-sub { color: var(--ink-faint); }
-    .store-badge.is-soon svg { fill: var(--ink-faint); }
+    /* Official store badges, used unaltered (Google Play and Apple artwork). Not-yet-available
+       stores show the Apple badge dimmed, non-clickable, with a "coming soon" caption. */
+    .official-badge { display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); text-decoration: none; }
+    .official-badge img { display: block; height: auto; max-width: 100%; }
+    .official-badge.is-soon img { opacity: 0.45; }
+    .soon-note { font: 400 12px/16px var(--font-sans); letter-spacing: 0.04em; color: var(--ink-faint); }
+    .inst-list { list-style: none; margin: var(--space-6) 0; padding: 0; display: grid; gap: var(--space-3); max-width: 640px; }
+    .inst-list li { position: relative; padding-left: var(--space-6); font: 400 16px/24px var(--font-sans); color: var(--ink); }
+    .inst-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--bordeaux); }
+    .inst-cta { font: 400 16px/24px var(--font-sans); color: var(--ink-soft); }
+    .inst-cta a { color: var(--bordeaux); font-weight: 700; }
 
     /* ════════════════════════════════════════════
        THE WALK — a sticky parchment map, stops scroll beside it
@@ -501,6 +494,7 @@
     <li><a href="#carnet"    data-i18n="nav.journal"></a></li>
     <li><a href="#community" data-i18n="nav.community"></a></li>
     <li><a href="#download"  data-i18n="nav.download"></a></li>
+    <li><a href="#institutions" data-i18n="nav.institutions"></a></li>
   </ul>
   <div class="lang-switcher" role="group" aria-label="Language">
     <button class="lang-btn active" data-lang="en" lang="en">EN</button>
@@ -677,14 +671,8 @@
         <h1 class="hero-title" id="hero-title" data-i18n-html="hero.title"></h1>
         <p class="lead" data-i18n="hero.sub"></p>
         <div class="stores">
-          <a href="https://play.google.com/store/apps/details?id=com.mystigo.app" class="store-badge" rel="noopener">
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.18 23.5C2.84 23.31 2.5 22.96 2.5 22.38V1.62C2.5 1.04 2.84 0.69 3.18 0.5L14.29 11.94L3.18 23.5Z" fill="#EA4335"/><path d="M18.37 15.8L14.29 11.94L18.37 8.08L21.5 9.9C22.38 10.42 22.38 11.46 21.5 11.98L18.37 15.8Z" fill="#FBBC04"/><path d="M3.18 23.5L14.29 11.94L18.37 15.8L5.5 23.23C4.71 23.66 3.77 23.84 3.18 23.5Z" fill="#34A853"/><path d="M3.18 0.5C3.77 0.16 4.71 0.34 5.5 0.77L18.37 8.08L14.29 11.94L3.18 0.5Z" fill="#4285F4"/></svg>
-            <span class="badge-label"><span class="badge-sub" data-i18n="store.play.sub"></span><span class="badge-name">Google Play</span></span>
-          </a>
-          <span class="store-badge is-soon" aria-disabled="true">
-            <svg width="20" height="22" viewBox="0 0 814 1000" fill="currentColor" aria-hidden="true"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105.4-57.4-155.9-127.3C34 353.5 6.4 262.7 6.4 175.7 6.4 79.8 43.8 37.6 98.5 37.6c49.7 0 82.1 33.4 139.7 33.4 55.8 0 92.7-33.4 143.8-33.4 52.3 0 90.7 32.9 131.3 91.9C537.3 164.5 578.7 194 620.1 194c49.7 0 87.1 30.6 91.8 34.3zm-37-235.3c-33.4 40.7-85 72.8-139.7 72.8-6.4 0-12.8-.6-19.2-1.3C566.3 108.9 610 60 644.8 26.2c-.6 38.2-28.8 79-45.4 79.4z"/></svg>
-            <span class="badge-label"><span class="badge-sub" data-i18n="store.apple.sub"></span><span class="badge-name">App Store</span></span>
-          </span>
+          <a href="https://play.google.com/store/apps/details?id=com.mystigo.app" class="official-badge" rel="noopener"><img data-google-badge src="assets/badges/google-en.png" width="146" height="56" alt="Get it on Google Play"></a>
+          <span class="official-badge is-soon" aria-disabled="true"><span class="soon-note" data-i18n="store.apple.sub"></span><img src="assets/badges/apple-badge.svg" width="119" height="40" alt="Download on the App Store"></span>
         </div>
         <p class="voice" data-i18n="hero.voice"></p>
         <a class="scroll-cue" href="#stop-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span data-i18n="hero.scroll"></span></a>
@@ -1091,15 +1079,9 @@
     <h2 id="dl-title" data-i18n="dl.title"></h2>
     <p class="lead" data-i18n="dl.body"></p>
     <div class="stores">
-      <a href="https://play.google.com/store/apps/details?id=com.mystigo.app" class="store-badge" rel="noopener">
-        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.18 23.5C2.84 23.31 2.5 22.96 2.5 22.38V1.62C2.5 1.04 2.84 0.69 3.18 0.5L14.29 11.94L3.18 23.5Z" fill="#EA4335"/><path d="M18.37 15.8L14.29 11.94L18.37 8.08L21.5 9.9C22.38 10.42 22.38 11.46 21.5 11.98L18.37 15.8Z" fill="#FBBC04"/><path d="M3.18 23.5L14.29 11.94L18.37 15.8L5.5 23.23C4.71 23.66 3.77 23.84 3.18 23.5Z" fill="#34A853"/><path d="M3.18 0.5C3.77 0.16 4.71 0.34 5.5 0.77L18.37 8.08L14.29 11.94L3.18 0.5Z" fill="#4285F4"/></svg>
-        <span class="badge-label"><span class="badge-sub" data-i18n="dl.play.sub"></span><span class="badge-name">Google Play</span></span>
-      </a>
-      <span class="store-badge is-soon" aria-disabled="true">
-        <svg width="20" height="22" viewBox="0 0 814 1000" fill="currentColor" aria-hidden="true"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105.4-57.4-155.9-127.3C34 353.5 6.4 262.7 6.4 175.7 6.4 79.8 43.8 37.6 98.5 37.6c49.7 0 82.1 33.4 139.7 33.4 55.8 0 92.7-33.4 143.8-33.4 52.3 0 90.7 32.9 131.3 91.9C537.3 164.5 578.7 194 620.1 194c49.7 0 87.1 30.6 91.8 34.3zm-37-235.3c-33.4 40.7-85 72.8-139.7 72.8-6.4 0-12.8-.6-19.2-1.3C566.3 108.9 610 60 644.8 26.2c-.6 38.2-28.8 79-45.4 79.4z"/></svg>
-        <span class="badge-label"><span class="badge-sub" data-i18n="dl.apple.sub"></span><span class="badge-name">App Store</span></span>
-      </span>
-    </div>
+      <a href="https://play.google.com/store/apps/details?id=com.mystigo.app" class="official-badge" rel="noopener"><img data-google-badge src="assets/badges/google-en.png" width="146" height="56" alt="Get it on Google Play"></a>
+          <span class="official-badge is-soon" aria-disabled="true"><span class="soon-note" data-i18n="store.apple.sub"></span><img src="assets/badges/apple-badge.svg" width="119" height="40" alt="Download on the App Store"></span>
+        </div>
     <div class="langs" aria-labelledby="langs-title">
       <span class="sr-only" id="langs-title" data-i18n="langs.title"></span>
       <span class="lang-item" lang="en"><span class="my-seal my-seal--bordeaux">EN</span>English</span>
@@ -1108,6 +1090,17 @@
       <span class="lang-item" lang="zh"><span class="my-seal my-seal--bordeaux">中</span>中文</span>
     </div>
     <p class="voice" style="margin-top:8px" data-i18n="langs.title"></p>
+  </section>
+  <section id="institutions" class="band" aria-labelledby="inst-title">
+    <div class="eyebrow-b" data-i18n="inst.kicker"></div>
+    <h2 id="inst-title" data-i18n="inst.title"></h2>
+    <p class="lead" data-i18n="inst.body"></p>
+    <ul class="inst-list">
+      <li data-i18n="inst.li1"></li>
+      <li data-i18n="inst.li2"></li>
+      <li data-i18n="inst.li3"></li>
+    </ul>
+    <p class="inst-cta"><span data-i18n="inst.cta"></span> <a href="mailto:contact@mystigo.world">contact@mystigo.world</a></p>
   </section>
 </main>
 
@@ -1224,6 +1217,14 @@ const T = {
     "dl.title": "The treasure? Your own city.",
     "dl.body": "Free on Android, coming soon to iOS. The game covers Brittany and Loire-Atlantique today; new regions will be added as they are surveyed.",
     "dl.play.sub": "Get it on", "dl.apple.sub": "Coming soon on",
+    "nav.institutions": "Councils",
+    "inst.kicker": "Councils and institutions",
+    "inst.title": "Be a referent for your town",
+    "inst.body": "Town halls, tourist offices and heritage associations: if you want to bring your town’s heritage to life with Mystigo, become a moderating referent. You are the direct contact for the places in your area.",
+    "inst.li1": "Approve the places and photos the community proposes for your town.",
+    "inst.li2": "Create itineraries, with dedicated access to the editor.",
+    "inst.li3": "Report errors and propose the places that are missing.",
+    "inst.cta": "Write to us at",
     "langs.title": "Play in English, French, Portuguese or Chinese.",
     "footer.delete": "Delete your account",
     'terr.kicker': 'The surveyor’s report',
@@ -1347,6 +1348,14 @@ const T = {
     "dl.title": "Le trésor ? Votre propre ville.",
     "dl.body": "Gratuit sur Android, bientôt sur iOS. Le jeu couvre aujourd'hui la Bretagne et la Loire-Atlantique ; de nouvelles régions s'ajouteront au fil des relevés.",
     "dl.play.sub": "Disponible sur", "dl.apple.sub": "Bientôt sur",
+    "nav.institutions": "Collectivités",
+    "inst.kicker": "Collectivités et institutions",
+    "inst.title": "Devenez référent de votre ville",
+    "inst.body": "Mairies, offices de tourisme, associations de sauvegarde du patrimoine : si vous voulez faire vivre le patrimoine de votre commune avec Mystigo, devenez référent modérateur. Vous êtes l’interlocuteur direct pour les lieux de votre territoire.",
+    "inst.li1": "Valider les lieux et les photos proposés par la communauté pour votre commune.",
+    "inst.li2": "Créer des itinéraires, avec un accès dédié à l’éditeur.",
+    "inst.li3": "Signaler les erreurs et proposer les lieux qui manquent.",
+    "inst.cta": "Écrivez-nous à",
     "langs.title": "Jouez en français, en anglais, en portugais ou en chinois.",
     "footer.delete": "Supprimer votre compte",
     'terr.kicker': 'Le relevé du cartographe',
@@ -1470,6 +1479,14 @@ const T = {
     "dl.title": "O tesouro? Sua própria cidade.",
     "dl.body": "Grátis no Android, em breve no iOS. Hoje o jogo cobre a Bretanha e o Loire-Atlantique; novas regiões serão adicionadas a cada levantamento.",
     "dl.play.sub": "Disponível no", "dl.apple.sub": "Em breve na",
+    "nav.institutions": "Municípios",
+    "inst.kicker": "Municípios e instituições",
+    "inst.title": "Seja referente da sua cidade",
+    "inst.body": "Prefeituras, agências de turismo e associações do patrimônio: se você quer dar vida ao patrimônio do seu município com a Mystigo, torne-se referente moderador. Você será o contato direto para os lugares do seu território.",
+    "inst.li1": "Validar os lugares e as fotos propostos pela comunidade para o seu município.",
+    "inst.li2": "Criar roteiros, com acesso dedicado ao editor.",
+    "inst.li3": "Reportar erros e propor os lugares que faltam.",
+    "inst.cta": "Escreva para",
     "langs.title": "Jogue em português, inglês, francês ou chinês.",
     "footer.delete": "Excluir sua conta",
     'terr.kicker': 'O relatório do cartógrafo',
@@ -1593,6 +1610,14 @@ const T = {
     "dl.title": "宝藏？就是你的城市。",
     "dl.body": "Android 版免费，iOS 版即将推出。目前游戏覆盖布列塔尼与卢瓦尔-大西洋省；新的地区将随勘测陆续加入。",
     "dl.play.sub": "立即获取", "dl.apple.sub": "即将登陆",
+    "nav.institutions": "市政机构",
+    "inst.kicker": "市政与机构",
+    "inst.title": "成为您所在城市的推荐人",
+    "inst.body": "市政厅、旅游办公室和遗产保护协会：如果您希望借助 Mystigo 让本地遗产焕发生机，欢迎成为审核推荐人。您将成为所辖区域内各处地点的直接联系人。",
+    "inst.li1": "审核社区为您所在城市提交的地点和照片。",
+    "inst.li2": "创建行程路线，并获得专属编辑器权限。",
+    "inst.li3": "报告错误，并推荐缺失的地点。",
+    "inst.cta": "请写信至",
     "langs.title": "支持中文、英语、法语和葡萄牙语。",
     "footer.delete": "删除账户",
     'terr.kicker': '制图师的勘测记录',
@@ -1660,6 +1685,11 @@ function applyLang(code) {
   const numFmt = new Intl.NumberFormat(NUM_LOCALE[code] || 'en-US');
   document.querySelectorAll('[data-num]').forEach(el => {
     el.textContent = numFmt.format(Number(el.dataset.num)).replace(/\u202f/g, '\u00a0');
+  });
+  // Official Google Play badge artwork in the site's language (Apple's badge is English only).
+  const GOOGLE_BADGE = { en: 'en', fr: 'fr', pt: 'pt', zh: 'zh' };
+  document.querySelectorAll('img[data-google-badge]').forEach(img => {
+    img.src = 'assets/badges/google-' + (GOOGLE_BADGE[code] || 'en') + '.png';
   });
   document.querySelectorAll('.lang-btn').forEach(btn => {
     const on = btn.dataset.lang === code;
