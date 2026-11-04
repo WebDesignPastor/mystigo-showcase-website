@@ -499,8 +499,6 @@
   <div class="lang-switcher" role="group" aria-label="Language">
     <button class="lang-btn active" data-lang="en" lang="en">EN</button>
     <button class="lang-btn"        data-lang="fr" lang="fr">FR</button>
-    <button class="lang-btn"        data-lang="pt" lang="pt">PT</button>
-    <button class="lang-btn"        data-lang="zh" lang="zh" aria-label="中文">中</button>
   </div>
 </nav>
 
@@ -1086,8 +1084,6 @@
       <span class="sr-only" id="langs-title" data-i18n="langs.title"></span>
       <span class="lang-item" lang="en"><span class="my-seal my-seal--bordeaux">EN</span>English</span>
       <span class="lang-item" lang="fr"><span class="my-seal my-seal--bordeaux">FR</span>Français</span>
-      <span class="lang-item" lang="pt"><span class="my-seal my-seal--bordeaux">PT</span>Português</span>
-      <span class="lang-item" lang="zh"><span class="my-seal my-seal--bordeaux">中</span>中文</span>
     </div>
     <p class="voice" style="margin-top:8px" data-i18n="langs.title"></p>
   </section>
@@ -1225,7 +1221,7 @@ const T = {
     "inst.li2": "Create itineraries, with dedicated access to the editor.",
     "inst.li3": "Report errors and propose the places that are missing.",
     "inst.cta": "Write to us at",
-    "langs.title": "Play in English, French, Portuguese or Chinese.",
+    "langs.title": "Play in English or French.",
     "footer.delete": "Delete your account",
     'terr.kicker': 'The surveyor’s report',
     'terr.title':  'The lands already charted',
@@ -1356,7 +1352,7 @@ const T = {
     "inst.li2": "Créer des itinéraires, avec un accès dédié à l’éditeur.",
     "inst.li3": "Signaler les erreurs et proposer les lieux qui manquent.",
     "inst.cta": "Écrivez-nous à",
-    "langs.title": "Jouez en français, en anglais, en portugais ou en chinois.",
+    "langs.title": "Jouez en français ou en anglais.",
     "footer.delete": "Supprimer votre compte",
     'terr.kicker': 'Le relevé du cartographe',
     'terr.title':  'Les terres déjà cartographiées',
@@ -1387,267 +1383,6 @@ const T = {
     'footer.copy':    '© 2026 Mystigo. Tous droits réservés.',
   },
 
-  pt: {
-    "nav.discover": "Descoberta", "nav.lands": "As Terras", "nav.journal": "Caderno", "nav.community": "Comunidade", "nav.download": "Baixar",
-
-    "map.alt": "Mapa desenhado à mão de uma cidade: um explorador segue um caminho até uma zona de busca onde se esconde uma capela.",
-    "map.sea": "O mar", "map.zone": "Um lugar se esconde aqui…", "map.sheet": "Folha I", "map.town": "Sua cidade",
-    "hud.warmth": "Proximidade", "hud.detect": "Detecção em andamento", "hud.warmer": "Você está chegando perto…", "hud.close": "Muito perto",
-    "hud.found": "Encontrado · Capela de Notre-Dame", "hud.valid": "Lugar validado · +40 pts",
-
-    "hero.kicker": "Uma caça ao patrimônio em tamanho real",
-    "hero.title": "Sua cidade é um<br><span class='accent'>mapa do tesouro</span>",
-    "hero.sub": "O Mystigo esconde mais de 13.000 lugares de patrimônio da Bretanha e do Loire-Atlantique sob zonas de busca. Caminhe, chegue perto, encontre-os: a cada descoberta, uma página de história se abre no seu caderno.",
-    "hero.voice": "A névoa cobre o mapa. Cabe a você dissipá-la.",
-    "hero.scroll": "Siga o explorador",
-    "store.play.sub": "Disponível no", "store.apple.sub": "Em breve na",
-
-    "s1.kicker": "Etapa I · A zona",
-    "s1.title": "Uma zona aparece no mapa",
-    "s1.body": "Em volta de cada lugar de patrimônio real, o mapa traça uma zona de busca de cerca de 125 m. O lugar se esconde nela, nunca no centro. Inicie uma detecção e saia a pé.",
-    "s1.card.eyebrow": "Detecção",
-    "s1.card.title": "Iniciar uma detecção",
-    "s1.card.body": "Você escolhe quando ela começa e quando termina. Funciona com a tela desligada, e nada é rastreado fora da sessão.",
-    "s1.card.later": "Mais tarde", "s1.card.start": "Começar",
-
-    "s2.kicker": "Etapa II · Esquentando",
-    "s2.title": "Você está chegando perto…",
-    "s2.body": "Entre na zona e um anel se aperta à sua volta conforme o lugar se aproxima: “Você está chegando perto…”, depois “Muito perto”. Fique alguns minutos na zona e uma pista é liberada.",
-    "s2.clue.eyebrow": "Pista liberada",
-    "s2.clue": "“Uma cruz de granito vigia o cruzamento.”",
-    "s2.others": "Já encontrado no local por outros 12 jogadores",
-
-    "s3.kicker": "Etapa III · Encontrado",
-    "s3.title": "Encontrado. A névoa se dissipa.",
-    "s3.body": "A 50 m do lugar, a zona se desfaz e o lugar se revela. Uma página do seu caderno se abre: o nome, a época, a história.",
-    "find.eyebrow": "DESCOBERTA",
-    "find.name": "Capela de Notre-Dame",
-    "find.voice": "A névoa se dissipa sobre um lugar do século XV.",
-    "find.history": "Uma pequena capela de granito à beira de um antigo caminho, com campanário de empena, portal em arco ogival e um calvário no cruzamento vizinho. Erguida no fim da Idade Média por uma paróquia rural, desde então vela pelos que passam.",
-    "find.period": "Século XV", "find.type": "Edifício religioso", "find.saved": "Adicionada ao caderno",
-    "find.note": "Página de exemplo. Cada lugar tem descrição e época, vindas de bases públicas de patrimônio, e muitas vezes uma foto de arquivo.",
-
-    "s4.kicker": "Etapa IV · No local",
-    "s4.title": "Valide no local",
-    "s4.body": "A 30 m, a pergunta é liberada, e só no local. Responda para validar o lugar e ganhar pontos; cada resposta errada reduz a recompensa.",
-    "q.onsite": "No local · 30 m",
-    "q.q": "O que vigia o cruzamento em frente à capela?",
-    "q.a1": "Uma fonte", "q.a2": "Uma cruz de granito", "q.a3": "Um menir",
-    "q.reward": "+40 pts", "q.penalty": "Um erro reduz a recompensa",
-
-    "terr.lead": "O patrimônio real já está no mapa: monumentos tombados, capelas, solares, megálitos, trazidos de bases públicas, descritos, fotografados e acompanhados de uma pergunta a responder no local. A Bretanha e o Loire-Atlantique estão levantados de ponta a ponta; os discos marcam onde o terreno é mais denso.",
-
-    "j.kicker": "O Caderno",
-    "j.title": "O que você encontra, você guarda",
-    "j.lead": "O Caderno é a memória das suas explorações: seus números, sua patente, seus lugares, suas cidades, suas coleções e suas insígnias.",
-    "j.ranks": "Sua patente sobe com seus pontos: do Bronze à Platina, cada patente tem seu selo.",
-    "ph.journal": "Caderno", "ph.rank": "Patente", "ph.rank.name": "Explorador de prata", "ph.rank.next": "1.240 pts · faltam 760 para o ouro",
-    "ph.st.finds": "Descobertas", "ph.st.valid": "Lugares validados", "ph.st.towns": "Cidades", "ph.st.pts": "Pontos",
-    "ph.coll": "Sua coleção",
-    "ph.finds.sub": "Última: Capela de Notre-Dame", "ph.towns.sub": "Vannes explorada em 38%", "ph.timeline.sub": "Idade Média · 5 descobertas",
-    "ph.coll.sub": "Megálitos · 18/29", "ph.badges.sub": "3 conquistadas · 14 a descobrir",
-    "ph.nav.explore": "Explorar", "ph.nav.community": "Comunidade",
-    "rank.b.initial": "B", "rank.s.initial": "P", "rank.g.initial": "O", "rank.p.initial": "Pl",
-    "tier1.name": "Bronze", "tier1.pts": "Patente inicial", "tier2.name": "Prata", "tier2.pts": "500+ pontos",
-    "tier3.name": "Ouro", "tier3.pts": "2.000+ pontos", "tier4.name": "Platina", "tier4.pts": "10.000+ pontos",
-    "t.finds": "Minhas descobertas", "t.finds.d": "Cada lugar encontrado, com sua página e o dia da descoberta.",
-    "t.towns": "Minhas cidades", "t.towns.d": "Seu progresso cidade por cidade: quantos dos lugares dela você já encontrou.", "t.towns.pct": "38%",
-    "t.timeline": "Linha do tempo", "t.timeline.d": "Suas descobertas organizadas por período histórico, da Pré-História aos dias de hoje.",
-    "t.saved": "Lugares salvos", "t.saved.d": "Guarde os lugares que você quer procurar mais tarde.",
-    "t.coll": "Coleções", "t.coll.d": "Séries por tipo de patrimônio (megálitos, capelas, solares…), com um bônus quando a série está completa.",
-    "t.badges": "Insígnias", "t.badges17": "17 insígnias", "t.badges.d": "Dezessete insígnias para conquistar ao longo das suas explorações.",
-    "t.trips": "Meus passeios", "t.trips.d": "O histórico das suas saídas, uma a uma.",
-    "t.rhythm": "Seu ritmo", "t.rhythm.d": "Suas descobertas, mês a mês.", "t.rhythm.from": "mai.", "t.rhythm.to": "out.",
-
-    "c.kicker": "A Comunidade",
-    "c.title": "Um mapa que completamos juntos",
-    "c.lead": "Compare-se com outros exploradores e ajude a completar o mapa: cada contribuição é revisada antes de ser publicada.",
-    "c.lb": "Rankings", "c.lb.d": "Da semana, da temporada e de todos os tempos. E, se você quiser, rankings locais do seu departamento e da sua cidade.",
-    "c.add": "Propor um lugar que falta", "c.add.d": "Falta um lugar de patrimônio no mapa? Proponha-o.", "c.moderated": "Revisado pela moderação",
-    "c.photo": "Enviar suas fotos", "c.photo.d": "Proponha suas próprias fotos de um lugar. Depois de aprovadas, são publicadas sob licença livre.",
-    "c.report": "Relatar um erro", "c.report.d": "Uma data errada, um lugar fora de posição? Relate pela página do lugar.",
-    "c.trails": "Roteiros da comunidade", "c.trails.d": "Os roteiros escritos pelos jogadores vão se reunir aqui.",
-    "soon": "Em breve", "soon.prep": "Em preparação",
-    "ph.lb.week": "Semana", "ph.lb.season": "Temporada", "ph.lb.all": "Sempre", "ph.lb.world": "Todos",
-    "ph.lb.l1": "Vannes · 61 lugares", "ph.lb.l2": "Rennes · 52 lugares", "ph.lb.l3": "Brest · 40 lugares", "ph.lb.l4": "Vannes · 12 lugares", "ph.lb.you": "Você",
-    "ph.prop.eyebrow": "PROPOR UM LUGAR", "ph.prop.body": "Falta um lugar perto de você? Envie para a moderação.",
-
-    "tr.title": "Em breve: roteiros de enigmas escritos pela comunidade",
-    "tr.body": "Ligue vários lugares em um roteiro e escreva seus enigmas, com um assistente de escrita para ajudar. Esta parte ainda está em preparação; a descoberta de lugares já pode ser jogada hoje.",
-
-    "dl.kicker": "O X marca o tesouro",
-    "dl.title": "O tesouro? Sua própria cidade.",
-    "dl.body": "Grátis no Android, em breve no iOS. Hoje o jogo cobre a Bretanha e o Loire-Atlantique; novas regiões serão adicionadas a cada levantamento.",
-    "dl.play.sub": "Disponível no", "dl.apple.sub": "Em breve na",
-    "nav.institutions": "Municípios",
-    "inst.kicker": "Municípios e instituições",
-    "inst.title": "Seja referente da sua cidade",
-    "inst.body": "Prefeituras, agências de turismo e associações do patrimônio: se você quer dar vida ao patrimônio do seu município com a Mystigo, torne-se referente moderador. Você será o contato direto para os lugares do seu território.",
-    "inst.li1": "Validar os lugares e as fotos propostos pela comunidade para o seu município.",
-    "inst.li2": "Criar roteiros, com acesso dedicado ao editor.",
-    "inst.li3": "Reportar erros e propor os lugares que faltam.",
-    "inst.cta": "Escreva para",
-    "langs.title": "Jogue em português, inglês, francês ou chinês.",
-    "footer.delete": "Excluir sua conta",
-    'terr.kicker': 'O relatório do cartógrafo',
-    'terr.title':  'As terras já cartografadas',
-    'terr.map.alt':      'Mapa da Bretanha e do Loire-Atlantique: todo o território está levantado, com onze áreas mais densas marcadas.',
-    'terr.leg.open':     'Área densa, aberta para jogar',
-    'terr.leg.land':     'Território levantado',
-    'terr.leg.scale':    'O disco cresce com o número de locais jogáveis',
-    'terr.svg.playable': ' jogáveis',
-    'terr.inset.cap':    'fora da Bretanha',
-    'terr.st.poi':       'locais de patrimônio',
-    'terr.st.play':      'jogáveis agora',
-    'terr.st.quiz':      'enigmas gerados',
-    'terr.st.photo':     'com foto de arquivo',
-    'terr.st.zones':     'áreas densas',
-    'terr.st.communes':  'municípios cobertos',
-    'terr.th.zone':      'Área',
-    'terr.th.poi':       'Locais levantados',
-    'terr.th.play':      'Jogáveis',
-    'terr.th.trail':     'Roteiros guiados',
-    'terr.tr.prep':      '17 em preparação',
-    'terr.tr.tuto':      '1 tutorial',
-    'terr.tr.rest':      'Resto do território levantado',
-    'terr.tr.total':     'Total',
-    'terr.note':         'Levantamento de 12 de outubro de 2026, medido no banco em produção. Fontes: Monumentos Históricos (base Mérimée / POP, Ministério da Cultura da França), GLAD (Região da Bretanha), Wikidata e Wikipédia, OpenStreetMap. Os cinco departamentos da Bretanha e do Loire-Atlantique estão cobertos; novas regiões entram a cada campanha.',
-    'footer.terms':   'Termos & Serviços',
-    'footer.privacy': 'Política de Privacidade',
-    'footer.credits': 'Fontes e créditos',
-    'footer.copy':    '© 2026 Mystigo. Todos os direitos reservados.',
-  },
-
-  zh: {
-    "nav.discover": "探索", "nav.lands": "已开放区域", "nav.journal": "手记", "nav.community": "社区", "nav.download": "下载",
-
-    "map.alt": "手绘城镇地图：一位探险者沿小路走向藏着一座小教堂的搜索区域。",
-    "map.sea": "大海", "map.zone": "这里藏着一处地点……", "map.sheet": "第一页", "map.town": "你的城市",
-    "hud.warmth": "接近度", "hud.detect": "探测进行中", "hud.warmer": "你正在靠近……", "hud.close": "就在附近",
-    "hud.found": "已找到 · 圣母小教堂", "hud.valid": "地点已验证 · +40 分",
-
-    "hero.kicker": "一场真实世界的文化遗产寻宝",
-    "hero.title": "你的城市就是一张<br><span class='accent'>藏宝图</span>",
-    "hero.sub": "Mystigo 把布列塔尼与卢瓦尔-大西洋省的 13,000 多处文化遗产藏在搜索区域之下。走过去、靠近、找到它们：每一次发现，都会在你的手记里翻开一页历史。",
-    "hero.voice": "迷雾笼罩着地图，等你去揭开。",
-    "hero.scroll": "跟随探险者",
-    "store.play.sub": "立即获取", "store.apple.sub": "即将登陆",
-
-    "s1.kicker": "第一站 · 区域",
-    "s1.title": "地图上出现一片区域",
-    "s1.body": "在每一处真实的文化遗产周围，地图都会画出一片约 125 米的搜索区域。地点就藏在其中，但从不在正中央。开启探测，步行出发吧。",
-    "s1.card.eyebrow": "探测",
-    "s1.card.title": "开启探测",
-    "s1.card.body": "何时开始、何时结束，由你决定。熄屏也能运行，会话之外不会追踪任何信息。",
-    "s1.card.later": "稍后", "s1.card.start": "开始",
-
-    "s2.kicker": "第二站 · 越来越近",
-    "s2.title": "你正在靠近……",
-    "s2.body": "走进区域后，随着地点越来越近，你周围的圆环会逐渐收紧：先是「你正在靠近……」，然后是「就在附近」。在区域里停留几分钟，就会解锁一条线索。",
-    "s2.clue.eyebrow": "线索已解锁",
-    "s2.clue": "「一座花岗岩十字架守望着路口。」",
-    "s2.others": "已有 12 位玩家在现场找到",
-
-    "s3.kicker": "第三站 · 找到了",
-    "s3.title": "找到了，迷雾散去。",
-    "s3.body": "距离地点 50 米时，区域消散，地点显现。你的手记翻开新的一页：它的名字、年代与历史。",
-    "find.eyebrow": "新发现",
-    "find.name": "圣母小教堂",
-    "find.voice": "迷雾散去，一处 15 世纪的地点显露出来。",
-    "find.history": "一座位于古道旁的花岗岩小教堂，有山墙式钟楼、尖拱门，邻近的路口还立着一座十字架碑。它由一个乡村教区在中世纪末建成，自那以后一直守望着过往行人。",
-    "find.period": "15 世纪", "find.type": "宗教建筑", "find.saved": "已加入手记",
-    "find.note": "示例页面。每个地点都附有来自公共文化遗产数据库的介绍与年代，往往还有一张档案照片。",
-
-    "s4.kicker": "第四站 · 现场",
-    "s4.title": "在现场验证",
-    "s4.body": "距离 30 米时，问题才会解锁，而且只能在现场作答。答对即可验证地点并获得积分；每答错一次，奖励就会减少。",
-    "q.onsite": "现场 · 30 米",
-    "q.q": "小教堂前的路口由什么守望着？",
-    "q.a1": "一口泉井", "q.a2": "一座花岗岩十字架", "q.a3": "一块立石",
-    "q.reward": "+40 分", "q.penalty": "答错会减少奖励",
-
-    "terr.lead": "真实的文化遗产早已在地图上——历史保护建筑、教堂、庄园、巨石遗迹——从公共数据库导入，配上介绍与照片，并附有需要在现场回答的问题。布列塔尼与卢瓦尔-大西洋省已全境勘测完毕，圆点标示的是最密集的地方。",
-
-    "j.kicker": "手记",
-    "j.title": "你找到的，都归你珍藏",
-    "j.lead": "手记记录你的每一次探索：你的数据、段位、地点、市镇、收藏与徽章。",
-    "j.ranks": "段位随积分提升：从青铜到铂金，每个段位都有自己的印章。",
-    "ph.journal": "手记", "ph.rank": "段位", "ph.rank.name": "白银探险家", "ph.rank.next": "1,240 分 · 距黄金还差 760 分",
-    "ph.st.finds": "发现", "ph.st.valid": "已验证地点", "ph.st.towns": "市镇", "ph.st.pts": "积分",
-    "ph.coll": "你的收藏",
-    "ph.finds.sub": "最新：圣母小教堂", "ph.towns.sub": "瓦讷已探索 38%", "ph.timeline.sub": "中世纪 · 5 处发现",
-    "ph.coll.sub": "巨石遗迹 · 18/29", "ph.badges.sub": "已获得 3 枚 · 还有 14 枚",
-    "ph.nav.explore": "探索", "ph.nav.community": "社区",
-    "rank.b.initial": "铜", "rank.s.initial": "银", "rank.g.initial": "金", "rank.p.initial": "铂",
-    "tier1.name": "青铜", "tier1.pts": "起始段位", "tier2.name": "白银", "tier2.pts": "500+ 积分",
-    "tier3.name": "黄金", "tier3.pts": "2,000+ 积分", "tier4.name": "铂金", "tier4.pts": "10,000+ 积分",
-    "t.finds": "我的发现", "t.finds.d": "你找到的每一处地点，连同它的介绍页和发现日期。",
-    "t.towns": "我的市镇", "t.towns.d": "逐个市镇查看进度：你已找到其中多少处地点。", "t.towns.pct": "38%",
-    "t.timeline": "时间轴", "t.timeline.d": "按历史时期排列你的发现，从史前一直到当代。",
-    "t.saved": "收藏的地点", "t.saved.d": "把想以后再去寻找的地点先存起来。",
-    "t.coll": "收藏系列", "t.coll.d": "按文化遗产类型划分的系列（巨石、教堂、庄园……），集齐一个系列可获得额外奖励。",
-    "t.badges": "徽章", "t.badges17": "17 枚徽章", "t.badges.d": "随着探索的积累，共有十七枚徽章等你解锁。",
-    "t.trips": "我的行程", "t.trips.d": "逐次记录你的每一次出行。",
-    "t.rhythm": "你的节奏", "t.rhythm.d": "按月统计你的发现。", "t.rhythm.from": "5月", "t.rhythm.to": "10月",
-
-    "c.kicker": "社区",
-    "c.title": "一张我们共同完善的地图",
-    "c.lead": "与其他探险者一较高下，并一起完善地图：每一份贡献都会在发布前经过审核。",
-    "c.lb": "排行榜", "c.lb.d": "本周、本赛季与历史总榜。你还可以选择加入所在省份与市镇的本地排行榜。",
-    "c.add": "提议缺失的地点", "c.add.d": "地图上少了一处文化遗产？提议添加吧。", "c.moderated": "由管理员审核",
-    "c.photo": "分享你的照片", "c.photo.d": "为某个地点提交你自己拍摄的照片。审核通过后，将以开放许可发布。",
-    "c.report": "报告错误", "c.report.d": "年代写错了，或位置标偏了？在地点页面上报告即可。",
-    "c.trails": "社区路线", "c.trails.d": "玩家编写的路线将汇集于此。",
-    "soon": "即将推出", "soon.prep": "筹备中",
-    "ph.lb.week": "本周", "ph.lb.season": "本赛季", "ph.lb.all": "总榜", "ph.lb.world": "全部",
-    "ph.lb.l1": "瓦讷 · 61 处", "ph.lb.l2": "雷恩 · 52 处", "ph.lb.l3": "布雷斯特 · 40 处", "ph.lb.l4": "瓦讷 · 12 处", "ph.lb.you": "你",
-    "ph.prop.eyebrow": "提议地点", "ph.prop.body": "附近少了一处地点？提交给管理员吧。",
-
-    "tr.title": "即将推出：由社区编写的谜题路线",
-    "tr.body": "把多个地点串成一条路线并为它编写谜题，还有写作助手从旁协助。这一部分仍在筹备中；而发现地点，今天就能玩。",
-
-    "dl.kicker": "X 标记着宝藏",
-    "dl.title": "宝藏？就是你的城市。",
-    "dl.body": "Android 版免费，iOS 版即将推出。目前游戏覆盖布列塔尼与卢瓦尔-大西洋省；新的地区将随勘测陆续加入。",
-    "dl.play.sub": "立即获取", "dl.apple.sub": "即将登陆",
-    "nav.institutions": "市政机构",
-    "inst.kicker": "市政与机构",
-    "inst.title": "成为您所在城市的推荐人",
-    "inst.body": "市政厅、旅游办公室和遗产保护协会：如果您希望借助 Mystigo 让本地遗产焕发生机，欢迎成为审核推荐人。您将成为所辖区域内各处地点的直接联系人。",
-    "inst.li1": "审核社区为您所在城市提交的地点和照片。",
-    "inst.li2": "创建行程路线，并获得专属编辑器权限。",
-    "inst.li3": "报告错误，并推荐缺失的地点。",
-    "inst.cta": "请写信至",
-    "langs.title": "支持中文、英语、法语和葡萄牙语。",
-    "footer.delete": "删除账户",
-    'terr.kicker': '制图师的勘测记录',
-    'terr.title':  '已经绘入地图的土地',
-    'terr.map.alt':      '布列塔尼与卢瓦尔-大西洋省地图：全境已勘测，并标出十一处更为密集的区域。',
-    'terr.leg.open':     '密集区域，已开放游玩',
-    'terr.leg.land':     '已勘测区域',
-    'terr.leg.scale':    '圆面越大，可玩地点越多',
-    'terr.svg.playable': ' 处可玩',
-    'terr.inset.cap':    '布列塔尼以外',
-    'terr.st.poi':       '文化遗产地点',
-    'terr.st.play':      '当前可玩',
-    'terr.st.quiz':      '已生成谜题',
-    'terr.st.photo':     '配有档案照片',
-    'terr.st.zones':     '密集区域',
-    'terr.st.communes':  '已覆盖市镇',
-    'terr.th.zone':      '区域',
-    'terr.th.poi':       '已收录地点',
-    'terr.th.play':      '可玩',
-    'terr.th.trail':     '导览路线',
-    'terr.tr.prep':      '17 条筹备中',
-    'terr.tr.tuto':      '1 条新手教程',
-    'terr.tr.rest':      '其余已勘测区域',
-    'terr.tr.total':     '合计',
-    'terr.note':         '数据于 2026 年 10 月 12 日取自生产数据库。来源：法国历史建筑名录（Mérimée / POP，法国文化部）、GLAD（布列塔尼大区）、Wikidata 与维基百科、OpenStreetMap。布列塔尼与卢瓦尔-大西洋省的五个省已全部覆盖；新的地区将随每一次勘测逐步加入。',
-    'footer.terms':   '服务条款',
-    'footer.privacy': '隐私政策',
-    'footer.credits': '来源与致谢',
-    'footer.copy':    '© 2026 Mystigo. 保留所有权利。',
-  },
 };
 
 // French typography: non-breaking space before ? ! : ; % » and after «.
@@ -1656,14 +1391,12 @@ function frTypo(s) {
 }
 Object.keys(T.fr).forEach(k => { T.fr[k] = frTypo(T.fr[k]); });
 
-const HTML_LANG = { en: 'en', fr: 'fr', pt: 'pt-BR', zh: 'zh-CN' };
+const HTML_LANG = { en: 'en', fr: 'fr' };
 const PAGE_TITLE = {
   en: 'Mystigo — Your City Is a Treasure Map',
   fr: 'Mystigo — Votre ville est une carte au trésor',
-  pt: 'Mystigo — Sua cidade é um mapa do tesouro',
-  zh: 'Mystigo — 你的城市就是一张藏宝图',
 };
-const NUM_LOCALE = { en: 'en-US', fr: 'fr-FR', pt: 'pt-BR', zh: 'zh-CN' };
+const NUM_LOCALE = { en: 'en-US', fr: 'fr-FR' };
 let LANG = 'en';
 
 function applyLang(code) {
@@ -1687,7 +1420,7 @@ function applyLang(code) {
     el.textContent = numFmt.format(Number(el.dataset.num)).replace(/\u202f/g, '\u00a0');
   });
   // Official Google Play badge artwork in the site's language (Apple's badge is English only).
-  const GOOGLE_BADGE = { en: 'en', fr: 'fr', pt: 'pt', zh: 'zh' };
+  const GOOGLE_BADGE = { en: 'en', fr: 'fr' };
   document.querySelectorAll('img[data-google-badge]').forEach(img => {
     img.src = 'assets/badges/google-' + (GOOGLE_BADGE[code] || 'en') + '.png';
   });
@@ -1860,8 +1593,6 @@ RM.addEventListener && RM.addEventListener('change', () => { root.classList.togg
   if (asked && T[asked])            lang = asked;
   else if (saved && T[saved])       lang = saved;
   else if (browser.startsWith('fr')) lang = 'fr';
-  else if (browser.startsWith('pt')) lang = 'pt';
-  else if (browser.startsWith('zh')) lang = 'zh';
   applyLang(lang);
   update();
 })();
