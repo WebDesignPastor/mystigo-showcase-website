@@ -1,6 +1,19 @@
 [build]
   publish = "."
 
+# Old domain: keep the path (/privacy, /terms, /account-deletion are linked from the stores and old installs).
+[[redirects]]
+  from = "https://mystigo.world/*"
+  to = "https://mystelion.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.mystigo.world/*"
+  to = "https://mystelion.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
