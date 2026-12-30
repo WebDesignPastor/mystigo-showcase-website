@@ -4,10 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mystelion — Your City Is a Treasure Map</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/logo/favicon-64.png" />
+  <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png" />
   <meta name="description" content="Mystelion hides real heritage places under search zones on the map. Walk in, get warmer, find the place and its story opens in your Journal. Over 13,000 places to discover in historic Brittany, and the first ones in Brazil. Free on Android." />
   <meta property="og:title" content="Mystelion — Your City Is a Treasure Map" />
   <meta property="og:description" content="Real heritage places hidden under search zones. Walk in, get warmer, find them, answer on site and keep every find in your Journal. Historic Brittany and now Brazil, free on Android." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://mystelion.com/assets/logo/og-mystelion.jpg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="500" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:url" content="https://mystelion.com" />
   <meta name="theme-color" content="#3B2A1A" />
 
@@ -61,8 +67,9 @@
       background: var(--night-ink);
       border-bottom: 3px double var(--rule-strong);
     }
-    .nav-logo { font-family: var(--font-display); font-size: 26px; line-height: 30px; color: var(--paper); text-decoration: none; }
+    .nav-logo { display: inline-flex; align-items: center; font-family: var(--font-display); font-size: 26px; line-height: 30px; color: var(--paper); text-decoration: none; }
     .nav-logo span { color: var(--gold-light); }
+    .nav-logo img { width: auto; height: 40px; margin-right: 10px; }
     .nav-links { display: flex; gap: var(--space-6); list-style: none; }
     .nav-links a {
       font: 700 12px/16px var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase;
@@ -221,6 +228,9 @@
     .stop p.lead + * { margin-top: var(--space-5); }
 
     /* hero (stop 0) */
+    .hero-brand { display: flex; align-items: center; gap: var(--space-5); margin-bottom: var(--space-6); }
+    .hero-brand img { width: auto; height: clamp(104px, 11vw, 148px); }
+    .hero-brand span { font-family: var(--font-display); font-size: clamp(44px, 5vw, 68px); line-height: 1; color: var(--bordeaux); }
     .hero-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.05; margin: var(--space-3) 0 var(--space-5); }
     .hero .lead { margin-bottom: var(--space-6); }
     .hero .voice { font-size: 19px; margin-top: var(--space-6); }
@@ -424,6 +434,7 @@
     footer.site-foot { background: var(--night-ink); color: var(--parchment); text-align: center; padding: var(--space-12) var(--gutter); border-top: 3px double var(--rule-strong); position: relative; z-index: 61; }
     .footer-logo { font-family: var(--font-display); font-size: 26px; color: var(--paper); margin-bottom: var(--space-4); }
     .footer-logo span { color: var(--gold-light); }
+    .footer-logo img { display: block; margin: 0 auto 10px; width: auto; height: 72px; }
     .footer-links { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); justify-content: center; margin-bottom: var(--space-4); }
     .footer-links a { color: var(--parchment); font-size: 13px; text-decoration: none; }
     .footer-links a:hover { text-decoration: underline; color: var(--paper); }
@@ -443,6 +454,7 @@
     @media (max-width: 760px) {
       :root { --nav-h: 56px; --gutter: var(--space-4); }
       .nav-logo { font-size: 23px; }
+      .nav-logo img { height: 34px; }
       .lang-btn { min-width: 36px; padding: 0 6px; }
       #walk { grid-template-columns: minmax(0, 1fr); padding: 0; }
       .walk-map {
@@ -456,7 +468,10 @@
       .stop, .stop + .stop { min-height: 0; padding: var(--space-8) 0 var(--space-12); max-width: none; }
       .stop + .stop { min-height: 52vh; min-height: 52svh; }
       .stop.hero { padding-top: var(--space-6); }
-      .hero-title { font-size: 38px; }
+      .hero-title { font-size: 34px; }
+      .hero-brand { gap: var(--space-4); margin-bottom: var(--space-5); }
+      .hero-brand img { height: 84px; }
+      .hero-brand span { font-size: 40px; }
       .lead { font-size: 16px; }
       .map-title { top: var(--space-2); left: var(--space-2); padding: 4px var(--space-3); }
       .map-title-name { font-size: 16px; line-height: 20px; }
@@ -487,7 +502,7 @@
 <div class="vignette" aria-hidden="true"></div>
 
 <nav class="site-nav" aria-label="Mystelion">
-  <a href="/" class="nav-logo">Mystel<span>i</span>on</a>
+  <a href="/" class="nav-logo"><img src="/assets/logo/mystelion-mark-light.png" width="33" height="40" alt="">Mystel<span>i</span>on</a>
   <ul class="nav-links">
     <li><a href="#walk"      data-i18n="nav.discover"></a></li>
     <li><a href="#territory" data-i18n="nav.lands"></a></li>
@@ -665,6 +680,7 @@
 
       <!-- Stop 0 — hero: the map is already there -->
       <article class="stop hero" data-stop="0">
+        <div class="hero-brand"><img src="/assets/logo/mystelion-mark.png" width="121" height="148" alt=""><span>Mystelion</span></div>
         <div class="eyebrow-b" data-i18n="hero.kicker"></div>
         <h1 class="hero-title" id="hero-title" data-i18n-html="hero.title"></h1>
         <p class="lead" data-i18n="hero.sub"></p>
@@ -1101,7 +1117,7 @@
 </main>
 
 <footer class="site-foot">
-  <div class="footer-logo">Mystel<span>i</span>on</div>
+  <div class="footer-logo"><img src="/assets/logo/mystelion-mark-light.png" width="59" height="72" alt="">Mystel<span>i</span>on</div>
   <ul class="footer-links">
     <li><a href="#walk"                  data-i18n="nav.discover"></a></li>
     <li><a href="#territory"             data-i18n="nav.lands"></a></li>
