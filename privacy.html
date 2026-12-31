@@ -36,14 +36,14 @@
   <ul>
     <li><strong>Account data:</strong> username, email address, and password when you register</li>
     <li><strong>Profile data:</strong> optional display name and avatar</li>
-    <li><strong>User-generated content:</strong> photos and information you submit for points of interest, including community photos of heritage sites you have validated, and error reports on a place (the field concerned and your suggested correction)</li>
+    <li><strong>User-generated content:</strong> photos and information you submit for points of interest, including community photos of heritage sites you have validated, error reports on a place, and, if you use “I found something”, the photos, short text and voice note you record to describe it</li>
   </ul>
 
   <h2>3.2 Information Collected Automatically</h2>
   <ul>
-    <li><strong>Location data:</strong> precise GPS coordinates while you use the App, and approximate location in the background (with your explicit permission) to detect nearby heritage sites</li>
+    <li><strong>Location data:</strong> precise GPS coordinates while you use the App and during the walks you start, including with the screen off (see section 6)</li>
     <li><strong>Usage data:</strong> itineraries browsed and completed, enigmas attempted, scores, and leaderboard activity</li>
-    <li><strong>Device data:</strong> device type, operating system version, and app version for diagnostics</li>
+    <li><strong>Device data:</strong> device type, operating system version, and app version for diagnostics, server error reports, and, on Android, the result of a Google Play Integrity check used to prevent fraud</li>
   </ul>
 
   <h2>4. How We Use Your Information</h2>
@@ -52,7 +52,7 @@
     <li>Provide and operate the App and its features</li>
     <li>Maintain and display the global leaderboard</li>
     <li>Calculate scores and track your progress</li>
-    <li>Send notifications about nearby heritage sites (background location, opt-in)</li>
+    <li>Tell you when you reach a heritage site during a walk you started</li>
     <li>Moderate user-submitted points of interest</li>
     <li>Improve the App through aggregated, anonymized analytics</li>
     <li>Respond to your support requests</li>
@@ -63,33 +63,38 @@
   <ul>
     <li><strong>Contract performance:</strong> processing necessary to provide the App's core services</li>
     <li><strong>Legitimate interests:</strong> improving the App and preventing fraud</li>
-    <li><strong>Consent:</strong> background location access and marketing communications</li>
+    <li><strong>Consent:</strong> access to your location, camera and microphone, and marketing communications</li>
     <li><strong>Legal obligation:</strong> compliance with applicable laws</li>
   </ul>
 
   <h2>6. Location Data</h2>
-  <p>Location data is core to Mystelion's functionality. We collect:</p>
+  <p>Location data is core to Mystelion's functionality. We use it:</p>
   <ul>
-    <li><strong>Foreground location:</strong> to display your position on the map, detect when you reach geofence triggers, and validate POI visits — collected only while the App is in use</li>
-    <li><strong>Background location:</strong> to detect nearby heritage sites passively — collected only with your explicit permission and only when this feature is enabled in settings</li>
+    <li><strong>While the App is open:</strong> to display your position on the map and validate your visits to places</li>
+    <li><strong>During a walk you start:</strong> to guide you and reveal places as you reach them. Tracking then continues with the screen off; on Android a notification with a Stop button stays visible throughout. It ends when you stop the walk, finish the itinerary or sign out</li>
   </ul>
-  <p>You can revoke location permissions at any time in your device settings. Background location can be disabled independently in the App settings without affecting other features.</p>
+  <p>The App does not ask for permission to access your location at all times, and does not follow you outside the walks you start. You can revoke the location permission at any time in your device settings.</p>
   <p>Your precise location coordinates are never sold to third parties and are not used for advertising purposes.</p>
 
   <h2>7. Data Sharing</h2>
   <p>We do not sell your personal data. We may share your information with:</p>
   <ul>
-    <li><strong>Service providers:</strong> cloud hosting and image storage (Cloudinary) who process data on our behalf under strict data processing agreements</li>
-    <li><strong>AI provider (Google, Gemini API):</strong> community photos <em>once approved by a moderator</em> may be sent to write or check the on-site questions of the place they show (see section 8). Photos that are pending or rejected are never sent</li>
+    <li><strong>Service providers</strong> who process data on our behalf: image storage (Cloudinary), e-mail delivery (Brevo), error monitoring (Sentry), network delivery and protection (Cloudflare)</li>
+    <li><strong>AI provider (Google, Gemini API):</strong> the content described in section 8</li>
     <li><strong>The public:</strong> approved community photos are published under the CC BY-SA 4.0 licence with the contributor's username as credit</li>
     <li><strong>Other users:</strong> your username and leaderboard rank are publicly visible within the App</li>
     <li><strong>Legal authorities:</strong> when required by law or to protect our rights</li>
   </ul>
 
   <h2>8. AI-Assisted Features</h2>
-  <p>Some optional features use artificial intelligence to generate or process content — for example AI-assisted itinerary creation, and the generation or translation of heritage and point-of-interest descriptions. These AI features run entirely on Mystelion's own servers; the text you submit is <strong>not shared with any third-party AI provider</strong> and is not used to train external models or for advertising.</p>
-  <p><strong>Community photos.</strong> When you propose a photo of a heritage site, you agree in the App that, once approved by a moderator, it may be sent to a third-party AI provider (currently Google's Gemini API) to write or check the questions players answer at that place. Only the image and the place's public description are sent — never your username, email address or location. Each approved photo is sent at most once for this purpose. Photos that are pending review or rejected are never sent.</p>
-  <p>Only the text required to fulfil the request is processed — we do not use your account identifiers, email address, or precise location coordinates for these features. They are optional: if you do not use AI-assisted creation, no such content is processed on your behalf.</p>
+  <p>Some features use artificial intelligence. Depending on the feature, the content is processed on Mystelion's own servers or by a third-party provider, currently Google (Gemini API).</p>
+  <ul>
+    <li><strong>“I found something”:</strong> when you ask for a draft, your voice note, photos, short text and position are sent to our server. The voice note, photos and text are sent to Gemini, together with the name of the town and of the nearest known place, to prepare a form that you review before submitting. Our server does not keep the voice note or its transcript, and keeps the photos only if you submit the proposal. This feature is optional: you can fill in the form yourself</li>
+    <li><strong>Moderation:</strong> the text of your proposals and error reports may be sent to Gemini to suggest a decision to our team. A person always makes the decision</li>
+    <li><strong>Community photos:</strong> when you propose a photo of a place you have validated, it may be sent to Gemini once a moderator has approved it, to write or check the questions players answer there. Only the image and the place's public description are sent, at most once per photo. These photos are never sent while pending or if rejected</li>
+    <li><strong>AI-assisted itinerary creation:</strong> the text you enter is processed on our own servers or by Gemini. This feature is optional</li>
+  </ul>
+  <p>We do not add your username or email address to what we send to Gemini. Avoid mentioning personal information in your voice notes and texts. Google may keep the content for a limited time under its own terms.</p>
 
   <h2>9. Data Retention</h2>
   <p>We retain your personal data for as long as your account is active. You may delete your account at any time — see <a href="account-deletion.html">how to delete your account</a>. After account deletion:</p>
