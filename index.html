@@ -114,6 +114,8 @@
     .inst-list { list-style: none; margin: var(--space-6) 0; padding: 0; display: grid; gap: var(--space-3); max-width: 640px; }
     .inst-list li { position: relative; padding-left: var(--space-6); font: 400 16px/24px var(--font-sans); color: var(--ink); }
     .inst-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--bordeaux); }
+    .inst-sub { font: 400 22px/28px var(--font-display); color: var(--ink); margin-top: var(--space-8); }
+    .inst-sub + p { max-width: 640px; margin-top: var(--space-3); font: 400 16px/24px var(--font-sans); color: var(--ink-soft); }
     .inst-cta { font: 400 16px/24px var(--font-sans); color: var(--ink-soft); }
     .inst-cta a { color: var(--bordeaux); font-weight: 700; }
 
@@ -308,6 +310,7 @@
     .terr-zone-name, .terr-zone-num, .terr-inset-name, .terr-inset-num { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
     .terr-inset-frame { fill: var(--parchment); stroke: var(--rule-strong); stroke-width: 1.4; }
     .terr-inset-land  { fill: var(--parchment-deep); stroke: var(--ink-soft); stroke-width: 1; }
+    .terr-inset-state { fill: var(--bordeaux); fill-opacity: 0.28; stroke: var(--bordeaux); stroke-width: 0.8; }
     .terr-inset-name  { font-family: var(--font-display); font-size: 16px; fill: var(--ink); }
     .terr-inset-num   { font-family: var(--font-sans); font-size: 12px; font-weight: 700; fill: var(--bordeaux); }
     .terr-inset-cap   { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--ink-faint); }
@@ -897,6 +900,16 @@
             <text class="terr-inset-num" x="118.4" y="59.1"><tspan data-num="1247"></tspan><tspan data-i18n="terr.svg.playable"></tspan></text>
             <text class="terr-inset-cap" x="95" y="216" text-anchor="middle" data-i18n="terr.inset.cap"></text>
           </g>
+          <g class="terr-inset" transform="translate(262 590)">
+            <rect class="terr-inset-frame" x="-8" y="-8" width="299" height="140" />
+            <path class="terr-inset-land" d="M32.8,53.7 34.5,54.9 36.1,54.8 37.6,55.4 38.6,56.3 38.9,58.1 38.9,59.5 39.0,60.6 39.2,62.9 41.1,63.0 43.1,63.1 44.4,62.9 44.0,64.9 45.3,66.6 46.6,68.7 45.9,71.0 44.9,73.1 44.8,74.3 45.8,76.6 45.6,78.8 45.3,79.9 46.7,80.2 48.0,80.4 49.9,79.9 51.4,80.5 52.1,81.7 52.3,83.3 52.6,85.3 54.7,85.0 55.8,85.7 55.8,87.3 55.4,88.6 54.9,89.8 56.2,90.0 57.1,90.7 57.6,91.9 57.4,93.1 57.4,94.3 56.5,95.1 55.3,95.7 54.1,96.3 53.0,97.0 51.6,97.9 50.1,99.9 48.8,101.4 47.5,102.4 46.5,103.6 47.6,103.9 49.1,103.6 50.2,104.6 51.0,106.2 52.2,105.5 53.1,106.7 54.7,107.3 56.8,108.8 57.6,109.6 59.0,110.8 60.6,109.3 60.6,110.8 59.1,111.2 58.2,112.6 58.0,113.8 60.1,112.7 61.1,110.7 62.0,109.4 61.7,108.3 62.9,106.8 63.9,105.6 64.4,104.5 64.3,103.2 65.0,104.2 66.2,103.6 65.9,105.5 64.7,106.4 63.9,107.4 62.3,108.7 64.6,107.5 65.6,106.5 67.0,104.5 67.5,103.3 68.2,102.0 69.0,100.8 69.8,100.0 71.2,99.0 71.9,97.5 72.6,95.6 72.0,94.5 71.8,93.1 72.1,91.9 72.3,90.5 73.4,89.4 75.3,87.5 76.3,86.8 77.3,86.0 78.3,85.4 79.8,84.8 81.0,85.0 82.4,83.6 83.5,82.7 85.3,82.4 87.0,82.7 87.7,81.7 88.9,82.4 90.6,82.4 91.2,80.9 93.1,80.0 93.4,78.6 93.7,77.3 94.4,76.3 95.3,75.4 95.8,74.0 96.6,72.9 97.2,71.8 97.1,70.1 97.3,69.0 97.8,68.0 98.8,67.1 98.8,64.8 99.2,63.2 99.5,61.5 99.3,60.4 99.1,57.8 99.3,55.9 99.3,54.5 100.4,53.4 101.9,52.2 102.7,51.2 103.4,49.7 104.1,48.4 104.8,47.4 105.8,46.5 106.8,45.6 107.6,44.8 108.3,43.8 109.2,42.7 110.1,41.4 110.6,39.9 111.0,38.7 111.0,37.5 111.0,36.0 110.6,34.7 110.3,33.5 109.9,32.2 109.6,31.1 108.8,30.3 107.6,30.2 105.7,30.2 104.5,29.9 103.3,29.0 102.5,28.2 101.6,27.4 100.4,26.2 99.4,25.5 98.1,24.7 97.1,24.2 95.3,23.6 93.2,23.9 91.7,23.8 90.0,23.3 88.9,23.1 87.8,22.6 86.5,22.7 84.8,23.4 83.6,24.2 83.4,23.0 83.7,21.7 83.3,20.6 82.3,20.0 81.3,19.3 80.0,18.9 78.7,18.0 77.5,18.2 76.3,17.7 75.3,17.3 73.7,17.4 72.5,18.1 72.4,16.1 71.1,16.1 69.7,16.0 68.8,15.0 67.5,14.4 68.3,12.4 68.2,10.5 66.8,10.1 66.1,9.1 65.3,7.1 64.9,5.3 64.7,4.0 63.4,2.2 63.3,3.6 62.4,4.6 61.4,6.4 60.8,8.0 59.8,9.0 57.4,8.6 56.1,9.0 54.2,8.3 51.8,8.4 50.6,8.8 51.3,9.9 49.7,9.7 47.9,9.5 46.5,10.5 45.3,10.6 43.9,11.1 42.8,11.8 41.3,10.9 40.4,9.6 39.7,7.6 40.0,5.0 41.0,3.9 40.4,2.5 39.2,2.2 39.7,0.6 37.7,0.1 36.8,2.2 35.4,2.8 33.6,3.5 31.9,3.6 31.2,4.9 30.6,3.9 29.2,3.7 27.8,3.3 26.7,3.4 27.8,5.2 27.7,6.4 28.4,8.2 30.1,8.4 28.8,9.7 27.2,11.3 26.1,11.8 25.0,12.6 23.8,12.5 22.7,13.0 20.2,11.8 19.5,10.3 18.7,8.8 17.1,10.1 11.7,10.4 11.7,12.3 13.2,12.2 13.8,13.5 11.2,13.8 11.2,15.2 12.4,16.9 12.9,18.3 12.9,19.5 12.4,22.5 11.8,26.2 11.4,27.9 9.1,27.6 7.7,28.2 6.3,28.5 3.1,30.5 2.9,31.9 2.1,33.4 2.2,34.6 1.0,35.2 0.5,36.2 0.0,37.5 1.0,39.0 1.8,40.2 3.0,41.9 2.2,42.9 3.6,42.9 4.7,43.2 5.1,44.6 7.4,44.6 9.7,43.0 9.5,44.9 9.5,46.7 10.8,47.7 12.9,47.3 14.8,47.6 17.0,46.5 18.2,46.1 19.8,45.3 20.9,44.3 22.7,44.1 23.9,44.1 24.6,45.3 24.4,47.0 24.9,49.7 25.9,50.5 27.2,51.8 28.4,52.0 30.3,52.5 31.4,53.0 32.8,53.7Z" />
+            <path class="terr-inset-state" d="M77.4,79.2 77.9,78.2 76.5,78.0 76.1,76.9 76.1,75.5 75.6,74.2 74.3,73.8 73.1,74.0 71.8,74.3 70.9,75.0 70.0,74.2 68.7,73.6 67.5,73.5 66.4,73.3 65.2,74.1 64.2,74.9 63.4,76.0 62.7,77.3 62.0,78.4 61.4,79.6 60.5,80.6 59.3,81.3 60.7,81.3 61.8,81.6 63.1,81.6 64.3,81.7 65.4,82.0 66.5,82.4 67.6,82.4 68.8,83.0 69.1,84.1 69.3,85.3 70.1,86.5 70.2,87.6 71.4,87.5 72.0,88.5 73.4,89.4 74.4,88.1 76.3,86.8 77.3,86.0 78.3,85.4 79.8,84.8 81.0,85.0 82.0,84.0 82.7,83.1 83.6,82.2 82.7,80.9 81.4,81.5 80.3,81.6 79.2,82.3 78.0,81.7 77.5,80.8 77.4,79.2Z" />
+            <circle class="terr-halo" cx="74.1" cy="87.0" r="11" />
+            <circle class="terr-disc" cx="74.1" cy="87.0" r="5" />
+            <text class="terr-inset-cap" x="127" y="22" data-i18n="terr.br.cap"></text>
+            <text class="terr-inset-name" x="127" y="84.0">Registro</text>
+            <text class="terr-inset-num" x="127" y="100.0" data-i18n="terr.br.open"></text>
+          </g>
         </svg>
       </div>
       <div class="terr-legend">
@@ -1112,7 +1125,16 @@
       <li data-i18n="inst.li2"></li>
       <li data-i18n="inst.li3"></li>
     </ul>
-    <p class="inst-cta"><span data-i18n="inst.cta"></span> <a href="mailto:contact@mystigo.world">contact@mystigo.world</a></p>
+    <h3 class="inst-sub" data-i18n="mod.title"></h3>
+    <p data-i18n="mod.body"></p>
+    <ul class="inst-list">
+      <li data-i18n="mod.li1"></li>
+      <li data-i18n="mod.li2"></li>
+      <li data-i18n="mod.li3"></li>
+      <li data-i18n="mod.li4"></li>
+    </ul>
+    <p class="inst-cta"><span data-i18n="mod.access"></span> <a href="https://moderation.mystelion.com" rel="noopener">moderation.mystelion.com</a></p>
+    <p class="inst-cta"><span data-i18n="inst.cta"></span> <a href="mailto:contact@mystelion.com">contact@mystelion.com</a></p>
   </section>
 </main>
 
@@ -1185,7 +1207,7 @@ const T = {
     "q.a1": "A fountain", "q.a2": "A granite cross", "q.a3": "A standing stone",
     "q.reward": "+40 pts", "q.penalty": "A wrong answer lowers the reward",
 
-    "terr.lead": "Real heritage is already on the map: listed monuments, chapels, manors, megaliths, pulled from public archives, described, photographed and turned into on-site questions. Historic Brittany is surveyed end to end; the discs mark where the ground is densest. Brazil is now getting covered too, starting with the Vale do Ribeira, in the state of São Paulo.",
+    "terr.lead": "Real heritage is already on the map: listed monuments, chapels, manors, megaliths, pulled from public archives, described, photographed and turned into on-site questions. Historic Brittany is surveyed end to end; the discs mark where the ground is densest. Brazil is now open too: the first places can be played in Registro, in the Vale do Ribeira, state of São Paulo.",
 
     "j.kicker": "The Journal",
     "j.title": "What you find, you keep",
@@ -1227,7 +1249,7 @@ const T = {
 
     "dl.kicker": "Your turn",
     "dl.title": "The next discovery is on your doorstep.",
-    "dl.body": "Free on Android, coming soon to iOS. The game covers historic Brittany today, and Brazil is getting covered, starting with the Vale do Ribeira; more regions will be added as they are surveyed.",
+    "dl.body": "Free on Android, coming soon to iOS. The game covers historic Brittany today, and Brazil has just opened, with the first places to play in Registro, in the Vale do Ribeira; more regions will be added as they are surveyed.",
     "dl.play.sub": "Get it on", "dl.apple.sub": "Coming soon on",
     "nav.institutions": "Councils",
     "inst.kicker": "Councils and institutions",
@@ -1236,17 +1258,26 @@ const T = {
     "inst.li1": "Approve the places and photos the community proposes for your town.",
     "inst.li2": "Create itineraries, with dedicated access to the editor.",
     "inst.li3": "Report errors and propose the places that are missing.",
-    "inst.cta": "Write to us at",
+    "mod.title": "A complete moderation space for official organisations",
+    "mod.body": "Your organisation now has its own space on the web, from a computer, to look after the contributions on its territory.",
+    "mod.li1": "One inbox for everything waiting: proposed places, curiosities, photos, itineraries and error reports, with the text, the photo and the map.",
+    "mod.li2": "Decide in a few clicks: approve, or refuse with a reason.",
+    "mod.li3": "Write the riddles for places that do not have one yet.",
+    "mod.li4": "A territory of your own, a town or a group of towns, with one personal account per member and two-step sign-in.",
+    "mod.access": "Already a moderator? Sign in (in French) at",
+    "inst.cta": "To open a space for your organisation, write to us at",
     "langs.title": "Play in English or French.",
     "footer.delete": "Delete your account",
     'terr.kicker': 'The surveyor’s report',
     'terr.title':  'The lands already charted',
-    'terr.map.alt':      'Map of historic Brittany: the whole territory is surveyed, with eleven denser areas marked.',
+    'terr.map.alt':      'Map of historic Brittany: the whole territory is surveyed, with eleven denser areas marked. An inset shows Brazil, open for play in Registro, in the state of São Paulo.',
     'terr.leg.open':     'Dense area, open for play',
     'terr.leg.land':     'Surveyed territory',
     'terr.leg.scale':    'The disc grows with the number of playable sites',
     'terr.svg.playable': ' playable',
     'terr.inset.cap':    'outside Brittany',
+    'terr.br.cap':       'Brazil · São Paulo',
+    'terr.br.open':      'Open for play',
     'terr.st.poi':       'heritage sites',
     'terr.st.play':      'playable right now',
     'terr.st.quiz':      'riddles generated',
@@ -1261,7 +1292,7 @@ const T = {
     'terr.tr.tuto':      '1 tutorial',
     'terr.tr.rest':      'Rest of the surveyed territory',
     'terr.tr.total':     'Total',
-    'terr.note':         'Surveyed on 12 October 2026 against the live database. Sources: the French listed-monuments register (Mérimée / POP, Ministry of Culture), GLAD (Brittany Region), Wikidata and Wikipedia, OpenStreetMap. These figures are for historic Brittany, whose five départements are all covered. Coverage of Brazil began in December 2026; new regions are added campaign by campaign.',
+    'terr.note':         'Surveyed on 12 October 2026 against the live database. Sources: the French listed-monuments register (Mérimée / POP, Ministry of Culture), GLAD (Brittany Region), Wikidata and Wikipedia, OpenStreetMap. These figures are for historic Brittany, whose five départements are all covered. Brazil, open since December 2026 with Registro and the Vale do Ribeira, is not counted in them; new regions are added campaign by campaign.',
     'footer.terms':   'Terms & Services',
     'footer.privacy': 'Privacy Policy',
     'footer.credits': 'Sources & credits',
@@ -1316,7 +1347,7 @@ const T = {
     "q.a1": "Une fontaine", "q.a2": "Une croix de granit", "q.a3": "Un menhir",
     "q.reward": "+40 pts", "q.penalty": "Une erreur réduit la récompense",
 
-    "terr.lead": "Le patrimoine réel est déjà sur la carte : monuments classés, chapelles, manoirs, mégalithes, tirés des bases publiques, décrits, photographiés et assortis d'une question à résoudre sur place. La Bretagne historique est relevée de bout en bout ; les disques marquent les endroits les plus denses. Le Brésil commence lui aussi à être couvert, à partir du Vale do Ribeira, dans l'État de São Paulo.",
+    "terr.lead": "Le patrimoine réel est déjà sur la carte : monuments classés, chapelles, manoirs, mégalithes, tirés des bases publiques, décrits, photographiés et assortis d'une question à résoudre sur place. La Bretagne historique est relevée de bout en bout ; les disques marquent les endroits les plus denses. Le Brésil est désormais ouvert lui aussi : les premiers lieux se jouent à Registro, dans le Vale do Ribeira, État de São Paulo.",
 
     "j.kicker": "Le Carnet",
     "j.title": "Ce que vous trouvez, vous le gardez",
@@ -1358,7 +1389,7 @@ const T = {
 
     "dl.kicker": "À vous de jouer",
     "dl.title": "La prochaine découverte est à deux pas de chez vous.",
-    "dl.body": "Gratuit sur Android, bientôt sur iOS. Le jeu couvre aujourd'hui la Bretagne historique, et le Brésil commence à être couvert, à partir du Vale do Ribeira ; d'autres régions s'ajouteront au fil des relevés.",
+    "dl.body": "Gratuit sur Android, bientôt sur iOS. Le jeu couvre aujourd'hui la Bretagne historique, et le Brésil vient d'ouvrir, avec de premiers lieux à jouer à Registro, dans le Vale do Ribeira ; d'autres régions s'ajouteront au fil des relevés.",
     "dl.play.sub": "Disponible sur", "dl.apple.sub": "Bientôt sur",
     "nav.institutions": "Collectivités",
     "inst.kicker": "Collectivités et institutions",
@@ -1367,17 +1398,26 @@ const T = {
     "inst.li1": "Valider les lieux et les photos proposés par la communauté pour votre commune.",
     "inst.li2": "Créer des itinéraires, avec un accès dédié à l’éditeur.",
     "inst.li3": "Signaler les erreurs et proposer les lieux qui manquent.",
-    "inst.cta": "Écrivez-nous à",
+    "mod.title": "Un espace de modération complet pour les organismes officiels",
+    "mod.body": "Votre organisme dispose désormais de son propre espace sur le web, depuis un ordinateur, pour suivre les contributions de son territoire.",
+    "mod.li1": "Une seule boîte de réception pour tout ce qui attend : lieux proposés, curiosités, photos, itinéraires et signalements d’erreur, avec le texte, la photo et la carte.",
+    "mod.li2": "Décidez en quelques clics : valider, ou refuser en donnant la raison.",
+    "mod.li3": "Rédigez les énigmes des lieux qui n’en ont pas encore.",
+    "mod.li4": "Un territoire à vous, une commune ou un groupe de communes, avec un compte personnel par membre et une connexion en deux étapes.",
+    "mod.access": "Déjà modérateur ? Connectez-vous sur",
+    "inst.cta": "Pour ouvrir l’espace de votre organisme, écrivez-nous à",
     "langs.title": "Jouez en français ou en anglais.",
     "footer.delete": "Supprimer votre compte",
     'terr.kicker': 'Le relevé du cartographe',
     'terr.title':  'Les terres déjà cartographiées',
-    'terr.map.alt':      'Carte de la Bretagne historique : tout le territoire est relevé, avec onze zones plus denses marquées.',
+    'terr.map.alt':      'Carte de la Bretagne historique : tout le territoire est relevé, avec onze zones plus denses marquées. Un encart montre le Brésil, ouvert au jeu à Registro, dans l’État de São Paulo.',
     'terr.leg.open':     'Zone dense, ouverte au jeu',
     'terr.leg.land':     'Territoire relevé',
     'terr.leg.scale':    'Le disque grandit avec le nombre de lieux jouables',
     'terr.svg.playable': ' jouables',
     'terr.inset.cap':    'hors Bretagne',
+    'terr.br.cap':       'Brésil · São Paulo',
+    'terr.br.open':      'Ouvert au jeu',
     'terr.st.poi':       'lieux patrimoniaux',
     'terr.st.play':      'jouables tout de suite',
     'terr.st.quiz':      'énigmes générées',
@@ -1392,7 +1432,7 @@ const T = {
     'terr.tr.tuto':      '1 tutoriel',
     'terr.tr.rest':      'Reste du territoire relevé',
     'terr.tr.total':     'Total',
-    'terr.note':         'Relevé du 12 octobre 2026, mesuré sur la base en production. Sources : Monuments Historiques (base Mérimée / POP, ministère de la Culture), GLAD (Région Bretagne), Wikidata et Wikipédia, OpenStreetMap. Ces chiffres portent sur la Bretagne historique, dont les cinq départements sont couverts. La couverture du Brésil a commencé en décembre 2026 ; de nouvelles régions s’ajoutent au fil des campagnes de relevé.',
+    'terr.note':         'Relevé du 12 octobre 2026, mesuré sur la base en production. Sources : Monuments Historiques (base Mérimée / POP, ministère de la Culture), GLAD (Région Bretagne), Wikidata et Wikipédia, OpenStreetMap. Ces chiffres portent sur la Bretagne historique, dont les cinq départements sont couverts. Le Brésil, ouvert depuis décembre 2026 avec Registro et le Vale do Ribeira, n’y est pas compté ; de nouvelles régions s’ajoutent au fil des campagnes de relevé.',
     'footer.terms':   'CGU',
     'footer.privacy': 'Politique de confidentialité',
     'footer.credits': 'Sources & crédits',
